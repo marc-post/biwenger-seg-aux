@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """
-Biwenger Seg.Aux 2026-27 - Script de ADMINISTRADOR v3.3
+Biwenger Seg.Aux 2026-27 - Script de ADMINISTRADOR v3.6
 Preconfigurado para la liga '10 managers, 0 ideas' (ID 1444772).
-Descarga Ranking FIFA, Liga Apertura (ID 137614 con cruces y PJ calculados),
-plantillas, goles, asistencias, 11 ideal, mejores fichajes y récords de jornada,
-e inyecta automáticamente el JSON actualizado en biwenger-seg-aux-2026-27.html.
+Incluye X-Version 632, auto-detección de X-User y actualización dinámica del Calendario HTML.
 """
 
 import getpass
@@ -23,9 +21,30 @@ OUT = Path("salida")
 HTML_FILE = Path("biwenger-seg-aux-2026-27.html")
 TIMEOUT = 20
 
+
+def load_local_env(env_path=None):
+    """Carga variables desde un archivo .env local sin sobrescribir las del entorno."""
+    path = Path(env_path) if env_path else Path(__file__).resolve().parent / ".env"
+    if not path.is_file():
+        return
+    for raw_line in path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+load_local_env()
+
 LEAGUE_ID = os.environ.get("BIWENGER_LEAGUE", "1444772")
 USER_ID = os.environ.get("BIWENGER_USER", "8331187")
-VERSION = os.environ.get("BIWENGER_VERSION", "631")
+VERSION = os.environ.get("BIWENGER_VERSION", "632")
 
 
 def save(name, data):
@@ -61,15 +80,28 @@ def sanitize(obj):
 
 
 def login():
-    token_env = os.environ.get("BIWENGER_TOKEN")
+    token_env = os.environ.get("BIWENGER_TOKEN", "").strip()
     if token_env:
-        print("[OK] Usando BIWENGER_TOKEN de variable de entorno")
-        return token_env.strip()
+        print("[OK] Usando BIWENGER_TOKEN de variable de entorno / .env")
+        return token_env
 
-    email = os.environ.get("BIWENGER_EMAIL") or input("Email de Biwenger: ").strip()
-    password = os.environ.get("BIWENGER_PASSWORD") or getpass.getpass(
-        "Contrasena (no se ve mientras escribes, es normal): "
-    )
+    email = os.environ.get("BIWENGER_EMAIL", "").strip()
+    password = os.environ.get("BIWENGER_PASSWORD", "")
+    if not email:
+        if not sys.stdin.isatty():
+            sys.exit(
+                "[ERROR] No se encontro BIWENGER_TOKEN. Configuralo como variable de entorno "
+                "(o en un archivo .env local)."
+            )
+        email = input("Email de Biwenger: ").strip()
+    if not password:
+        if not sys.stdin.isatty():
+            sys.exit(
+                "[ERROR] Falta BIWENGER_PASSWORD para iniciar sesion en modo no interactivo."
+            )
+        password = getpass.getpass(
+            "Contrasena (no se ve mientras escribes, es normal): "
+        )
     r = requests.post(
         f"{BASE_API}/auth/login",
         json={"email": email, "password": password},
@@ -85,6 +117,22 @@ def login():
     return token
 
 
+def resolve_user_id(token, league_id, fallback_user):
+    """Detecta automáticamente el X-User correcto para la liga desde /account"""
+    try:
+        r = requests.get(f"{BASE_API}/account", headers=headers(token), timeout=TIMEOUT)
+        if r.status_code == 200:
+            data = r.json().get("data", {})
+            for lg in data.get("leagues", []):
+                if str(lg.get("id")) == str(league_id):
+                    uid = (lg.get("user") or {}).get("id")
+                    if uid:
+                        return str(uid)
+    except Exception:
+        pass
+    return str(fallback_user)
+
+
 def fetch(base, token, league, user, path, params=None, raw_name=None):
     try:
         r = requests.get(
@@ -95,6 +143,10 @@ def fetch(base, token, league, user, path, params=None, raw_name=None):
         )
         print(f"  GET {path} -> HTTP {r.status_code}")
         if r.status_code != 200:
+            try:
+                print(f"      Detalle API: {r.text[:180]}")
+            except Exception:
+                pass
             return None
         payload = r.json()
         data = payload.get("data", payload)
@@ -136,8 +188,135 @@ def fetch_laliga_players(score_id=1):
     return catalog, rounds_map
 
 
-def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id):
+def fetch_teams_details(token, league, user, standings, catalog):
+    record_jornada = {"equipo": "—", "puntos": 0, "jornada": "—"}
+    mejores_fichajes = []
+    detalles_equipos = []
+    puntos_por_usuario_y_jornada = {}
+
+    for row in standings:
+        uid = row["id"]
+        puntos_por_usuario_y_jornada[uid] = {}
+        udata = fetch(
+            BASE_API, token, league, user,
+            f"user/{uid}",
+            {"fields": "*,account,players(*,owner),lineups(*),seasons,stats"},
+        )
+        if not udata:
+            continue
+
+        lineups = udata.get("lineups", [])
+        jornadas_pts = []
+        veces_primero_jornada = 0
+        max_rnd_equipo = 0
+
+        items_lineup = list(lineups.values()) if isinstance(lineups, dict) else list(lineups)
+        for idx_j, lp in enumerate(items_lineup, start=1):
+            if not isinstance(lp, dict):
+                continue
+            pts = lp.get("points")
+            pts_val = pts if pts is not None else 0
+            if pts_val > max_rnd_equipo:
+                max_rnd_equipo = pts_val
+
+            pos_j = lp.get("position")
+            if pos_j == 1:
+                veces_primero_jornada += 1
+
+            rnd = lp.get("round")
+            rnd_id = None
+            if isinstance(rnd, dict):
+                rnd_id = rnd.get("id")
+                rname = rnd.get("name") or f"Jornada {idx_j}"
+                rshort = rnd.get("short") or ""
+            elif isinstance(rnd, (int, str)) and str(rnd).isdigit():
+                rnd_id = int(rnd)
+                rname = f"Jornada {rnd}"
+                rshort = f"R{rnd}"
+            else:
+                rname = f"Jornada {idx_j}"
+                rshort = f"R{idx_j}"
+
+            if pts is not None:
+                if rnd_id:
+                    puntos_por_usuario_y_jornada[uid][rnd_id] = pts
+                if rshort:
+                    puntos_por_usuario_y_jornada[uid][rshort] = pts
+                m_num = re.search(r"(\d+)", str(rname))
+                if m_num:
+                    puntos_por_usuario_y_jornada[uid][f"R{m_num.group(1)}"] = pts
+
+            jornadas_pts.append({
+                "jornada": rname,
+                "puntos": pts_val,
+                "posicion_jornada": pos_j,
+                "ideal": lp.get("ideal", lp.get("count")),
+            })
+            if pts_val > record_jornada["puntos"]:
+                record_jornada = {"equipo": row["equipo"], "puntos": pts_val, "jornada": rname}
+
+        players = udata.get("players", [])
+        plantilla = []
+        valor_total = 0
+        incremento_total = 0
+
+        for pl in players:
+            pid = int(pl.get("id", 0))
+            info = catalog.get(pid, {})
+            owner_info = pl.get("owner") or {}
+            precio_actual = info.get("precio", 0)
+            inc_actual = info.get("incremento", 0)
+            valor_total += precio_actual
+            incremento_total += inc_actual
+
+            entry = {
+                "id": pid,
+                "nombre": info.get("nombre", f"Jugador #{pid}"),
+                "club": info.get("club", ""),
+                "posicion": info.get("posicion"),
+                "puntos_totales": info.get("puntos", 0),
+                "precio_actual": precio_actual,
+                "incremento_diario": inc_actual,
+                "precio_compra": owner_info.get("price", 0),
+                "clausula": owner_info.get("clause", 0),
+                "propietario": row["equipo"],
+            }
+            plantilla.append(entry)
+            mejores_fichajes.append(entry)
+
+        row["valor_equipo"] = valor_total or udata.get("teamValue", 0)
+        row["incremento_diario"] = incremento_total
+        row["num_jugadores"] = len(plantilla)
+        row["victorias_jornada"] = veces_primero_jornada
+
+        user_icon = udata.get("icon") or udata.get("avatar")
+        if user_icon:
+            row["icono"] = user_icon
+
+        detalles_equipos.append({
+            "id": uid,
+            "equipo": row["equipo"],
+            "icono": row.get("icono"),
+            "valor_equipo": row["valor_equipo"],
+            "incremento_diario": incremento_total,
+            "num_jugadores": len(plantilla),
+            "victorias_jornada": veces_primero_jornada,
+            "max_rnd": max_rnd_equipo,
+            "medallas_temporadas": udata.get("seasons", []),
+            "stats_perfil": udata.get("stats", {}),
+            "jornadas": jornadas_pts,
+            "plantilla": sorted(plantilla, key=lambda x: x["puntos_totales"], reverse=True),
+        })
+
+    mejores_fichajes.sort(key=lambda x: x["puntos_totales"], reverse=True)
+    return detalles_equipos, record_jornada, mejores_fichajes[:15], puntos_por_usuario_y_jornada
+
+
+def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id, puntos_map):
     torneos_completos = []
+    ultima_jornada_liga_num = 11
+    ultima_ronda_torneo_num = 10
+
     for t_summary in (league_data or {}).get("tournaments", []):
         if not isinstance(t_summary, dict):
             continue
@@ -153,23 +332,28 @@ def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id)
         if not t_detail or not isinstance(t_detail, dict):
             continue
 
-        # Mapa de nombres de equipos propio del torneo + respaldo de la liga
+        active_round_info = t_detail.get("activeRound") or {}
+        active_idx = active_round_info.get("index")
+
         teams_map = dict(user_names_by_id)
         for tm in t_detail.get("teams", []):
             if isinstance(tm, dict) and tm.get("id"):
                 teams_map[tm["id"]] = tm.get("name", teams_map.get(tm["id"], ""))
 
-        # Procesar rondas y enfrentamientos (ubicados en la raiz de t_detail['rounds'])
         rondas_formateadas = []
         for rnd in t_detail.get("rounds", []):
             if not isinstance(rnd, dict):
                 continue
             idx = rnd.get("index", "?")
             r_obj = rnd.get("round") or {}
+            r_id = r_obj.get("id")
             r_short = r_obj.get("short") or r_obj.get("name") or ""
             titulo_jornada = f"J.{idx} Torneo ({r_short} Liga)" if r_short else f"J.{idx} Torneo"
 
+            es_pasada_o_activa = isinstance(idx, int) and isinstance(active_idx, int) and idx <= active_idx
+
             partidos = []
+            algun_partido_jugado = False
             for fx in rnd.get("fixtures", []):
                 if not isinstance(fx, dict):
                     continue
@@ -179,8 +363,26 @@ def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id)
                 a_id = away.get("id")
                 h_name = teams_map.get(h_id, f"ID {h_id}")
                 a_name = teams_map.get(a_id, f"ID {a_id}")
+
                 h_score = home.get("score")
                 a_score = away.get("score")
+
+                # Si Biwenger aún no ha copiado el score al torneo pero es la ronda activa/pasada,
+                # lo rescatamos de los lineups del usuario (por ID de ronda o por R11)
+                if h_score is None and es_pasada_o_activa:
+                    u_pts = puntos_map.get(h_id, {})
+                    h_score = u_pts.get(r_id, u_pts.get(r_short))
+                if a_score is None and es_pasada_o_activa:
+                    u_pts = puntos_map.get(a_id, {})
+                    a_score = u_pts.get(r_id, u_pts.get(r_short))
+
+                # Si la jornada ya se jugó (alguien tiene puntos o es < active_idx) y sigue None, es 0
+                if (h_score is not None or a_score is not None) or (
+                    isinstance(idx, int) and isinstance(active_idx, int) and idx < active_idx
+                ):
+                    h_score = h_score if h_score is not None else 0
+                    a_score = a_score if a_score is not None else 0
+                    algun_partido_jugado = True
 
                 partidos.append({
                     "l": h_name,
@@ -188,13 +390,28 @@ def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id)
                     "v": a_name,
                     "gv": a_score if a_score is not None else "",
                 })
-            rondas_formateadas.append({"jornada": titulo_jornada, "partidos": partidos})
+
+            if algun_partido_jugado:
+                if isinstance(idx, int):
+                    ultima_ronda_torneo_num = idx
+                m_liga = re.search(r"(\d+)", r_short)
+                if m_liga:
+                    ultima_jornada_liga_num = int(m_liga.group(1))
+
+            rondas_formateadas.append({
+                "index": idx,
+                "activa": (idx == active_idx),
+                "jornada": titulo_jornada,
+                "partidos": partidos,
+            })
 
         t_info = {
             "id": tid,
             "nombre": t_detail.get("name", t_summary.get("name")),
             "tipo": t_detail.get("type"),
             "estado": t_detail.get("status"),
+            "ronda_activa": ultima_ronda_torneo_num,
+            "jornada_liga_actual": ultima_jornada_liga_num,
             "fases": [],
         }
 
@@ -256,108 +473,7 @@ def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id)
             t_info["fases"].append(s_info)
 
         torneos_completos.append(t_info)
-    return torneos_completos
-
-
-def fetch_teams_details(token, league, user, standings, catalog):
-    record_jornada = {"equipo": "—", "puntos": 0, "jornada": "—"}
-    mejores_fichajes = []
-    detalles_equipos = []
-
-    for row in standings:
-        uid = row["id"]
-        udata = fetch(
-            BASE_API, token, league, user,
-            f"user/{uid}",
-            {"fields": "*,account,players(*,owner),lineups(*),seasons,stats"},
-        )
-        if not udata:
-            continue
-
-        lineups = udata.get("lineups", [])
-        jornadas_pts = []
-        veces_primero_jornada = 0
-        max_rnd_equipo = 0
-
-        items_lineup = list(lineups.values()) if isinstance(lineups, dict) else list(lineups)
-        for idx_j, lp in enumerate(items_lineup, start=1):
-            if not isinstance(lp, dict):
-                continue
-            pts = lp.get("points") or 0
-            if pts > max_rnd_equipo:
-                max_rnd_equipo = pts
-
-            pos_j = lp.get("position")
-            if pos_j == 1:
-                veces_primero_jornada += 1
-
-            rnd = lp.get("round")
-            if isinstance(rnd, dict) and rnd.get("name"):
-                rname = rnd.get("name")
-            elif isinstance(rnd, (int, str)) and str(rnd).isdigit():
-                rname = f"Jornada {rnd}"
-            else:
-                rname = f"Jornada {idx_j}"
-
-            jornadas_pts.append({
-                "jornada": rname,
-                "puntos": pts,
-                "posicion_jornada": pos_j,
-                "ideal": lp.get("ideal", lp.get("count")),
-            })
-            if pts > record_jornada["puntos"]:
-                record_jornada = {"equipo": row["equipo"], "puntos": pts, "jornada": rname}
-
-        players = udata.get("players", [])
-        plantilla = []
-        valor_total = 0
-        incremento_total = 0
-
-        for pl in players:
-            pid = int(pl.get("id", 0))
-            info = catalog.get(pid, {})
-            owner_info = pl.get("owner") or {}
-            precio_actual = info.get("precio", 0)
-            inc_actual = info.get("incremento", 0)
-            valor_total += precio_actual
-            incremento_total += inc_actual
-
-            entry = {
-                "id": pid,
-                "nombre": info.get("nombre", f"Jugador #{pid}"),
-                "club": info.get("club", ""),
-                "posicion": info.get("posicion"),
-                "puntos_totales": info.get("puntos", 0),
-                "precio_actual": precio_actual,
-                "incremento_diario": inc_actual,
-                "precio_compra": owner_info.get("price", 0),
-                "clausula": owner_info.get("clause", 0),
-                "propietario": row["equipo"],
-            }
-            plantilla.append(entry)
-            mejores_fichajes.append(entry)
-
-        row["valor_equipo"] = valor_total or udata.get("teamValue", 0)
-        row["incremento_diario"] = incremento_total
-        row["num_jugadores"] = len(plantilla)
-        row["victorias_jornada"] = veces_primero_jornada
-
-        detalles_equipos.append({
-            "id": uid,
-            "equipo": row["equipo"],
-            "valor_equipo": row["valor_equipo"],
-            "incremento_diario": incremento_total,
-            "num_jugadores": len(plantilla),
-            "victorias_jornada": veces_primero_jornada,
-            "max_rnd": max_rnd_equipo,
-            "medallas_temporadas": udata.get("seasons", []),
-            "stats_perfil": udata.get("stats", {}),
-            "jornadas": jornadas_pts,
-            "plantilla": sorted(plantilla, key=lambda x: x["puntos_totales"], reverse=True),
-        })
-
-    mejores_fichajes.sort(key=lambda x: x["puntos_totales"], reverse=True)
-    return detalles_equipos, record_jornada, mejores_fichajes[:15]
+    return torneos_completos, ultima_jornada_liga_num, ultima_ronda_torneo_num
 
 
 def normalize_standings(league_data):
@@ -377,6 +493,47 @@ def normalize_standings(league_data):
     return sorted(rows, key=lambda x: (x["posicion"] is None, x["posicion"], -x["puntos"]))
 
 
+def update_calendar_rows_in_html(html, j_liga):
+    """Actualiza las clases past/current y la etiqueta Actual en la tabla #calendario del HTML."""
+    def replace_tr(match):
+        tr_open = match.group(1)
+        tr_content = match.group(2)
+        tr_close = match.group(3)
+
+        m_j = re.search(r'<td class="jnum">J(\d+)</td>', tr_content)
+        if not m_j:
+            return match.group(0)
+        j_num = int(m_j.group(1))
+
+        # Quitar cualquier <span class="now-pill">Actual</span> previo
+        tr_content = re.sub(r'<span class="now-pill">.*?</span>', '', tr_content)
+
+        # Conservar la clase 'inter' si la fila es intersemanal
+        has_inter = 'inter' in tr_open
+        classes = []
+        if j_num < j_liga:
+            classes.append("past")
+        elif j_num == j_liga:
+            classes.append("current")
+        if has_inter:
+            classes.append("inter")
+
+        new_tr_open = f'<tr class="{" ".join(classes)}">' if classes else "<tr>"
+
+        # Si es la jornada actual, inyectar el pill 'Actual' dentro de <td class="jdate">
+        if j_num == j_liga:
+            tr_content = re.sub(
+                r'(<td class="jdate">.*?)(</td>)',
+                r'\1<span class="now-pill">Actual</span>\2',
+                tr_content,
+                count=1,
+            )
+
+        return f"{new_tr_open}{tr_content}{tr_close}"
+
+    return re.sub(r'(<tr[^>]*>)(.*?<td class="jnum">J\d+</td>.*?)(</tr>)', replace_tr, html)
+
+
 def update_html_in_place(summary):
     if not HTML_FILE.exists():
         print(f"[INFO] No se encontro {HTML_FILE}; solo se genero salida/datos_liga.json.")
@@ -384,7 +541,7 @@ def update_html_in_place(summary):
 
     html = HTML_FILE.read_text(encoding="utf-8")
 
-    # Inyectar JSON completo en <script id="biwenger-live-data">
+    # 1. Actualizar JSON embebido
     json_script = (
         f'<script id="biwenger-live-data" type="application/json">\n'
         f'{json.dumps(summary, ensure_ascii=False, indent=2)}\n'
@@ -400,16 +557,37 @@ def update_html_in_place(summary):
     else:
         html = html.replace("</body>", f"{json_script}\n</body>")
 
+    # 2. Actualizar cabecera, subtítulos de Apertura y tabla del Calendario (Sección 04)
+    j_liga = summary.get("jornada_liga_actual", 11)
+    r_torneo = summary.get("ronda_torneo_actual", 10)
+
+    html = re.sub(
+        r'(<div class="hero-badge" id="live-badge">).*?(</div>)',
+        rf'\g<1>En vivo · Jornada {j_liga} (Apertura J{r_torneo})\g<2>',
+        html,
+    )
+    html = re.sub(
+        r'● J\d+ Disputada',
+        f'● J{r_torneo} Disputada',
+        html,
+    )
+    html = re.sub(
+        r'Liga Apertura \(J\d+ a J\d+\)',
+        f'Liga Apertura (J1 a J{r_torneo})',
+        html,
+    )
+    html = update_calendar_rows_in_html(html, j_liga)
+
     HTML_FILE.write_text(html, encoding="utf-8")
-    print(f"[OK] Web actualizada automaticamente en: {HTML_FILE}")
+    print(f"[OK] Web actualizada automaticamente en: {HTML_FILE} (Liga J{j_liga} | Torneo Ronda {r_torneo})")
 
 
 def main():
     token = login()
     league = LEAGUE_ID
-    user = USER_ID
+    user = resolve_user_id(token, league, USER_ID)
 
-    print(f"\nDescargando datos de la liga {league} (usuario {user})...")
+    print(f"\nDescargando datos de la liga {league} (usuario {user}, version {VERSION})...")
     league_data = fetch(
         BASE_API, token, league, user,
         "league",
@@ -426,19 +604,23 @@ def main():
     standings = normalize_standings(league_data)
     user_names_by_id = {r["id"]: r["equipo"] for r in standings}
 
-    print("\nDescargando torneos activos (Liga Apertura)...")
-    torneos = fetch_tournaments_detail(token, league, user, league_data, user_names_by_id)
-
     print("\nDescargando catalogo de LaLiga y perfiles completos de los 10 equipos...")
     catalog, _ = fetch_laliga_players(score_id=1)
-    equipos_detalle, record_jornada, top_fichajes = fetch_teams_details(
+    equipos_detalle, record_jornada, top_fichajes, puntos_map = fetch_teams_details(
         token, league, user, standings, catalog
+    )
+
+    print("\nDescargando torneos activos (Liga Apertura) y cruzando puntuaciones...")
+    torneos, j_liga, r_torneo = fetch_tournaments_detail(
+        token, league, user, league_data, user_names_by_id, puntos_map
     )
 
     summary = {
         "ultima_actualizacion": datetime.now().strftime("%d/%m/%Y %H:%M"),
+        "jornada_liga_actual": j_liga,
+        "ronda_torneo_actual": r_torneo,
         "bote_total_euros": 200,
-        "clasificacion": [{k: v for k, v in r.items() if k != "icono"} for r in standings],
+        "clasificacion": standings,
         "torneos": torneos,
         "premios_individuales": {
             "record_puntuacion_jornada": record_jornada,
@@ -448,7 +630,7 @@ def main():
     }
     save("datos_liga.json", summary)
 
-    print("\n=== RANKING FIFA (PICAS AS) ===")
+    print(f"\n=== RANKING FIFA (PICAS AS) - LIGA J{j_liga} / TORNEO J{r_torneo} ===")
     for r in standings:
         val_fmt = f"{r['valor_equipo']:,}".replace(",", ".")
         inc_fmt = f"{r['incremento_diario']:+,}".replace(",", ".")

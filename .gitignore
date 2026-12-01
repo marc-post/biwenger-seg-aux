@@ -1,0 +1,4 @@
+salida/
+*.bak
+__pycache__/
+.env

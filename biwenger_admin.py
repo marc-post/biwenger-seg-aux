@@ -639,6 +639,13 @@ def update_html_in_place(summary):
         rf'\g<1>En vivo · Jornada {j_liga} (Apertura J{r_torneo})\g<2>',
         html,
     )
+    ultima_act = summary.get("ultima_actualizacion", "")
+    if ultima_act:
+        html = re.sub(
+            r'(<span class="hero-updated" id="hero-updated">).*?(</span>)',
+            rf'\g<1>&#128337; Act.: {ultima_act}\g<2>',
+            html,
+        )
     html = re.sub(
         r'● J\d+ Disputada',
         f'● J{r_torneo} Disputada',

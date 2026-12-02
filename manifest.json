@@ -1,0 +1,26 @@
+{
+  "name": "Biwenger Seg.Aux 2026/27",
+  "short_name": "Seg.Aux 26/27",
+  "description": "Clasificación en vivo, Liga Apertura/Clausura, Ranking FIFA, Bote de 200 €, Calendario y Palmarés Histórico.",
+  "start_url": "./biwenger-seg-aux-2026-27.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120d0d",
+  "theme_color": "#120d0d",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

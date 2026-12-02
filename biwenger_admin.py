@@ -493,8 +493,63 @@ def normalize_standings(league_data):
     return sorted(rows, key=lambda x: (x["posicion"] is None, x["posicion"], -x["puntos"]))
 
 
-def update_calendar_rows_in_html(html, j_liga):
-    """Actualiza las clases past/current y la etiqueta Actual en la tabla #calendario del HTML."""
+def detect_round_status(rounds_map, fallback_j_liga):
+    """Determina desde Biwenger si hay una jornada en directo o estamos entre jornadas."""
+    main_rounds = []
+    for r in (rounds_map or {}).values():
+        if not isinstance(r, dict) or r.get("part"):
+            continue
+        short = str(r.get("short") or "").strip()
+        name = str(r.get("name") or "").strip()
+        m = re.match(r"^J(\d+)$", short, re.IGNORECASE) or re.match(r"^Jornada\s+(\d+)$", name, re.IGNORECASE)
+        if not m:
+            continue
+        j_num = int(m.group(1))
+        status = str(r.get("status") or "").strip().lower()
+        main_rounds.append((j_num, status))
+
+    if not main_rounds:
+        return {
+            "en_directo": True,
+            "jornada_actual": fallback_j_liga,
+            "jornada_anterior": fallback_j_liga - 1 if fallback_j_liga > 1 else None,
+            "jornada_siguiente": fallback_j_liga + 1 if fallback_j_liga < 38 else None,
+        }
+
+    active = sorted(j for j, st in main_rounds if st and st not in ("finished", "pending"))
+    finished = sorted(j for j, st in main_rounds if st == "finished")
+    pending = sorted(j for j, st in main_rounds if st == "pending")
+
+    if active:
+        j_live = active[-1]
+        return {
+            "en_directo": True,
+            "jornada_actual": j_live,
+            "jornada_anterior": j_live - 1 if j_live > 1 else None,
+            "jornada_siguiente": j_live + 1 if j_live < 38 else None,
+        }
+
+    if finished:
+        j_prev = finished[-1]
+        next_candidates = [j for j in pending if j > j_prev]
+        j_next = next_candidates[0] if next_candidates else (j_prev + 1 if j_prev < 38 else None)
+        return {
+            "en_directo": False,
+            "jornada_actual": j_prev,
+            "jornada_anterior": j_prev,
+            "jornada_siguiente": j_next,
+        }
+
+    return {
+        "en_directo": False,
+        "jornada_actual": fallback_j_liga,
+        "jornada_anterior": None,
+        "jornada_siguiente": pending[0] if pending else 1,
+    }
+
+
+def update_calendar_rows_in_html(html, j_liga, en_directo=True, j_anterior=None, j_siguiente=None):
+    """Actualiza las clases y etiquetas (Actual o J. anterior / Siguiente J.) en #calendario."""
     def replace_tr(match):
         tr_open = match.group(1)
         tr_content = match.group(2)
@@ -505,26 +560,41 @@ def update_calendar_rows_in_html(html, j_liga):
             return match.group(0)
         j_num = int(m_j.group(1))
 
-        # Quitar cualquier <span class="now-pill">Actual</span> previo
-        tr_content = re.sub(r'<span class="now-pill">.*?</span>', '', tr_content)
+        # Quitar cualquier pill previo (Actual, J. anterior, Siguiente J.)
+        tr_content = re.sub(r'<span class="now-pill[^"]*">.*?</span>', '', tr_content)
 
         # Conservar la clase 'inter' si la fila es intersemanal
         has_inter = 'inter' in tr_open
         classes = []
-        if j_num < j_liga:
-            classes.append("past")
-        elif j_num == j_liga:
-            classes.append("current")
+        pill_html = ""
+
+        if en_directo:
+            if j_num < j_liga:
+                classes.append("past")
+            elif j_num == j_liga:
+                classes.append("current")
+                pill_html = '<span class="now-pill">Actual</span>'
+        else:
+            prev_j = j_anterior if j_anterior is not None else j_liga
+            next_j = j_siguiente if j_siguiente is not None else (prev_j + 1 if prev_j < 38 else None)
+            if prev_j and j_num < prev_j:
+                classes.append("past")
+            elif prev_j and j_num == prev_j:
+                classes.extend(["past", "prev-round"])
+                pill_html = '<span class="now-pill prev-pill">J. anterior</span>'
+            elif next_j and j_num == next_j:
+                classes.append("next-round")
+                pill_html = '<span class="now-pill next-pill">Siguiente J.</span>'
+
         if has_inter:
             classes.append("inter")
 
         new_tr_open = f'<tr class="{" ".join(classes)}">' if classes else "<tr>"
 
-        # Si es la jornada actual, inyectar el pill 'Actual' dentro de <td class="jdate">
-        if j_num == j_liga:
+        if pill_html:
             tr_content = re.sub(
                 r'(<td class="jdate">.*?)(</td>)',
-                r'\1<span class="now-pill">Actual</span>\2',
+                rf'\1{pill_html}\2',
                 tr_content,
                 count=1,
             )
@@ -560,6 +630,9 @@ def update_html_in_place(summary):
     # 2. Actualizar cabecera, subtítulos de Apertura y tabla del Calendario (Sección 04)
     j_liga = summary.get("jornada_liga_actual", 11)
     r_torneo = summary.get("ronda_torneo_actual", 10)
+    en_directo = summary.get("jornada_en_directo", True)
+    j_anterior = summary.get("jornada_anterior")
+    j_siguiente = summary.get("jornada_siguiente")
 
     html = re.sub(
         r'(<div class="hero-badge" id="live-badge">).*?(</div>)',
@@ -576,10 +649,17 @@ def update_html_in_place(summary):
         f'Liga Apertura (J1 a J{r_torneo})',
         html,
     )
-    html = update_calendar_rows_in_html(html, j_liga)
+    html = update_calendar_rows_in_html(
+        html,
+        j_liga,
+        en_directo=en_directo,
+        j_anterior=j_anterior,
+        j_siguiente=j_siguiente,
+    )
 
     HTML_FILE.write_text(html, encoding="utf-8")
-    print(f"[OK] Web actualizada automaticamente en: {HTML_FILE} (Liga J{j_liga} | Torneo Ronda {r_torneo})")
+    estado_txt = "en directo" if en_directo else f"entre J{j_anterior} y J{j_siguiente}"
+    print(f"[OK] Web actualizada automaticamente en: {HTML_FILE} (Liga J{j_liga} [{estado_txt}] | Torneo Ronda {r_torneo})")
 
 
 def main():
@@ -605,7 +685,7 @@ def main():
     user_names_by_id = {r["id"]: r["equipo"] for r in standings}
 
     print("\nDescargando catalogo de LaLiga y perfiles completos de los 10 equipos...")
-    catalog, _ = fetch_laliga_players(score_id=1)
+    catalog, rounds_map = fetch_laliga_players(score_id=1)
     equipos_detalle, record_jornada, top_fichajes, puntos_map = fetch_teams_details(
         token, league, user, standings, catalog
     )
@@ -615,9 +695,15 @@ def main():
         token, league, user, league_data, user_names_by_id, puntos_map
     )
 
+    round_state = detect_round_status(rounds_map, j_liga)
+    j_liga = round_state["jornada_actual"] or j_liga
+
     summary = {
         "ultima_actualizacion": datetime.now().strftime("%d/%m/%Y %H:%M"),
         "jornada_liga_actual": j_liga,
+        "jornada_en_directo": round_state["en_directo"],
+        "jornada_anterior": round_state["jornada_anterior"],
+        "jornada_siguiente": round_state["jornada_siguiente"],
         "ronda_torneo_actual": r_torneo,
         "bote_total_euros": 200,
         "clasificacion": standings,

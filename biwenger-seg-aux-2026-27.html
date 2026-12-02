@@ -501,17 +501,40 @@
   .cal-table tr.current td.jnum { color: var(--red); text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
   .cal-table tr.current td.jdate { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
 
+  .cal-table tr.prev-round td:not(.month-cell) {
+    background: #f5e6e8;
+    border-top: 1.5px solid rgba(209, 0, 31, 0.45);
+    border-bottom: 1.5px solid rgba(209, 0, 31, 0.45);
+  }
+  .cal-table tr.prev-round td.jnum { color: var(--red); font-weight: 800; }
+  .cal-table tr.prev-round td.jdate { font-weight: 700; color: var(--ink); }
+  .cal-table tr.prev-round .tag { opacity: 0.72; }
+
+  .cal-table tr.next-round td:not(.month-cell) {
+    background: #f0fdf4;
+    border-top: 2px solid #16a34a;
+    border-bottom: 2px solid #16a34a;
+  }
+  .cal-table tr.next-round td.jnum { color: #15803d; text-decoration: underline; text-underline-offset: 3px; font-weight: 800; }
+  .cal-table tr.next-round td.jdate { font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: #16a34a; text-underline-offset: 3px; }
+
   html[data-theme="dark"] .cal-table tr.inter td { background: #221417; }
   html[data-theme="dark"] .cal-table tr.past td:not(.month-cell) { background: #120e0f; color: #66585a; }
   html[data-theme="dark"] .cal-table tr.current td:not(.month-cell) { background: #2b1217; }
+  html[data-theme="dark"] .cal-table tr.prev-round td:not(.month-cell) { background: #241115; color: #d6c5c8; }
+  html[data-theme="dark"] .cal-table tr.next-round td:not(.month-cell) { background: #102418; }
+  html[data-theme="dark"] .cal-table tr.next-round td.jnum { color: #4ade80; }
   html[data-theme="dark"] .month-cell { background: #171214 !important; }
 
   .now-pill {
     display: inline-block; background: var(--red); color: #fff;
     font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700;
     padding: 1px 6px; border-radius: 4px; margin-left: 6px; text-transform: uppercase;
-    vertical-align: middle; text-decoration: none;
+    vertical-align: middle; text-decoration: none; white-space: nowrap;
   }
+  .now-pill.prev-pill { background: var(--red); color: #fff; }
+  .now-pill.next-pill { background: #16a34a; color: #fff; }
+  html[data-theme="dark"] .now-pill.next-pill { background: #15803d; color: #fff; }
   .month-cell { font-family: 'Anton', sans-serif; color: var(--red); font-size: 13px; border-right: 1px solid var(--line); background: #fff !important; }
   .jnum { font-family: 'JetBrains Mono', monospace; font-weight: 700; width: 58px; white-space: nowrap; }
   .jdate { white-space: nowrap; width: 145px; }
@@ -589,16 +612,47 @@
   .p-3 .podium-step { height: 72px; background: linear-gradient(180deg, #c27849 0%, #7c3f1c 100%); color: #fff; }
 
 /* VITRINA ESTILO DAZN + TOOLTIP INTERACTIVO */
+  .vitrina-head-actions {
+    display: inline-flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap;
+  }
+  .vitrina-expand-btn {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(255,255,255,0.08); color: #f8fafc;
+    border: 1px solid rgba(255,255,255,0.22); border-radius: 7px;
+    padding: 4px 8px; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    transition: background .15s, border-color .15s, color .15s, transform .12s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .vitrina-expand-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .vitrina-expand-btn:hover { background: rgba(255,255,255,0.16); border-color: rgba(255,255,255,0.4); }
+  .vitrina-expand-btn.expanded {
+    background: rgba(209, 0, 31, 0.35); border-color: var(--gold); color: #fde047;
+  }
+
   .trophy-legend {
     display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px;
     background: #181113; border-bottom: 1px solid #2e2023; align-items: center;
   }
   .tl-item {
     display: inline-flex; align-items: center; gap: 6px;
-    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
     padding: 4px 10px; border-radius: 8px; font-size: 11px; color: #e5d5d7;
+    font-family: inherit; cursor: pointer;
+    transition: background .15s, border-color .15s, opacity .15s, transform .12s, box-shadow .15s;
+    user-select: none; -webkit-tap-highlight-color: transparent;
   }
-  .tl-item svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .tl-item:hover { background: rgba(255,255,255,0.11); border-color: rgba(255,255,255,0.28); }
+  .tl-item.active {
+    background: rgba(209, 0, 31, 0.28); border-color: var(--gold); color: #fff;
+    box-shadow: 0 0 0 1px rgba(253, 224, 71, 0.35);
+  }
+  .trophy-legend.has-filter .tl-item:not(.active) { opacity: 0.48; }
+  .trophy-legend.has-filter .tl-item:not(.active):hover { opacity: 0.85; }
+  .tl-item.tl-all { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .tl-item svg { width: 16px; height: 16px; flex-shrink: 0; pointer-events: none; }
+  .tl-item span, .tl-item b { pointer-events: none; }
   .tl-item b { font-family: 'JetBrains Mono', monospace; color: #fde047; font-size: 10px; }
 
   .vitrina-list {
@@ -635,8 +689,11 @@
 
   .v-shelf {
     display: flex; align-items: center; flex-wrap: nowrap; gap: 3px;
-    padding: 8px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding: 8px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; min-width: 0;
     background: repeating-linear-gradient(90deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 34px, transparent 34px, transparent 68px);
+  }
+  .vitrina-list.v-expanded .v-shelf {
+    flex-wrap: wrap; overflow-x: visible; align-content: center; row-gap: 6px;
   }
   .t-unit {
     display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-end;
@@ -672,6 +729,12 @@
 
   /* VISTA MÓVIL ULTRA-COMPACTA PARA VER MÁS TROFEOS */
   @media (max-width: 680px) {
+    .vitrina-head-actions { width: 100%; justify-content: space-between; margin-left: 0; }
+    .vitrina-expand-btn { padding: 4px 8px; font-size: 9.5px; }
+    .trophy-legend { padding: 8px 10px; gap: 5px; }
+    .tl-item { padding: 4px 7px; gap: 4px; font-size: 10px; border-radius: 7px; }
+    .tl-item svg { width: 13px; height: 13px; }
+    .tl-item b { font-size: 9px; }
     .vitrina-list { padding: 10px 8px; gap: 6px; }
     .v-row { grid-template-columns: 108px 1fr 54px; }
     .v-manager {
@@ -683,9 +746,11 @@
     .v-name { font-size: 11px; }
     .v-count-badge { font-size: 8px; margin-top: 1px; }
     .v-shelf { padding: 6px 6px; gap: 2px; }
+    .vitrina-list.v-expanded .v-shelf { row-gap: 4px; column-gap: 2px; }
     .t-unit { min-width: 26px; padding: 2px 1px; }
     .t-unit svg { width: 21px; height: 23px; }
     .t-weight { font-size: 7.5px; padding: 1px 2.5px; }
+    .t-no-cups { font-size: 9.5px; }
     .v-total { padding: 4px 6px; align-items: center; text-align: center; }
     .v-pts { font-size: 15.5px; }
     .v-pts-lbl { font-size: 7px; }
@@ -906,7 +971,7 @@
           <div class="b-card">
             <h4><span class="comp-ico">&#128081;</span> Copa del Rey (15 €)</h4>
             <p>Eliminatorias Ida/Vuelta por sorteo puro. Campeón: 10 € · Subcampeón: 5 €.</p>
-            <div class="b-meta">Jornadas 14 a 18</div>
+            <div class="b-meta">Jornadas 15 a 19</div>
           </div>
           <div class="b-card">
             <h4><span class="comp-ico">&#11088;</span> Champions League (26,25 €)</h4>
@@ -1039,7 +1104,7 @@
               <tr><td class="l"><strong>Liga Apertura</strong></td><td>Regular (J1-18)</td><td>11,25 €</td><td>5,00 €</td><td>2,50 €</td><td class="pts-big">18,75 €</td></tr>
               <tr><td class="l"><strong>Liga Clausura</strong></td><td>Regular (J19-27)</td><td>11,25 €</td><td>5,00 €</td><td>2,50 €</td><td class="pts-big">18,75 €</td></tr>
               <tr><td class="l"><strong>Supercup Ligas</strong></td><td>Regular (J28)</td><td>5,00 €</td><td>—</td><td>—</td><td class="pts-big">5,00 €</td></tr>
-              <tr><td class="l"><strong>Copa del Rey</strong></td><td>Copas (J14-18)</td><td>10,00 €</td><td>5,00 €</td><td>—</td><td class="pts-big">15,00 €</td></tr>
+              <tr><td class="l"><strong>Copa del Rey</strong></td><td>Copas (J15-19)</td><td>10,00 €</td><td>5,00 €</td><td>—</td><td class="pts-big">15,00 €</td></tr>
               <tr><td class="l"><strong>Champions League</strong></td><td>Copas (J26-36)</td><td>17,50 €</td><td>8,75 €</td><td>—</td><td class="pts-big">26,25 €</td></tr>
               <tr><td class="l"><strong>Supercup Copas</strong></td><td>Copas (J37)</td><td>5,00 €</td><td>—</td><td>—</td><td class="pts-big">5,00 €</td></tr>
               <tr><td class="l"><strong>Superliga ORO (Top 5)</strong></td><td>Fase Final (J28-35)</td><td>17,50 €</td><td>8,75 €</td><td>3,75 €</td><td class="pts-big">30,00 €</td></tr>
@@ -1120,12 +1185,12 @@
             <tr class="past"><td class="month-cell" rowspan="4">NOV 26</td><td class="jnum">J11</td><td class="jdate">30 oct <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J11</span></div></td></tr>
             <tr class="past"><td class="jnum">J12</td><td class="jdate">6 nov <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J12</span></div></td></tr>
             <tr class="past"><td class="jnum">J13</td><td class="jdate">20 nov <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J13</span></div></td></tr>
-            <tr class="current"><td class="jnum">J14</td><td class="jdate">27 nov <span class="dow">vie</span><span class="now-pill">Actual</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J14</span><span class="tag tag-copa">Copa Rey CF Ida</span></div></td></tr>
-            <tr><td class="month-cell" rowspan="3">DIC 26</td><td class="jnum">J15</td><td class="jdate">4 dic <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J15</span><span class="tag tag-copa">Copa Rey CF Vuelta</span></div></td></tr>
-            <tr><td class="jnum">J16</td><td class="jdate">11 dic <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J16</span><span class="tag tag-copa">Copa Rey SF Ida</span></div></td></tr>
-            <tr><td class="jnum">J17</td><td class="jdate">18 dic <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J17</span><span class="tag tag-copa">Copa Rey SF Vuelta</span></div></td></tr>
-            <tr><td class="month-cell" rowspan="4">ENE 27</td><td class="jnum">J18</td><td class="jdate">1 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J18</span><span class="tag tag-copa">Copa Rey FINAL</span></div></td></tr>
-            <tr><td class="jnum">J19</td><td class="jdate">8 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J1</span></div></td></tr>
+            <tr class="past prev-round"><td class="jnum">J14</td><td class="jdate">27 nov <span class="dow">vie</span><span class="now-pill prev-pill">J. anterior</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J14</span></div></td></tr>
+            <tr class="next-round"><td class="month-cell" rowspan="3">DIC 26</td><td class="jnum">J15</td><td class="jdate">4 dic <span class="dow">vie</span><span class="now-pill next-pill">Siguiente J.</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J15</span><span class="tag tag-copa">Copa Rey CF Ida</span></div></td></tr>
+            <tr><td class="jnum">J16</td><td class="jdate">11 dic <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J16</span><span class="tag tag-copa">Copa Rey CF Vuelta</span></div></td></tr>
+            <tr><td class="jnum">J17</td><td class="jdate">18 dic <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J17</span><span class="tag tag-copa">Copa Rey SF Ida</span></div></td></tr>
+            <tr><td class="month-cell" rowspan="4">ENE 27</td><td class="jnum">J18</td><td class="jdate">1 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J18</span><span class="tag tag-copa">Copa Rey SF Vuelta</span></div></td></tr>
+            <tr><td class="jnum">J19</td><td class="jdate">8 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J1</span><span class="tag tag-copa">Copa Rey FINAL</span></div></td></tr>
             <tr><td class="jnum">J20</td><td class="jdate">15 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J2</span></div></td></tr>
             <tr><td class="jnum">J21</td><td class="jdate">22 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J3</span></div></td></tr>
             <tr><td class="month-cell" rowspan="4">FEB 27</td><td class="jnum">J22</td><td class="jdate">29 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J4</span></div></td></tr>
@@ -1211,7 +1276,15 @@
     <div class="card-box" style="margin-bottom: 20px; border-color: #2e2023;">
       <div class="box-header">
         <span>&#127942; Vitrina Histórica de Trofeos Ponderados (2016 - 2026)</span>
-        <span class="badge-live">● Ordenado por Puntos Totales</span>
+        <div class="vitrina-head-actions">
+          <span class="badge-live">● Ordenado por Puntos Totales</span>
+          <button type="button" class="vitrina-expand-btn" id="vitrina-expand-btn" aria-expanded="false" title="Expandir trofeos en varias filas">
+            <svg class="veb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 6L8 3l3 3M5 10l3 3 3-3"/>
+            </svg>
+            <span class="veb-lbl">Expandir</span>
+          </button>
+        </div>
       </div>
       <div class="trophy-legend" id="trophy-legend"></div>
       <div class="vitrina-list" id="vitrina-hist"></div>
@@ -1279,6 +1352,9 @@
 {
   "ultima_actualizacion": "01/12/2026 22:33",
   "jornada_liga_actual": 14,
+  "jornada_en_directo": false,
+  "jornada_anterior": 14,
+  "jornada_siguiente": 15,
   "ronda_torneo_actual": 13,
   "bote_total_euros": 200,
   "clasificacion": [
@@ -7600,12 +7676,21 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
       const TYPE_META = {};
       TROPHY_TYPES.forEach(t => { TYPE_META[t.key] = t; });
 
+      let activeTrophyFilter = null;
+      let isVitrinaExpanded = false;
+
       const legendEl = document.getElementById('trophy-legend');
-      if (legendEl) {
-        legendEl.innerHTML = TROPHY_TYPES.map(t => `
-          <div class="tl-item">${TROPHY_SVGS[t.key]}<span>${t.name}</span><b>+${t.w}p</b></div>
-        `).join('');
+      function renderTrophyLegend() {
+        if (!legendEl) return;
+        legendEl.classList.toggle('has-filter', Boolean(activeTrophyFilter));
+        legendEl.innerHTML =
+          `<button type="button" class="tl-item tl-all ${!activeTrophyFilter ? 'active' : ''}" data-type="all" aria-pressed="${!activeTrophyFilter}">Todos</button>` +
+          TROPHY_TYPES.map(t => {
+            const isActive = activeTrophyFilter === t.key;
+            return `<button type="button" class="tl-item ${isActive ? 'active' : ''}" data-type="${t.key}" aria-pressed="${isActive}">${TROPHY_SVGS[t.key]}<span>${t.name}</span><b>+${t.w}p</b></button>`;
+          }).join('');
       }
+      renderTrophyLegend();
 
       // Historial exacto trofeo por trofeo según el Cuadro de Honor por Temporada (2016-17 a 2025-26)
       const HIST_MANAGERS = [
@@ -7727,48 +7812,67 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
       ];
 
       const vitrinaEl = document.getElementById('vitrina-hist');
+      const expandBtn = document.getElementById('vitrina-expand-btn');
       if (vitrinaEl) {
-        vitrinaEl.innerHTML = HIST_MANAGERS.map((m, idx) => {
-          const rank = idx + 1;
-          const rankCls = rank <= 3 ? `rank-${rank}` : '';
-          const totalTrofeos = m.items.length;
+        function renderVitrina() {
+          vitrinaEl.innerHTML = HIST_MANAGERS.map((m, idx) => {
+            const rank = idx + 1;
+            const rankCls = rank <= 3 ? `rank-${rank}` : '';
+            const totalTrofeos = m.items.length;
+            const visibleItems = activeTrophyFilter
+              ? m.items.filter(it => it.type === activeTrophyFilter)
+              : m.items;
+            const visibleCount = visibleItems.length;
 
-          const shelfHtml = totalTrofeos > 0
-            ? m.items.map(it => {
-                const meta = TYPE_META[it.type] || { w: '0,2', cls: '' };
-                return `
-                  <div class="t-unit ${meta.cls}" data-comp="${it.title}" data-season="${it.season}" data-weight="+${meta.w} pts">
-                    ${TROPHY_SVGS[it.type]}
-                    <span class="t-weight">+${meta.w}</span>
+            const shelfHtml = visibleCount > 0
+              ? visibleItems.map(it => {
+                  const meta = TYPE_META[it.type] || { w: '0,2', cls: '' };
+                  return `
+                    <div class="t-unit ${meta.cls}" data-comp="${it.title}" data-season="${it.season}" data-weight="+${meta.w} pts">
+                      ${TROPHY_SVGS[it.type]}
+                      <span class="t-weight">+${meta.w}</span>
+                    </div>
+                  `;
+                }).join('')
+              : `<span class="t-no-cups">${activeTrophyFilter ? 'Sin trofeos de este tipo' : '0 títulos registrados'}</span>`;
+
+            const badgeText = activeTrophyFilter
+              ? `🏆 ${visibleCount} / ${totalTrofeos}`
+              : `🏆 ${totalTrofeos} trofeo${totalTrofeos === 1 ? '' : 's'}`;
+
+            return `
+              <div class="v-row ${rankCls} ${visibleCount === 0 ? 'v-empty' : ''}">
+                <div class="v-manager">
+                  <span class="v-pos">${rank}º</span>
+                  <img class="v-av" src="${avatarUrl(m.name)}" alt="${m.name}" onerror="this.onerror=null;this.src='${fallbackAvatar(m.name)}';">
+                  <div class="v-info">
+                    <div class="v-name">${m.label || m.name}</div>
+                    <span class="v-count-badge">${badgeText}</span>
                   </div>
-                `;
-              }).join('')
-            : `<span class="t-no-cups">0 títulos registrados</span>`;
-
-          return `
-            <div class="v-row ${rankCls} ${totalTrofeos === 0 ? 'v-empty' : ''}">
-              <div class="v-manager">
-                <span class="v-pos">${rank}º</span>
-                <img class="v-av" src="${avatarUrl(m.name)}" alt="${m.name}" onerror="this.onerror=null;this.src='${fallbackAvatar(m.name)}';">
-                <div class="v-info">
-                  <div class="v-name">${m.label || m.name}</div>
-                  <span class="v-count-badge">🏆 ${totalTrofeos} trofeo${totalTrofeos === 1 ? '' : 's'}</span>
+                </div>
+                <div class="v-shelf">${shelfHtml}</div>
+                <div class="v-total">
+                  <span class="v-pts">${m.pts}</span>
+                  <span class="v-pts-lbl">Pts Hist.</span>
                 </div>
               </div>
-              <div class="v-shelf">${shelfHtml}</div>
-              <div class="v-total">
-                <span class="v-pts">${m.pts}</span>
-                <span class="v-pts-lbl">Pts Hist.</span>
-              </div>
-            </div>
-          `;
-        }).join('');
+            `;
+          }).join('');
+        }
+
+        renderVitrina();
 
         // Crear e inicializar el Tooltip interactivo para PC y Móvil
         const cupTip = document.createElement('div');
         cupTip.className = 'cup-tooltip';
         document.body.appendChild(cupTip);
         let tipTimer = null;
+
+        function hideCupTooltip() {
+          clearTimeout(tipTimer);
+          cupTip.classList.remove('show');
+          document.querySelectorAll('.t-unit.active-cup').forEach(el => el.classList.remove('active-cup'));
+        }
 
         function showCupTooltip(unitEl) {
           document.querySelectorAll('.t-unit.active-cup').forEach(el => el.classList.remove('active-cup'));
@@ -7797,6 +7901,36 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
           }, 3200);
         }
 
+        if (legendEl) {
+          legendEl.addEventListener('click', (e) => {
+            const btn = e.target.closest('.tl-item[data-type]');
+            if (!btn) return;
+            e.stopPropagation();
+            const type = btn.getAttribute('data-type');
+            activeTrophyFilter = (type === 'all' || activeTrophyFilter === type) ? null : type;
+            hideCupTooltip();
+            renderTrophyLegend();
+            renderVitrina();
+          });
+        }
+
+        if (expandBtn) {
+          expandBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isVitrinaExpanded = !isVitrinaExpanded;
+            vitrinaEl.classList.toggle('v-expanded', isVitrinaExpanded);
+            expandBtn.classList.toggle('expanded', isVitrinaExpanded);
+            expandBtn.setAttribute('aria-expanded', String(isVitrinaExpanded));
+            expandBtn.title = isVitrinaExpanded
+              ? 'Contraer trofeos a una fila con deslizador'
+              : 'Expandir trofeos en varias filas';
+            expandBtn.innerHTML = isVitrinaExpanded
+              ? `<svg class="veb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l3 3 3-3M5 13l3-3 3 3"/></svg><span class="veb-lbl">Contraer</span>`
+              : `<svg class="veb-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6L8 3l3 3M5 10l3 3 3-3"/></svg><span class="veb-lbl">Expandir</span>`;
+            hideCupTooltip();
+          });
+        }
+
         vitrinaEl.addEventListener('click', (e) => {
           const unit = e.target.closest('.t-unit');
           if (unit) {
@@ -7805,10 +7939,7 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
           }
         });
 
-        document.addEventListener('click', () => {
-          cupTip.classList.remove('show');
-          document.querySelectorAll('.t-unit.active-cup').forEach(el => el.classList.remove('active-cup'));
-        });
+        document.addEventListener('click', hideCupTooltip);
         window.addEventListener('scroll', () => {
           if (cupTip.classList.contains('show')) cupTip.classList.remove('show');
         }, { passive: true });
@@ -7889,6 +8020,13 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
       }
 
       // C) Actualizar dinámicamente la tabla del Calendario (Sección 04)
+      const jornadaEnDirecto = (typeof data.jornada_en_directo === 'boolean') ? data.jornada_en_directo : true;
+      const jornadaActualCal = data.jornada_liga_actual != null ? Number(data.jornada_liga_actual) : ultimaJornadaLiga;
+      const jornadaAnterior = data.jornada_anterior != null ? Number(data.jornada_anterior) : jornadaActualCal;
+      const jornadaSiguiente = data.jornada_siguiente != null
+        ? Number(data.jornada_siguiente)
+        : (jornadaAnterior < 38 ? jornadaAnterior + 1 : null);
+
       const calRows = document.querySelectorAll('#calendario .cal-table tbody tr');
       calRows.forEach(tr => {
         const jCell = tr.querySelector('.jnum');
@@ -7899,23 +8037,45 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
         if (!mJ) return;
         const jNum = parseInt(mJ[1], 10);
 
-        // Limpiar estado previo y quitar pastilla "Actual" fija de J9
-        tr.classList.remove('past', 'current');
+        // Limpiar estado previo y quitar pastillas previas
+        tr.classList.remove('past', 'current', 'prev-round', 'next-round');
         if (dateCell) {
-          const oldPill = dateCell.querySelector('.now-pill');
-          if (oldPill) oldPill.remove();
+          dateCell.querySelectorAll('.now-pill').forEach(p => p.remove());
         }
 
-        // Aplicar estado real según la jornada actual de LaLiga
-        if (jNum < ultimaJornadaLiga) {
-          tr.classList.add('past');
-        } else if (jNum === ultimaJornadaLiga) {
-          tr.classList.add('current');
-          if (dateCell) {
-            const pill = document.createElement('span');
-            pill.className = 'now-pill';
-            pill.textContent = 'Actual';
-            dateCell.appendChild(pill);
+        if (jornadaEnDirecto) {
+          // Jornada en directo: mantener etiqueta "Actual"
+          if (jNum < jornadaActualCal) {
+            tr.classList.add('past');
+          } else if (jNum === jornadaActualCal) {
+            tr.classList.add('current');
+            if (dateCell) {
+              const pill = document.createElement('span');
+              pill.className = 'now-pill';
+              pill.textContent = 'Actual';
+              dateCell.appendChild(pill);
+            }
+          }
+        } else {
+          // Periodo entre jornadas: marcar "J. anterior" (en rojo) y "Siguiente J."
+          if (jornadaAnterior && jNum < jornadaAnterior) {
+            tr.classList.add('past');
+          } else if (jornadaAnterior && jNum === jornadaAnterior) {
+            tr.classList.add('past', 'prev-round');
+            if (dateCell) {
+              const pill = document.createElement('span');
+              pill.className = 'now-pill prev-pill';
+              pill.textContent = 'J. anterior';
+              dateCell.appendChild(pill);
+            }
+          } else if (jornadaSiguiente && jNum === jornadaSiguiente) {
+            tr.classList.add('next-round');
+            if (dateCell) {
+              const pill = document.createElement('span');
+              pill.className = 'now-pill next-pill';
+              pill.textContent = 'Siguiente J.';
+              dateCell.appendChild(pill);
+            }
           }
         }
       });

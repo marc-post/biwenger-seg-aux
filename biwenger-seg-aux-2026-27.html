@@ -1150,6 +1150,295 @@
     color: #fda4af;
   }
   .table-scroll-shell.can-scroll-right::after { opacity: 1; }
+
+  /* COPA DEL REY · CUADRO Y ELIMINATORIAS EN VIVO */
+  .copa-stage-bar {
+    display: flex; gap: 6px; padding: 10px 14px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    background: var(--card-hi); border-bottom: 1px solid var(--line); scrollbar-width: none;
+  }
+  .copa-stage-bar::-webkit-scrollbar { display: none; }
+  .copa-stage-pill {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    padding: 5px 10px; border-radius: 8px; cursor: pointer; transition: .15s; white-space: nowrap;
+  }
+  .copa-stage-pill:hover { border-color: var(--red); color: var(--ink); }
+  .copa-stage-pill.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .copa-body { padding: 14px; display: flex; flex-direction: column; gap: 16px; background: var(--bg); }
+  .copa-phase-title {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    font-family: 'Anton', sans-serif; font-size: 16px; color: var(--ink); letter-spacing: 0.02em;
+    margin-bottom: 8px;
+  }
+  .copa-phase-title span {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--red); font-weight: 700;
+    text-transform: uppercase;
+  }
+  .copa-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 10px; }
+  @media (max-width: 640px) { .copa-grid { grid-template-columns: 1fr; } .copa-body { padding: 10px; } }
+  .copa-tie {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .copa-tie.is-final { border: 1.5px solid var(--gold); box-shadow: 0 6px 22px rgba(212, 165, 40, 0.2); }
+  .copa-tie.my-tie { border-color: var(--gold); box-shadow: 0 0 0 1.5px rgba(212, 165, 40, 0.55), var(--shadow); }
+  .copa-tie-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 10px; background: var(--card-hi); border-bottom: 1px solid var(--line);
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--muted);
+    text-transform: uppercase;
+  }
+  .copa-tie.is-final .copa-tie-head { background: linear-gradient(90deg, rgba(234,179,8,0.22), rgba(209,0,31,0.16)); color: var(--ink); }
+  .copa-tie-cols {
+    display: grid; grid-template-columns: 1fr 44px 44px 48px; align-items: center; gap: 4px;
+    padding: 4px 10px 2px; font-family: 'JetBrains Mono', monospace; font-size: 8.5px;
+    color: var(--muted); text-transform: uppercase; text-align: center;
+  }
+  .copa-tie-cols.single-leg { grid-template-columns: 1fr 56px; }
+  .copa-tie-cols span:first-child { text-align: left; }
+  .copa-team-row {
+    display: grid; grid-template-columns: 1fr 44px 44px 48px; align-items: center; gap: 4px;
+    padding: 7px 10px; border-top: 1px dashed var(--line); font-size: 12.5px;
+  }
+  .copa-team-row.single-leg { grid-template-columns: 1fr 56px; }
+  .copa-team-row.winner { background: rgba(22, 163, 74, 0.08); }
+  .copa-team-row.bye-row { opacity: 0.58; font-style: italic; }
+  .copa-team-cell { display: flex; align-items: center; gap: 7px; min-width: 0; font-weight: 600; }
+  .copa-team-cell[data-team] { cursor: pointer; }
+  .copa-team-cell[data-team]:hover span { color: var(--red); text-decoration: underline; }
+  .copa-team-cell img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--line); background: #fff; flex-shrink: 0; }
+  .copa-team-cell .copa-tbd {
+    width: 22px; height: 22px; border-radius: 50%; background: var(--bg); border: 1px dashed var(--line);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); flex-shrink: 0;
+  }
+  .copa-team-cell span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .copa-score {
+    text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    color: var(--muted); background: var(--bg); border-radius: 6px; padding: 3px 4px;
+  }
+  .copa-score.has-val { color: var(--ink); }
+  .copa-score.agg { background: rgba(209, 0, 31, 0.12); color: var(--red); font-family: 'Anton', sans-serif; font-size: 14px; font-weight: 400; }
+  .copa-team-row.winner .copa-score.agg { background: #16a34a; color: #fff; }
+  .copa-bye-note {
+    padding: 5px 10px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+    color: #16a34a; background: rgba(22, 163, 74, 0.08); border-top: 1px solid var(--line);
+    font-weight: 700;
+  }
+  .b-card-link {
+    display: inline-block; margin-top: 7px; background: var(--red); color: #fff;
+    border: none; border-radius: 7px; padding: 4px 9px; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; text-transform: uppercase;
+  }
+  .b-card-link:hover { background: var(--red-dark); }
+
+  /* SALSEO: PREMIOS Y ANTIPREMIOS EN VIVO */
+  .salseo-wrap { margin-top: 18px; }
+  .salseo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px; background: var(--bg); }
+  @media (max-width: 820px) { .salseo-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; } }
+  .salseo-card {
+    background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+    border-radius: 12px; padding: 10px 11px; display: flex; flex-direction: column; gap: 6px;
+    cursor: pointer; transition: transform .15s, border-color .15s;
+  }
+  .salseo-card:hover { transform: translateY(-2px); border-color: var(--red); }
+  .salseo-card.anti { border-top-color: #ef4444; }
+  .salseo-card.cold { border-top-color: #38bdf8; }
+  .salseo-card.good { border-top-color: #16a34a; }
+  .salseo-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .salseo-tag { font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.03em; }
+  .salseo-val { font-family: 'Anton', sans-serif; font-size: 16px; color: var(--red); line-height: 1; white-space: nowrap; }
+  .salseo-card.good .salseo-val { color: #16a34a; }
+  .salseo-card.cold .salseo-val { color: #0284c7; }
+  html[data-theme="dark"] .salseo-card.cold .salseo-val { color: #38bdf8; }
+  .salseo-mgr { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .salseo-mgr img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--line); background: #fff; flex-shrink: 0; }
+  .salseo-mgr strong { font-family: 'Anton', sans-serif; font-size: 14px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: 0.02em; font-weight: 400; }
+  .salseo-sub { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--muted); line-height: 1.25; }
+
+  /* TABLÓN DE MERCADO Y BOMBAZOS */
+  .market-wrap { margin-top: 18px; }
+  .market-kpis {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    padding: 10px 12px; background: var(--card-hi); border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 600px) { .market-kpis { grid-template-columns: 1fr; gap: 6px; } }
+  .mk-kpi { background: var(--card); border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; }
+  .mk-kpi span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; text-transform: uppercase; color: var(--muted); }
+  .mk-kpi strong { display: block; font-family: 'Anton', sans-serif; font-size: 14.5px; color: var(--ink); margin-top: 1px; font-weight: 400; }
+  .mk-kpi small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--red); font-weight: 700; }
+  .market-list { display: flex; flex-direction: column; }
+  .mk-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 12px; border-bottom: 1px solid var(--line); background: var(--card);
+  }
+  .mk-row:last-child { border-bottom: none; }
+  .mk-row.my-mk { background: rgba(212, 165, 40, 0.13); box-shadow: inset 3px 0 0 var(--gold); }
+  .mk-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .mk-info { min-width: 0; }
+  .mk-player { font-weight: 700; font-size: 12.5px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mk-player small { font-weight: 500; color: var(--muted); font-size: 10.5px; }
+  .mk-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+  .mk-buyer { color: var(--ink); font-weight: 700; cursor: pointer; }
+  .mk-buyer:hover { color: var(--red); text-decoration: underline; }
+  .mk-right { text-align: right; flex-shrink: 0; }
+  .mk-amt { display: block; font-family: 'Anton', sans-serif; font-size: 15.5px; color: var(--red); line-height: 1.05; }
+  .mk-diff { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9px; font-weight: 700; }
+  .mk-footer { padding: 8px 12px; text-align: center; background: var(--card-hi); border-top: 1px solid var(--line); }
+  .mk-more-btn {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 8px; cursor: pointer; transition: .15s;
+  }
+  .mk-more-btn:hover { border-color: var(--red); color: var(--red); }
+
+  /* FETICHE / PUFO + CAMPO TÁCTICO 11 TIPO EN BOTTOM-SHEET */
+  .sheet-duel { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .duel-box {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 10px; border-left: 3px solid var(--gold);
+  }
+  .duel-box.pufo { border-left-color: #ef4444; }
+  .duel-box span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .duel-box strong { display: block; font-size: 13px; color: var(--ink); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .duel-box small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+  .sheet-subtabs {
+    display: inline-flex; background: var(--bg); border: 1px solid var(--line);
+    border-radius: 9px; padding: 3px; gap: 3px;
+  }
+  .sheet-subtab {
+    border: none; background: transparent; color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    padding: 4px 10px; border-radius: 7px; cursor: pointer; transition: .15s;
+  }
+  .sheet-subtab.active { background: var(--red); color: #fff; }
+  .pitch-box {
+    position: relative; border-radius: 14px; overflow: hidden;
+    background:
+      repeating-linear-gradient(180deg, #166534 0px, #166534 34px, #15803d 34px, #15803d 68px);
+    border: 2px solid rgba(255,255,255,0.22);
+    padding: 14px 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    min-height: 295px;
+  }
+  .pitch-box::before {
+    content: ''; position: absolute; inset: 8px; border: 1.5px solid rgba(255,255,255,0.28);
+    border-radius: 8px; pointer-events: none;
+  }
+  .pitch-box::after {
+    content: ''; position: absolute; left: 8px; right: 8px; top: 50%; height: 1.5px;
+    background: rgba(255,255,255,0.25); pointer-events: none;
+  }
+  .pitch-circle {
+    position: absolute; left: 50%; top: 50%; width: 64px; height: 64px;
+    transform: translate(-50%, -50%); border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 50%; pointer-events: none;
+  }
+  .pitch-form-badge {
+    position: absolute; top: 10px; right: 12px; z-index: 2;
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+    background: rgba(11, 7, 8, 0.7); color: #fde047; padding: 2px 7px; border-radius: 6px;
+    border: 1px solid rgba(253,224,71,0.35);
+  }
+  .pitch-line {
+    position: relative; z-index: 2;
+    display: flex; justify-content: space-around; align-items: flex-start; gap: 4px;
+  }
+  .pitch-node {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    min-width: 0; max-width: 72px;
+  }
+  .pitch-dot {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(135deg, #1b0c0e, var(--red));
+    border: 2px solid #fff; color: #fff;
+    font-family: 'Anton', sans-serif; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+  }
+  .pitch-dot.gk { background: linear-gradient(135deg, #ca8a04, #eab308); color: #120d0d; }
+  .pitch-name {
+    margin-top: 3px; font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700;
+    color: #fff; background: rgba(11, 7, 8, 0.72); padding: 1px 5px; border-radius: 5px;
+    max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+
+  /* CUENTA ATRÁS EN HERO + GENERADOR DE CARTEL PNG PARA WHATSAPP */
+  .hero-countdown {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    color: #fde047; background: rgba(234, 179, 8, 0.16);
+    border: 1px solid rgba(253, 224, 71, 0.42);
+    padding: 4px 10px; border-radius: 100px; white-space: nowrap;
+  }
+  .hero-countdown.live-now {
+    color: #4ade80; background: rgba(22, 163, 74, 0.22);
+    border-color: rgba(74, 222, 128, 0.5);
+  }
+  .card-gen-btn {
+    height: 38px; padding: 0 11px; border-radius: 10px;
+    border: 1px solid rgba(253, 224, 71, 0.42);
+    background: rgba(234, 179, 8, 0.14); color: #fde047;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 5px;
+    cursor: pointer; transition: .15s; white-space: nowrap;
+  }
+  .card-gen-btn:hover { background: #eab308; color: #120d0d; border-color: #fde047; transform: translateY(-1px); }
+  @media (max-width: 520px) { .card-gen-btn span.cg-txt { display: none; } .card-gen-btn { padding: 0 10px; } }
+
+  .poster-modal {
+    position: fixed; z-index: 105; left: 50%; top: 50%;
+    width: min(460px, 94vw); max-height: 90vh;
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-top: 3px solid var(--gold);
+    border-radius: 18px; box-shadow: 0 22px 64px rgba(0,0,0,0.65);
+    display: flex; flex-direction: column; overflow: hidden;
+    transform: translate(-50%, -46%) scale(0.96); opacity: 0; pointer-events: none;
+    transition: transform .22s cubic-bezier(.2,.85,.25,1), opacity .18s ease;
+  }
+  .poster-modal.open { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+  @media (max-width: 640px) {
+    .poster-modal {
+      left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-width: 100%;
+      max-height: 90vh; border-radius: 20px 20px 0 0; border-left: none; border-right: none; border-bottom: none;
+      transform: translateY(104%); opacity: 1;
+    }
+    .poster-modal.open { transform: translateY(0); }
+  }
+  .poster-head {
+    background: linear-gradient(135deg, #140b0d 0%, #3a0811 100%); color: #fff;
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .poster-head h3 { font-family: 'Anton', sans-serif; font-size: 17px; letter-spacing: 0.03em; color: #fde047; }
+  .poster-body {
+    padding: 12px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+    overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+  }
+  .poster-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .poster-tab {
+    border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    padding: 7px 6px; border-radius: 9px; cursor: pointer; transition: .15s; text-align: center;
+  }
+  .poster-tab.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .poster-preview-wrap {
+    background: #0b0708; border: 1px solid var(--line); border-radius: 12px;
+    padding: 8px; display: flex; justify-content: center; align-items: center;
+  }
+  .poster-preview-wrap canvas {
+    width: 100%; max-width: 320px; height: auto; border-radius: 8px; display: block;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+  }
+  .poster-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .poster-act-btn {
+    border: none; border-radius: 10px; padding: 10px 12px; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    text-transform: uppercase; transition: .15s;
+  }
+  .poster-act-btn.share { background: #25d366; color: #0b090a; }
+  .poster-act-btn.share:hover { background: #16a34a; color: #fff; }
+  .poster-act-btn.dl { background: var(--card-hi); color: var(--ink); border: 1px solid var(--line); }
+  .poster-act-btn.dl:hover { border-color: var(--red); color: var(--red); }
 </style>
 </head>
 <body>
@@ -1185,6 +1474,7 @@
       <a href="#participantes">05 Managers</a>
       <a href="#palmares">06 Palmarés</a>
     </nav>
+    <button class="card-gen-btn" id="cardGenBtn" title="Generar imagen DAZN para WhatsApp">📸 <span class="cg-txt">Cartel</span></button>
     <button class="wa-btn" id="waShareBtn" title="Copiar resumen para WhatsApp">📲 <span class="wa-txt">WhatsApp</span></button>
     <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo Oscuro / Claro">🌙</button>
   </div>
@@ -1204,6 +1494,7 @@
       <div>
         <div class="hero-meta-row">
           <div class="hero-badge" id="live-badge">En vivo · Jornada 14 (Apertura J13)</div>
+          <span class="hero-countdown" id="hero-countdown">&#9203; Cargando próxima jornada...</span>
           <span class="hero-updated" id="hero-updated">&#128337; Act.: 02/12/2026 14:00</span>
         </div>
         <h1>LIGA BIWENGER <em>SEG.AUX</em></h1>
@@ -1238,6 +1529,7 @@
       <div class="sec-head"><span class="sec-num">01</span><h2>Clasificaciones</h2></div>
       <div class="tabs-bar">
         <button class="tab-btn active" data-tab="apertura">Liga Apertura</button>
+        <button class="tab-btn" data-tab="copa">&#128081; Copa del Rey</button>
         <button class="tab-btn" data-tab="fifa">Ranking FIFA</button>
         <button class="tab-btn" data-tab="regular">General J1-J27</button>
         <button class="tab-btn" data-tab="clausura">Liga Clausura</button>
@@ -1332,6 +1624,18 @@
       </div>
     </div>
 
+    <!-- PANEL COPA DEL REY -->
+    <div class="tab-panel" id="panel-copa">
+      <div class="card-box">
+        <div class="box-header">
+          <span>&#128081; Copa del Rey · Eliminatorias (J15 a J21)</span>
+          <span class="badge-live" id="copa-header-badge">● Octavos a Final · 1º: 10 € | 2º: 5 €</span>
+        </div>
+        <div class="copa-stage-bar" id="copa-stage-bar"></div>
+        <div class="copa-body" id="copa-bracket-body"></div>
+      </div>
+    </div>
+
     <!-- ACORDEÓN FASE FINAL Y COPAS -->
     <div class="accordion">
       <button class="acc-btn" onclick="toggleAcc('acc-fase-final')">
@@ -1342,8 +1646,9 @@
         <div class="bracket-grid">
           <div class="b-card">
             <h4><span class="comp-ico">&#128081;</span> Copa del Rey (15 €)</h4>
-            <p>Eliminatorias Ida/Vuelta por sorteo puro. Campeón: 10 € · Subcampeón: 5 €.</p>
-            <div class="b-meta">Jornadas 15 a 19</div>
+            <p>Octavos, Cuartos y Semis (Ida/Vuelta) + Final a partido único. Campeón: 10 € · Subcampeón: 5 €.</p>
+            <div class="b-meta">Jornadas 15 a 21</div>
+            <button type="button" class="b-card-link" id="open-copa-tab-btn">Ver cruces en vivo &rarr;</button>
           </div>
           <div class="b-card">
             <h4><span class="comp-ico">&#11088;</span> Champions League (26,25 €)</h4>
@@ -1477,7 +1782,7 @@
               <tr><td class="l"><strong>Liga Apertura</strong></td><td>Regular (J1-18)</td><td>11,25 €</td><td>5,00 €</td><td>2,50 €</td><td class="pts-big">18,75 €</td></tr>
               <tr><td class="l"><strong>Liga Clausura</strong></td><td>Regular (J19-27)</td><td>11,25 €</td><td>5,00 €</td><td>2,50 €</td><td class="pts-big">18,75 €</td></tr>
               <tr><td class="l"><strong>Supercup Ligas</strong></td><td>Regular (J28)</td><td>5,00 €</td><td>—</td><td>—</td><td class="pts-big">5,00 €</td></tr>
-              <tr><td class="l"><strong>Copa del Rey</strong></td><td>Copas (J15-19)</td><td>10,00 €</td><td>5,00 €</td><td>—</td><td class="pts-big">15,00 €</td></tr>
+              <tr><td class="l"><strong>Copa del Rey</strong></td><td>Copas (J15-21)</td><td>10,00 €</td><td>5,00 €</td><td>—</td><td class="pts-big">15,00 €</td></tr>
               <tr><td class="l"><strong>Champions League</strong></td><td>Copas (J26-36)</td><td>17,50 €</td><td>8,75 €</td><td>—</td><td class="pts-big">26,25 €</td></tr>
               <tr><td class="l"><strong>Supercup Copas</strong></td><td>Copas (J37)</td><td>5,00 €</td><td>—</td><td>—</td><td class="pts-big">5,00 €</td></tr>
               <tr><td class="l"><strong>Superliga ORO (Top 5)</strong></td><td>Fase Final (J28-35)</td><td>17,50 €</td><td>8,75 €</td><td>3,75 €</td><td class="pts-big">30,00 €</td></tr>
@@ -1531,6 +1836,28 @@
         </table>
       </div>
     </div>
+
+    <!-- PREMIOS Y ANTIPREMIOS EN VIVO (SALSEO) -->
+    <div class="card-box salseo-wrap" id="salseo-box">
+      <div class="box-header">
+        <span>&#127917; Salseo Semanal · Premios y Antipremios en Vivo</span>
+        <span class="badge-live">● Pulsa un manager para ver su ficha</span>
+      </div>
+      <div class="salseo-grid" id="salseo-grid"></div>
+    </div>
+
+    <!-- TABLÓN DE MERCADO Y BOMBAZOS -->
+    <div class="card-box market-wrap" id="market-box">
+      <div class="box-header">
+        <span>&#128184; Tablón de Mercado y Bombazos Recientes</span>
+        <span class="badge-live" id="market-count-badge">● Últimos fichajes</span>
+      </div>
+      <div class="market-kpis" id="market-kpis"></div>
+      <div class="market-list" id="market-list"></div>
+      <div class="mk-footer" id="market-footer" style="display:none;">
+        <button type="button" class="mk-more-btn" id="market-more-btn">Ver todos los movimientos</button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1574,13 +1901,13 @@
             <tr class="past"><td class="jnum">J12</td><td class="jdate">6 nov <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J12</span></div></td></tr>
             <tr class="past"><td class="jnum">J13</td><td class="jdate">20 nov <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J13</span></div></td></tr>
             <tr class="past prev-round"><td class="jnum">J14</td><td class="jdate">27 nov <span class="dow">vie</span><span class="now-pill prev-pill">J. anterior</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J14</span></div></td></tr>
-            <tr class="next-round"><td class="month-cell" rowspan="3">DIC 26</td><td class="jnum">J15</td><td class="jdate">4 dic <span class="dow">vie</span><span class="now-pill next-pill">Siguiente J.</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J15</span><span class="tag tag-copa">Copa Rey CF Ida</span></div></td></tr>
-            <tr><td class="jnum">J16</td><td class="jdate">11 dic <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J16</span><span class="tag tag-copa">Copa Rey CF Vuelta</span></div></td></tr>
-            <tr><td class="jnum">J17</td><td class="jdate">18 dic <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J17</span><span class="tag tag-copa">Copa Rey SF Ida</span></div></td></tr>
-            <tr><td class="month-cell" rowspan="4">ENE 27</td><td class="jnum">J18</td><td class="jdate">1 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J18</span><span class="tag tag-copa">Copa Rey SF Vuelta</span></div></td></tr>
-            <tr><td class="jnum">J19</td><td class="jdate">8 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J1</span><span class="tag tag-copa">Copa Rey FINAL</span></div></td></tr>
-            <tr><td class="jnum">J20</td><td class="jdate">15 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J2</span></div></td></tr>
-            <tr><td class="jnum">J21</td><td class="jdate">22 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J3</span></div></td></tr>
+            <tr class="next-round"><td class="month-cell" rowspan="3">DIC 26</td><td class="jnum">J15</td><td class="jdate">4 dic <span class="dow">vie</span><span class="now-pill next-pill">Siguiente J.</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J15</span><span class="tag tag-copa">Copa Rey 1/8 Ida</span></div></td></tr>
+            <tr><td class="jnum">J16</td><td class="jdate">11 dic <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J16</span><span class="tag tag-copa">Copa Rey 1/8 Vuelta</span></div></td></tr>
+            <tr><td class="jnum">J17</td><td class="jdate">18 dic <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J17</span><span class="tag tag-copa">Copa Rey 1/4 Ida</span></div></td></tr>
+            <tr><td class="month-cell" rowspan="4">ENE 27</td><td class="jnum">J18</td><td class="jdate">1 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-apertura">Apertura J18</span><span class="tag tag-copa">Copa Rey 1/4 Vuelta</span></div></td></tr>
+            <tr><td class="jnum">J19</td><td class="jdate">8 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J1</span><span class="tag tag-copa">Copa Rey SF Ida</span></div></td></tr>
+            <tr><td class="jnum">J20</td><td class="jdate">15 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J2</span><span class="tag tag-copa">Copa Rey SF Vuelta</span></div></td></tr>
+            <tr><td class="jnum">J21</td><td class="jdate">22 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J3</span><span class="tag tag-copa">Copa Rey FINAL</span></div></td></tr>
             <tr><td class="month-cell" rowspan="4">FEB 27</td><td class="jnum">J22</td><td class="jdate">29 ene <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J4</span></div></td></tr>
             <tr><td class="jnum">J23</td><td class="jdate">5 feb <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J5</span></div></td></tr>
             <tr><td class="jnum">J24</td><td class="jdate">12 feb <span class="dow">vie</span></td><td><div class="jtags"><span class="tag tag-clausura">Clausura J6</span></div></td></tr>
@@ -1738,6 +2065,30 @@
   <div class="sheet-handle"></div>
   <div class="sheet-head" id="sheet-head"></div>
   <div class="sheet-body" id="sheet-body"></div>
+</div>
+
+<!-- MODAL GENERADOR DE CARTEL PNG PARA WHATSAPP -->
+<div class="sheet-overlay" id="poster-overlay"></div>
+<div class="poster-modal" id="poster-modal" role="dialog" aria-modal="true" aria-labelledby="poster-modal-title">
+  <div class="sheet-handle"></div>
+  <div class="poster-head">
+    <h3 id="poster-modal-title">&#128248; Cartel Oficial para WhatsApp</h3>
+    <button type="button" class="sheet-close-btn" id="poster-close-btn" aria-label="Cerrar">&times;</button>
+  </div>
+  <div class="poster-body">
+    <div class="poster-tabs" id="poster-tabs">
+      <button type="button" class="poster-tab active" data-tpl="parte">&#127942; Parte</button>
+      <button type="button" class="poster-tab" data-tpl="copa">&#128081; Copa Rey</button>
+      <button type="button" class="poster-tab" data-tpl="salseo">&#127917; Salseo</button>
+    </div>
+    <div class="poster-preview-wrap">
+      <canvas id="poster-canvas" width="1080" height="1350"></canvas>
+    </div>
+    <div class="poster-actions">
+      <button type="button" class="poster-act-btn share" id="poster-share-btn">&#128242; Compartir</button>
+      <button type="button" class="poster-act-btn dl" id="poster-dl-btn">&#11015;&#65039; Descargar PNG</button>
+    </div>
+  </div>
 </div>
 
 <footer>
@@ -2698,6 +3049,634 @@
           ]
         }
       ]
+    },
+    {
+      "id": 142292,
+      "nombre": "Copa del Rey",
+      "modo": "playoff",
+      "tipo": "playoff",
+      "estado": null,
+      "ronda_activa": 1,
+      "ronda_activa_tipo": "roundOf16",
+      "ronda_activa_vuelta": "home",
+      "jornada_liga_actual": 14,
+      "rondas": [
+        {
+          "index": 1,
+          "activa": true,
+          "jornada": "Octavos Ida (J15 Liga)",
+          "partidos": [
+            {
+              "l": "MarkLenders",
+              "gl": "vs",
+              "v": "Extintores FC",
+              "gv": "",
+              "id": 1,
+              "home_id": 8331187,
+              "away_id": 14282520
+            },
+            {
+              "l": "JUAN VELASCO",
+              "gl": "vs",
+              "v": "Una girafa Camello",
+              "gv": "",
+              "id": 2,
+              "home_id": 8331183,
+              "away_id": 8331180
+            },
+            {
+              "l": "Carlos Gaggotas",
+              "gl": "vs",
+              "v": "caillou",
+              "gv": "",
+              "id": 3,
+              "home_id": 8331181,
+              "away_id": 14282307
+            },
+            {
+              "l": "Auo FC",
+              "gl": "vs",
+              "v": "Dalai-Lama",
+              "gv": "",
+              "id": 5,
+              "home_id": 8331184,
+              "away_id": 12941229
+            },
+            {
+              "l": "Diomande",
+              "gl": "vs",
+              "v": "Quitate el toz",
+              "gv": "",
+              "id": 7,
+              "home_id": 14282362,
+              "away_id": 8331186
+            }
+          ],
+          "tipo": "roundOf16",
+          "vuelta": "home",
+          "jornada_liga": "J15"
+        },
+        {
+          "index": 2,
+          "activa": false,
+          "jornada": "Octavos Vuelta (J16 Liga)",
+          "partidos": [
+            {
+              "l": "Extintores FC",
+              "gl": "vs",
+              "v": "MarkLenders",
+              "gv": "",
+              "id": 9,
+              "home_id": 14282520,
+              "away_id": 8331187
+            },
+            {
+              "l": "Una girafa Camello",
+              "gl": "vs",
+              "v": "JUAN VELASCO",
+              "gv": "",
+              "id": 10,
+              "home_id": 8331180,
+              "away_id": 8331183
+            },
+            {
+              "l": "caillou",
+              "gl": "vs",
+              "v": "Carlos Gaggotas",
+              "gv": "",
+              "id": 11,
+              "home_id": 14282307,
+              "away_id": 8331181
+            },
+            {
+              "l": "Dalai-Lama",
+              "gl": "vs",
+              "v": "Auo FC",
+              "gv": "",
+              "id": 13,
+              "home_id": 12941229,
+              "away_id": 8331184
+            },
+            {
+              "l": "Quitate el toz",
+              "gl": "vs",
+              "v": "Diomande",
+              "gv": "",
+              "id": 15,
+              "home_id": 8331186,
+              "away_id": 14282362
+            }
+          ],
+          "tipo": "roundOf16",
+          "vuelta": "away",
+          "jornada_liga": "J16"
+        },
+        {
+          "index": 3,
+          "activa": false,
+          "jornada": "Cuartos Ida (J17 Liga)",
+          "partidos": [
+            {
+              "l": "Gan. OF1",
+              "gl": "vs",
+              "v": "Gan. OF2",
+              "gv": "",
+              "id": 17,
+              "home_id": null,
+              "away_id": null,
+              "home_source": 1,
+              "away_source": 2
+            },
+            {
+              "l": "Gan. OF3",
+              "gl": "vs",
+              "v": "Exento",
+              "gv": "",
+              "id": 18,
+              "home_id": null,
+              "away_id": 0,
+              "home_source": 3,
+              "bye": true
+            },
+            {
+              "l": "Gan. OF4",
+              "gl": "vs",
+              "v": "Exento",
+              "gv": "",
+              "id": 19,
+              "home_id": null,
+              "away_id": 0,
+              "home_source": 5,
+              "bye": true
+            },
+            {
+              "l": "Gan. OF5",
+              "gl": "vs",
+              "v": "Exento",
+              "gv": "",
+              "id": 20,
+              "home_id": null,
+              "away_id": 0,
+              "home_source": 7,
+              "bye": true
+            }
+          ],
+          "tipo": "quarterFinal",
+          "vuelta": "home",
+          "jornada_liga": "J17"
+        },
+        {
+          "index": 4,
+          "activa": false,
+          "jornada": "Cuartos Vuelta (J18 Liga)",
+          "partidos": [
+            {
+              "l": "Gan. OF2",
+              "gl": "vs",
+              "v": "Gan. OF1",
+              "gv": "",
+              "id": 21,
+              "home_id": null,
+              "away_id": null,
+              "home_source": 2,
+              "away_source": 1
+            },
+            {
+              "l": "Exento",
+              "gl": "vs",
+              "v": "Gan. OF3",
+              "gv": "",
+              "id": 22,
+              "home_id": 0,
+              "away_id": null,
+              "away_source": 3,
+              "bye": true
+            },
+            {
+              "l": "Exento",
+              "gl": "vs",
+              "v": "Gan. OF4",
+              "gv": "",
+              "id": 23,
+              "home_id": 0,
+              "away_id": null,
+              "away_source": 5,
+              "bye": true
+            },
+            {
+              "l": "Exento",
+              "gl": "vs",
+              "v": "Gan. OF5",
+              "gv": "",
+              "id": 24,
+              "home_id": 0,
+              "away_id": null,
+              "away_source": 7,
+              "bye": true
+            }
+          ],
+          "tipo": "quarterFinal",
+          "vuelta": "away",
+          "jornada_liga": "J18"
+        },
+        {
+          "index": 5,
+          "activa": false,
+          "jornada": "Semifinales Ida (J19 Liga)",
+          "partidos": [
+            {
+              "l": "Gan. CF1",
+              "gl": "vs",
+              "v": "Gan. OF3",
+              "gv": "",
+              "id": 25,
+              "home_id": null,
+              "away_id": null,
+              "home_source": 17,
+              "away_source": 3
+            },
+            {
+              "l": "Gan. OF4",
+              "gl": "vs",
+              "v": "Gan. OF5",
+              "gv": "",
+              "id": 26,
+              "home_id": null,
+              "away_id": null,
+              "home_source": 5,
+              "away_source": 7
+            }
+          ],
+          "tipo": "semiFinal",
+          "vuelta": "home",
+          "jornada_liga": "J19"
+        },
+        {
+          "index": 6,
+          "activa": false,
+          "jornada": "Semifinales Vuelta (J20 Liga)",
+          "partidos": [
+            {
+              "l": "Gan. OF3",
+              "gl": "vs",
+              "v": "Gan. CF1",
+              "gv": "",
+              "id": 27,
+              "home_id": null,
+              "away_id": null,
+              "home_source": 3,
+              "away_source": 17
+            },
+            {
+              "l": "Gan. OF5",
+              "gl": "vs",
+              "v": "Gan. OF4",
+              "gv": "",
+              "id": 28,
+              "home_id": null,
+              "away_id": null,
+              "home_source": 7,
+              "away_source": 5
+            }
+          ],
+          "tipo": "semiFinal",
+          "vuelta": "away",
+          "jornada_liga": "J20"
+        },
+        {
+          "index": 7,
+          "activa": false,
+          "jornada": "Final Partido Único (J21 Liga)",
+          "partidos": [
+            {
+              "l": "Gan. SF1",
+              "gl": "vs",
+              "v": "Gan. SF2",
+              "gv": "",
+              "id": 29,
+              "home_id": null,
+              "away_id": null,
+              "home_source": 25,
+              "away_source": 26
+            }
+          ],
+          "tipo": "final",
+          "vuelta": "unique",
+          "jornada_liga": "J21"
+        }
+      ],
+      "fases": [
+        {
+          "nombre": "Eliminatorias",
+          "tipo": "playoff",
+          "grupos": [],
+          "rondas": [
+            {
+              "index": 1,
+              "activa": true,
+              "jornada": "Octavos Ida (J15 Liga)",
+              "partidos": [
+                {
+                  "l": "MarkLenders",
+                  "gl": "vs",
+                  "v": "Extintores FC",
+                  "gv": "",
+                  "id": 1,
+                  "home_id": 8331187,
+                  "away_id": 14282520
+                },
+                {
+                  "l": "JUAN VELASCO",
+                  "gl": "vs",
+                  "v": "Una girafa Camello",
+                  "gv": "",
+                  "id": 2,
+                  "home_id": 8331183,
+                  "away_id": 8331180
+                },
+                {
+                  "l": "Carlos Gaggotas",
+                  "gl": "vs",
+                  "v": "caillou",
+                  "gv": "",
+                  "id": 3,
+                  "home_id": 8331181,
+                  "away_id": 14282307
+                },
+                {
+                  "l": "Auo FC",
+                  "gl": "vs",
+                  "v": "Dalai-Lama",
+                  "gv": "",
+                  "id": 5,
+                  "home_id": 8331184,
+                  "away_id": 12941229
+                },
+                {
+                  "l": "Diomande",
+                  "gl": "vs",
+                  "v": "Quitate el toz",
+                  "gv": "",
+                  "id": 7,
+                  "home_id": 14282362,
+                  "away_id": 8331186
+                }
+              ],
+              "tipo": "roundOf16",
+              "vuelta": "home",
+              "jornada_liga": "J15"
+            },
+            {
+              "index": 2,
+              "activa": false,
+              "jornada": "Octavos Vuelta (J16 Liga)",
+              "partidos": [
+                {
+                  "l": "Extintores FC",
+                  "gl": "vs",
+                  "v": "MarkLenders",
+                  "gv": "",
+                  "id": 9,
+                  "home_id": 14282520,
+                  "away_id": 8331187
+                },
+                {
+                  "l": "Una girafa Camello",
+                  "gl": "vs",
+                  "v": "JUAN VELASCO",
+                  "gv": "",
+                  "id": 10,
+                  "home_id": 8331180,
+                  "away_id": 8331183
+                },
+                {
+                  "l": "caillou",
+                  "gl": "vs",
+                  "v": "Carlos Gaggotas",
+                  "gv": "",
+                  "id": 11,
+                  "home_id": 14282307,
+                  "away_id": 8331181
+                },
+                {
+                  "l": "Dalai-Lama",
+                  "gl": "vs",
+                  "v": "Auo FC",
+                  "gv": "",
+                  "id": 13,
+                  "home_id": 12941229,
+                  "away_id": 8331184
+                },
+                {
+                  "l": "Quitate el toz",
+                  "gl": "vs",
+                  "v": "Diomande",
+                  "gv": "",
+                  "id": 15,
+                  "home_id": 8331186,
+                  "away_id": 14282362
+                }
+              ],
+              "tipo": "roundOf16",
+              "vuelta": "away",
+              "jornada_liga": "J16"
+            },
+            {
+              "index": 3,
+              "activa": false,
+              "jornada": "Cuartos Ida (J17 Liga)",
+              "partidos": [
+                {
+                  "l": "Gan. OF1",
+                  "gl": "vs",
+                  "v": "Gan. OF2",
+                  "gv": "",
+                  "id": 17,
+                  "home_id": null,
+                  "away_id": null,
+                  "home_source": 1,
+                  "away_source": 2
+                },
+                {
+                  "l": "Gan. OF3",
+                  "gl": "vs",
+                  "v": "Exento",
+                  "gv": "",
+                  "id": 18,
+                  "home_id": null,
+                  "away_id": 0,
+                  "home_source": 3,
+                  "bye": true
+                },
+                {
+                  "l": "Gan. OF4",
+                  "gl": "vs",
+                  "v": "Exento",
+                  "gv": "",
+                  "id": 19,
+                  "home_id": null,
+                  "away_id": 0,
+                  "home_source": 5,
+                  "bye": true
+                },
+                {
+                  "l": "Gan. OF5",
+                  "gl": "vs",
+                  "v": "Exento",
+                  "gv": "",
+                  "id": 20,
+                  "home_id": null,
+                  "away_id": 0,
+                  "home_source": 7,
+                  "bye": true
+                }
+              ],
+              "tipo": "quarterFinal",
+              "vuelta": "home",
+              "jornada_liga": "J17"
+            },
+            {
+              "index": 4,
+              "activa": false,
+              "jornada": "Cuartos Vuelta (J18 Liga)",
+              "partidos": [
+                {
+                  "l": "Gan. OF2",
+                  "gl": "vs",
+                  "v": "Gan. OF1",
+                  "gv": "",
+                  "id": 21,
+                  "home_id": null,
+                  "away_id": null,
+                  "home_source": 2,
+                  "away_source": 1
+                },
+                {
+                  "l": "Exento",
+                  "gl": "vs",
+                  "v": "Gan. OF3",
+                  "gv": "",
+                  "id": 22,
+                  "home_id": 0,
+                  "away_id": null,
+                  "away_source": 3,
+                  "bye": true
+                },
+                {
+                  "l": "Exento",
+                  "gl": "vs",
+                  "v": "Gan. OF4",
+                  "gv": "",
+                  "id": 23,
+                  "home_id": 0,
+                  "away_id": null,
+                  "away_source": 5,
+                  "bye": true
+                },
+                {
+                  "l": "Exento",
+                  "gl": "vs",
+                  "v": "Gan. OF5",
+                  "gv": "",
+                  "id": 24,
+                  "home_id": 0,
+                  "away_id": null,
+                  "away_source": 7,
+                  "bye": true
+                }
+              ],
+              "tipo": "quarterFinal",
+              "vuelta": "away",
+              "jornada_liga": "J18"
+            },
+            {
+              "index": 5,
+              "activa": false,
+              "jornada": "Semifinales Ida (J19 Liga)",
+              "partidos": [
+                {
+                  "l": "Gan. CF1",
+                  "gl": "vs",
+                  "v": "Gan. OF3",
+                  "gv": "",
+                  "id": 25,
+                  "home_id": null,
+                  "away_id": null,
+                  "home_source": 17,
+                  "away_source": 3
+                },
+                {
+                  "l": "Gan. OF4",
+                  "gl": "vs",
+                  "v": "Gan. OF5",
+                  "gv": "",
+                  "id": 26,
+                  "home_id": null,
+                  "away_id": null,
+                  "home_source": 5,
+                  "away_source": 7
+                }
+              ],
+              "tipo": "semiFinal",
+              "vuelta": "home",
+              "jornada_liga": "J19"
+            },
+            {
+              "index": 6,
+              "activa": false,
+              "jornada": "Semifinales Vuelta (J20 Liga)",
+              "partidos": [
+                {
+                  "l": "Gan. OF3",
+                  "gl": "vs",
+                  "v": "Gan. CF1",
+                  "gv": "",
+                  "id": 27,
+                  "home_id": null,
+                  "away_id": null,
+                  "home_source": 3,
+                  "away_source": 17
+                },
+                {
+                  "l": "Gan. OF5",
+                  "gl": "vs",
+                  "v": "Gan. OF4",
+                  "gv": "",
+                  "id": 28,
+                  "home_id": null,
+                  "away_id": null,
+                  "home_source": 7,
+                  "away_source": 5
+                }
+              ],
+              "tipo": "semiFinal",
+              "vuelta": "away",
+              "jornada_liga": "J20"
+            },
+            {
+              "index": 7,
+              "activa": false,
+              "jornada": "Final Partido Único (J21 Liga)",
+              "partidos": [
+                {
+                  "l": "Gan. SF1",
+                  "gl": "vs",
+                  "v": "Gan. SF2",
+                  "gv": "",
+                  "id": 29,
+                  "home_id": null,
+                  "away_id": null,
+                  "home_source": 25,
+                  "away_source": 26
+                }
+              ],
+              "tipo": "final",
+              "vuelta": "unique",
+              "jornada_liga": "J21"
+            }
+          ]
+        }
+      ]
     }
   ],
   "premios_individuales": {
@@ -3306,7 +4285,89 @@
           "clausula": 0,
           "propietario": "Diomande"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "4-4-2",
+        "jugadores": [
+          {
+            "id": 11,
+            "nombre": "David Soria",
+            "club": "Getafe",
+            "posicion": 1,
+            "puntos": 42
+          },
+          {
+            "id": 28103,
+            "nombre": "El Hilali",
+            "club": "Espanyol",
+            "posicion": 2,
+            "puntos": 40
+          },
+          {
+            "id": 25384,
+            "nombre": "Tenaglia",
+            "club": "Alavés",
+            "posicion": 2,
+            "puntos": 67
+          },
+          {
+            "id": 41684,
+            "nombre": "Grimaldo",
+            "club": "Atlético",
+            "posicion": 2,
+            "puntos": 80
+          },
+          {
+            "id": 1074,
+            "nombre": "Yuri",
+            "club": "Athletic",
+            "posicion": 2,
+            "puntos": 33
+          },
+          {
+            "id": 1733,
+            "nombre": "Camavinga",
+            "club": "Real Madrid",
+            "posicion": 3,
+            "puntos": 26
+          },
+          {
+            "id": 37488,
+            "nombre": "Requena",
+            "club": "Levante",
+            "posicion": 3,
+            "puntos": 50
+          },
+          {
+            "id": 1083,
+            "nombre": "Koke",
+            "club": "Atlético",
+            "posicion": 3,
+            "puntos": 40
+          },
+          {
+            "id": 3259,
+            "nombre": "Miguel Román",
+            "club": "Celta",
+            "posicion": 3,
+            "puntos": 34
+          },
+          {
+            "id": 8555,
+            "nombre": "Diomande",
+            "club": "Real Madrid",
+            "posicion": 4,
+            "puntos": 77
+          },
+          {
+            "id": 12494,
+            "nombre": "Boyé",
+            "club": "Alavés",
+            "posicion": 4,
+            "puntos": 69
+          }
+        ]
+      }
     },
     {
       "id": 14282520,
@@ -3760,7 +4821,89 @@
           "clausula": 0,
           "propietario": "Extintores FC"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "3-5-2",
+        "jugadores": [
+          {
+            "id": 37600,
+            "nombre": "Radu",
+            "club": "Celta",
+            "posicion": 1,
+            "puntos": 64
+          },
+          {
+            "id": 41270,
+            "nombre": "Jorge Salinas",
+            "club": "Racing",
+            "posicion": 2,
+            "puntos": 34
+          },
+          {
+            "id": 9065,
+            "nombre": "Ximo Navarro",
+            "club": "Deportivo",
+            "posicion": 2,
+            "puntos": 24
+          },
+          {
+            "id": 16889,
+            "nombre": "Pedrosa",
+            "club": "Rayo Vallecano",
+            "posicion": 2,
+            "puntos": 45
+          },
+          {
+            "id": 8670,
+            "nombre": "Roro Riquelme",
+            "club": "Betis",
+            "posicion": 3,
+            "puntos": 46
+          },
+          {
+            "id": 19547,
+            "nombre": "Baena",
+            "club": "Atlético",
+            "posicion": 3,
+            "puntos": 96
+          },
+          {
+            "id": 21084,
+            "nombre": "Ilaix Moriba",
+            "club": "Celta",
+            "posicion": 3,
+            "puntos": 46
+          },
+          {
+            "id": 2055,
+            "nombre": "De Galarreta",
+            "club": "Athletic",
+            "posicion": 3,
+            "puntos": 26
+          },
+          {
+            "id": 30210,
+            "nombre": "Jauregizar",
+            "club": "Athletic",
+            "posicion": 3,
+            "puntos": 8
+          },
+          {
+            "id": 26360,
+            "nombre": "Dubasin",
+            "club": "Osasuna",
+            "posicion": 4,
+            "puntos": 30
+          },
+          {
+            "id": 39350,
+            "nombre": "Sierra",
+            "club": "Sevilla",
+            "posicion": 4,
+            "puntos": 33
+          }
+        ]
+      }
     },
     {
       "id": 8331180,
@@ -4234,7 +5377,89 @@
           "clausula": 0,
           "propietario": "Una girafa Camello"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "4-3-3",
+        "jugadores": [
+          {
+            "id": 11677,
+            "nombre": "Dimitrievski",
+            "club": "Valencia",
+            "posicion": 1,
+            "puntos": 76
+          },
+          {
+            "id": 38143,
+            "nombre": "Toljan",
+            "club": "Levante",
+            "posicion": 2,
+            "puntos": 22
+          },
+          {
+            "id": 33473,
+            "nombre": "Rueda",
+            "club": "Celta",
+            "posicion": 2,
+            "puntos": 16
+          },
+          {
+            "id": 2247,
+            "nombre": "Bellerín",
+            "club": "Betis",
+            "posicion": 2,
+            "puntos": 10
+          },
+          {
+            "id": 26678,
+            "nombre": "Christensen",
+            "club": "Barcelona",
+            "posicion": 2,
+            "puntos": -4
+          },
+          {
+            "id": 5352,
+            "nombre": "Óscar Valentín",
+            "club": "Rayo Vallecano",
+            "posicion": 3,
+            "puntos": 20
+          },
+          {
+            "id": 42459,
+            "nombre": "Jensen",
+            "club": "Deportivo",
+            "posicion": 3,
+            "puntos": 8
+          },
+          {
+            "id": 41385,
+            "nombre": "Bardeli",
+            "club": "Levante",
+            "posicion": 3,
+            "puntos": 12
+          },
+          {
+            "id": 42557,
+            "nombre": "Adeyemi",
+            "club": "Barcelona",
+            "posicion": 4,
+            "puntos": 53
+          },
+          {
+            "id": 41082,
+            "nombre": "Yeremay",
+            "club": "Deportivo",
+            "posicion": 4,
+            "puntos": 45
+          },
+          {
+            "id": 38962,
+            "nombre": "Mikautadze",
+            "club": "Villarreal",
+            "posicion": 4,
+            "puntos": 40
+          }
+        ]
+      }
     },
     {
       "id": 12941229,
@@ -4669,7 +5894,89 @@
           "clausula": 0,
           "propietario": "Dalai-Lama"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "3-4-3",
+        "jugadores": [
+          {
+            "id": 30334,
+            "nombre": "Fortuño",
+            "club": "Espanyol",
+            "posicion": 1,
+            "puntos": 58
+          },
+          {
+            "id": 41419,
+            "nombre": "Recio",
+            "club": "Málaga",
+            "posicion": 2,
+            "puntos": 18
+          },
+          {
+            "id": 26276,
+            "nombre": "Ratiu",
+            "club": "Rayo Vallecano",
+            "posicion": 2,
+            "puntos": 28
+          },
+          {
+            "id": 1952,
+            "nombre": "Cancelo",
+            "club": "Barcelona",
+            "posicion": 2,
+            "puntos": 18
+          },
+          {
+            "id": 1602,
+            "nombre": "Rubén García",
+            "club": "Osasuna",
+            "posicion": 3,
+            "puntos": 48
+          },
+          {
+            "id": 26092,
+            "nombre": "Terrats",
+            "club": "Getafe",
+            "posicion": 3,
+            "puntos": 54
+          },
+          {
+            "id": 8747,
+            "nombre": "Moncayola",
+            "club": "Osasuna",
+            "posicion": 3,
+            "puntos": 26
+          },
+          {
+            "id": 31243,
+            "nombre": "Fermín",
+            "club": "Barcelona",
+            "posicion": 3,
+            "puntos": 66
+          },
+          {
+            "id": 21132,
+            "nombre": "Fer Niño",
+            "club": "Elche",
+            "posicion": 4,
+            "puntos": 53
+          },
+          {
+            "id": 897,
+            "nombre": "Berenguer",
+            "club": "Athletic",
+            "posicion": 4,
+            "puntos": 47
+          },
+          {
+            "id": 5697,
+            "nombre": "Mariano",
+            "club": "Alavés",
+            "posicion": 4,
+            "puntos": 30
+          }
+        ]
+      }
     },
     {
       "id": 8331187,
@@ -5119,7 +6426,89 @@
           "clausula": 0,
           "propietario": "MarkLenders"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "3-4-3",
+        "jugadores": [
+          {
+            "id": 15430,
+            "nombre": "Joan García",
+            "club": "Barcelona",
+            "posicion": 1,
+            "puntos": 52
+          },
+          {
+            "id": 9983,
+            "nombre": "Djené",
+            "club": "Getafe",
+            "posicion": 2,
+            "puntos": 4
+          },
+          {
+            "id": 2476,
+            "nombre": "Lejeune",
+            "club": "Rayo Vallecano",
+            "posicion": 2,
+            "puntos": 30
+          },
+          {
+            "id": 41932,
+            "nombre": "Yeboah",
+            "club": "Osasuna",
+            "posicion": 2,
+            "puntos": 4
+          },
+          {
+            "id": 18128,
+            "nombre": "Iker Muñoz",
+            "club": "Osasuna",
+            "posicion": 3,
+            "puntos": 32
+          },
+          {
+            "id": 17057,
+            "nombre": "Sancet",
+            "club": "Athletic",
+            "posicion": 3,
+            "puntos": 42
+          },
+          {
+            "id": 20102,
+            "nombre": "Kubo",
+            "club": "Real Sociedad",
+            "posicion": 3,
+            "puntos": 14
+          },
+          {
+            "id": 1249,
+            "nombre": "Isco",
+            "club": "Betis",
+            "posicion": 3,
+            "puntos": 35
+          },
+          {
+            "id": 40911,
+            "nombre": "Nsongo",
+            "club": "Deportivo",
+            "posicion": 4,
+            "puntos": 66
+          },
+          {
+            "id": 18398,
+            "nombre": "Budimir",
+            "club": "Osasuna",
+            "posicion": 4,
+            "puntos": 71
+          },
+          {
+            "id": 39885,
+            "nombre": "Ángel Pérez",
+            "club": "Alavés",
+            "posicion": 4,
+            "puntos": 22
+          }
+        ]
+      }
     },
     {
       "id": 14282307,
@@ -5573,7 +6962,89 @@
           "clausula": 0,
           "propietario": "caillou"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "3-4-3",
+        "jugadores": [
+          {
+            "id": 2184,
+            "nombre": "Ryan",
+            "club": "Levante",
+            "posicion": 1,
+            "puntos": 60
+          },
+          {
+            "id": 25815,
+            "nombre": "Nacho Pérez",
+            "club": "Levante",
+            "posicion": 2,
+            "puntos": 41
+          },
+          {
+            "id": 8695,
+            "nombre": "Areso",
+            "club": "Athletic",
+            "posicion": 2,
+            "puntos": 20
+          },
+          {
+            "id": 32020,
+            "nombre": "Aramburu",
+            "club": "Real Sociedad",
+            "posicion": 2,
+            "puntos": 34
+          },
+          {
+            "id": 1969,
+            "nombre": "Unai López",
+            "club": "Rayo Vallecano",
+            "posicion": 3,
+            "puntos": 50
+          },
+          {
+            "id": 42425,
+            "nombre": "Amatucci",
+            "club": "Deportivo",
+            "posicion": 3,
+            "puntos": 40
+          },
+          {
+            "id": 32338,
+            "nombre": "Agoumé",
+            "club": "Sevilla",
+            "posicion": 3,
+            "puntos": 48
+          },
+          {
+            "id": 17687,
+            "nombre": "Kang-in Lee",
+            "club": "Atlético",
+            "posicion": 3,
+            "puntos": 10
+          },
+          {
+            "id": 3159,
+            "nombre": "Jutglà",
+            "club": "Celta",
+            "posicion": 4,
+            "puntos": 51
+          },
+          {
+            "id": 25159,
+            "nombre": "Akhomach",
+            "club": "Villarreal",
+            "posicion": 4,
+            "puntos": 26
+          },
+          {
+            "id": 25127,
+            "nombre": "Ez Abde",
+            "club": "Betis",
+            "posicion": 4,
+            "puntos": 36
+          }
+        ]
+      }
     },
     {
       "id": 8331186,
@@ -6143,7 +7614,89 @@
           "clausula": 0,
           "propietario": "Quitate el toz"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "3-4-3",
+        "jugadores": [
+          {
+            "id": 19192,
+            "nombre": "Agirrezabala",
+            "club": "Racing",
+            "posicion": 1,
+            "puntos": 22
+          },
+          {
+            "id": 41093,
+            "nombre": "Rafita",
+            "club": "Málaga",
+            "posicion": 2,
+            "puntos": 34
+          },
+          {
+            "id": 40010,
+            "nombre": "Sangaré",
+            "club": "Elche",
+            "posicion": 2,
+            "puntos": 18
+          },
+          {
+            "id": 33971,
+            "nombre": "Bretones",
+            "club": "Osasuna",
+            "posicion": 2,
+            "puntos": 8
+          },
+          {
+            "id": 29661,
+            "nombre": "Olasagasti",
+            "club": "Levante",
+            "posicion": 3,
+            "puntos": 62
+          },
+          {
+            "id": 41418,
+            "nombre": "Dani Lorenzo",
+            "club": "Málaga",
+            "posicion": 3,
+            "puntos": 22
+          },
+          {
+            "id": 25403,
+            "nombre": "Gonzalo Villar",
+            "club": "Elche",
+            "posicion": 3,
+            "puntos": 20
+          },
+          {
+            "id": 19485,
+            "nombre": "Torró",
+            "club": "Osasuna",
+            "posicion": 3,
+            "puntos": 12
+          },
+          {
+            "id": 35763,
+            "nombre": "Pablo García",
+            "club": "Racing",
+            "posicion": 4,
+            "puntos": 52
+          },
+          {
+            "id": 34127,
+            "nombre": "Peque",
+            "club": "Sevilla",
+            "posicion": 4,
+            "puntos": 21
+          },
+          {
+            "id": 1523,
+            "nombre": "Iago Aspas",
+            "club": "Celta",
+            "posicion": 4,
+            "puntos": 16
+          }
+        ]
+      }
     },
     {
       "id": 8331181,
@@ -6581,7 +8134,89 @@
           "clausula": 0,
           "propietario": "Carlos Gaggotas"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "4-5-1",
+        "jugadores": [
+          {
+            "id": 1897,
+            "nombre": "Oblak",
+            "club": "Atlético",
+            "posicion": 1,
+            "puntos": 40
+          },
+          {
+            "id": 1125,
+            "nombre": "Bartra",
+            "club": "Betis",
+            "posicion": 2,
+            "puntos": 55
+          },
+          {
+            "id": 41100,
+            "nombre": "Álex Pastor",
+            "club": "Málaga",
+            "posicion": 2,
+            "puntos": 0
+          },
+          {
+            "id": 38493,
+            "nombre": "Veiga",
+            "club": "Villarreal",
+            "posicion": 2,
+            "puntos": 20
+          },
+          {
+            "id": 1676,
+            "nombre": "Giménez",
+            "club": "Deportivo",
+            "posicion": 2,
+            "puntos": 22
+          },
+          {
+            "id": 14800,
+            "nombre": "Pablo Ibáñez",
+            "club": "Alavés",
+            "posicion": 3,
+            "puntos": 48
+          },
+          {
+            "id": 12221,
+            "nombre": "Pepelu",
+            "club": "Valencia",
+            "posicion": 3,
+            "puntos": 43
+          },
+          {
+            "id": 37416,
+            "nombre": "Deossa",
+            "club": "Betis",
+            "posicion": 3,
+            "puntos": 34
+          },
+          {
+            "id": 19441,
+            "nombre": "Pedri",
+            "club": "Barcelona",
+            "posicion": 3,
+            "puntos": 62
+          },
+          {
+            "id": 17344,
+            "nombre": "Yangel Herrera",
+            "club": "Real Sociedad",
+            "posicion": 3,
+            "puntos": 8
+          },
+          {
+            "id": 41420,
+            "nombre": "Chupe",
+            "club": "Málaga",
+            "posicion": 4,
+            "puntos": 3
+          }
+        ]
+      }
     },
     {
       "id": 8331184,
@@ -7031,7 +8666,89 @@
           "clausula": 0,
           "propietario": "Auo FC"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "3-5-2",
+        "jugadores": [
+          {
+            "id": 38405,
+            "nombre": "Odysseas",
+            "club": "Sevilla",
+            "posicion": 1,
+            "puntos": 42
+          },
+          {
+            "id": 1721,
+            "nombre": "Manu Sánchez",
+            "club": "Levante",
+            "posicion": 2,
+            "puntos": 28
+          },
+          {
+            "id": 10292,
+            "nombre": "Arguibide",
+            "club": "Osasuna",
+            "posicion": 2,
+            "puntos": 32
+          },
+          {
+            "id": 41087,
+            "nombre": "Konaté",
+            "club": "Real Madrid",
+            "posicion": 2,
+            "puntos": 26
+          },
+          {
+            "id": 34469,
+            "nombre": "Luka Sucic",
+            "club": "Real Sociedad",
+            "posicion": 3,
+            "puntos": 64
+          },
+          {
+            "id": 429,
+            "nombre": "Rodri",
+            "club": "Barcelona",
+            "posicion": 3,
+            "puntos": 58
+          },
+          {
+            "id": 41606,
+            "nombre": "Mangala",
+            "club": "Getafe",
+            "posicion": 3,
+            "puntos": 14
+          },
+          {
+            "id": 11196,
+            "nombre": "Lemar",
+            "club": "Elche",
+            "posicion": 3,
+            "puntos": 30
+          },
+          {
+            "id": 35344,
+            "nombre": "Buchanan",
+            "club": "Villarreal",
+            "posicion": 3,
+            "puntos": 32
+          },
+          {
+            "id": 18397,
+            "nombre": "De Frutos",
+            "club": "Rayo Vallecano",
+            "posicion": 4,
+            "puntos": 51
+          },
+          {
+            "id": 15396,
+            "nombre": "Brugué",
+            "club": "Levante",
+            "posicion": 4,
+            "puntos": 20
+          }
+        ]
+      }
     },
     {
       "id": 8331183,
@@ -7505,7 +9222,511 @@
           "clausula": 0,
           "propietario": "JUAN VELASCO"
         }
-      ]
+      ],
+      "once_tipo": {
+        "formacion": "3-5-2",
+        "jugadores": [
+          {
+            "id": 30487,
+            "nombre": "Álvaro Valles",
+            "club": "Betis",
+            "posicion": 1,
+            "puntos": 54
+          },
+          {
+            "id": 5220,
+            "nombre": "Fran García",
+            "club": "Betis",
+            "posicion": 2,
+            "puntos": 34
+          },
+          {
+            "id": 17645,
+            "nombre": "Galán",
+            "club": "Celta",
+            "posicion": 2,
+            "puntos": 18
+          },
+          {
+            "id": 1760,
+            "nombre": "Chust",
+            "club": "Elche",
+            "posicion": 2,
+            "puntos": 26
+          },
+          {
+            "id": 6837,
+            "nombre": "Soler",
+            "club": "Real Sociedad",
+            "posicion": 3,
+            "puntos": 37
+          },
+          {
+            "id": 37726,
+            "nombre": "Oriol Rey",
+            "club": "Levante",
+            "posicion": 3,
+            "puntos": 26
+          },
+          {
+            "id": 947,
+            "nombre": "Sergio Canales",
+            "club": "Racing",
+            "posicion": 3,
+            "puntos": 31
+          },
+          {
+            "id": 43272,
+            "nombre": "Fofana",
+            "club": "Sevilla",
+            "posicion": 3,
+            "puntos": 38
+          },
+          {
+            "id": 2597,
+            "nombre": "Fornals",
+            "club": "Betis",
+            "posicion": 3,
+            "puntos": 22
+          },
+          {
+            "id": 38308,
+            "nombre": "Dolan",
+            "club": "Espanyol",
+            "posicion": 4,
+            "puntos": 21
+          },
+          {
+            "id": 24509,
+            "nombre": "Danjuma",
+            "club": "Valencia",
+            "posicion": 4,
+            "puntos": 12
+          }
+        ]
+      }
+    }
+  ],
+  "mercado_reciente": [
+    {
+      "jugador_id": 1613,
+      "jugador": "Laporte",
+      "club": "Athletic",
+      "posicion": 2,
+      "puntos": 34,
+      "precio_actual": 3920000,
+      "importe": 4100000,
+      "comprador": "JUAN VELASCO",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "01/12",
+      "ts": 1796105131
+    },
+    {
+      "jugador_id": 24732,
+      "jugador": "Gavi",
+      "club": "Barcelona",
+      "posicion": 3,
+      "puntos": 16,
+      "precio_actual": 1070000,
+      "importe": 1050000,
+      "comprador": "Una girafa Camello",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "01/12",
+      "ts": 1796105131
+    },
+    {
+      "jugador_id": 17645,
+      "jugador": "Galán",
+      "club": "Celta",
+      "posicion": 2,
+      "puntos": 32,
+      "precio_actual": 1200000,
+      "importe": 1310000,
+      "comprador": "Una girafa Camello",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "30/11",
+      "ts": 1796018731
+    },
+    {
+      "jugador_id": 20,
+      "jugador": "Eric García",
+      "club": "Barcelona",
+      "posicion": 2,
+      "puntos": 49,
+      "precio_actual": 6050000,
+      "importe": 6950000,
+      "comprador": "Auo FC",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "28/11",
+      "ts": 1795845907
+    },
+    {
+      "jugador_id": 43185,
+      "jugador": "Mamadou Sarr",
+      "club": "Real Sociedad",
+      "posicion": 2,
+      "puntos": 36,
+      "precio_actual": 2650000,
+      "importe": 2837910,
+      "comprador": "Extintores FC",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "28/11",
+      "ts": 1795845907
+    },
+    {
+      "jugador_id": 26048,
+      "jugador": "Tchouameni",
+      "club": "Real Madrid",
+      "posicion": 3,
+      "puntos": 38,
+      "precio_actual": 5760000,
+      "importe": 6013000,
+      "comprador": "Carlos Gaggotas",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "26/11",
+      "ts": 1795673165
+    },
+    {
+      "jugador_id": 32460,
+      "jugador": "Héctor Fort",
+      "club": "Real Sociedad",
+      "posicion": 2,
+      "puntos": 24,
+      "precio_actual": 1180000,
+      "importe": 1220120,
+      "comprador": "MarkLenders",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "26/11",
+      "ts": 1795673165
+    },
+    {
+      "jugador_id": 15289,
+      "jugador": "Lunin",
+      "club": "Real Madrid",
+      "posicion": 1,
+      "puntos": 10,
+      "precio_actual": 440000,
+      "importe": 440000,
+      "comprador": "Dalai-Lama",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "26/11",
+      "ts": 1795673165
+    },
+    {
+      "jugador_id": 39901,
+      "jugador": "Freeman",
+      "club": "Villarreal",
+      "posicion": 2,
+      "puntos": 43,
+      "precio_actual": 3090000,
+      "importe": 3493333,
+      "comprador": "Una girafa Camello",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "25/11",
+      "ts": 1795586550
+    },
+    {
+      "jugador_id": 10245,
+      "jugador": "Mojica",
+      "club": "Getafe",
+      "posicion": 2,
+      "puntos": 40,
+      "precio_actual": 1560000,
+      "importe": 1660000,
+      "comprador": "Dalai-Lama",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "24/11",
+      "ts": 1795500365
+    },
+    {
+      "jugador_id": 19141,
+      "jugador": "Ruibal",
+      "club": "Betis",
+      "posicion": 3,
+      "puntos": 12,
+      "precio_actual": 1580000,
+      "importe": 1660000,
+      "comprador": "Dalai-Lama",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "24/11",
+      "ts": 1795500365
+    },
+    {
+      "jugador_id": 37495,
+      "jugador": "Huijsen",
+      "club": "Real Madrid",
+      "posicion": 2,
+      "puntos": 46,
+      "precio_actual": 7760000,
+      "importe": 8500010,
+      "comprador": "caillou",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "23/11",
+      "ts": 1795413990
+    },
+    {
+      "jugador_id": 5807,
+      "jugador": "Marc Roca",
+      "club": "Betis",
+      "posicion": 3,
+      "puntos": 50,
+      "precio_actual": 3310000,
+      "importe": 3250000,
+      "comprador": "Una girafa Camello",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "23/11",
+      "ts": 1795413990
+    },
+    {
+      "jugador_id": 43268,
+      "jugador": "Revivo",
+      "club": "Elche",
+      "posicion": 2,
+      "puntos": 51,
+      "precio_actual": 3200000,
+      "importe": 2910410,
+      "comprador": "Quitate el toz",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "21/11",
+      "ts": 1795241242
+    },
+    {
+      "jugador_id": 40952,
+      "jugador": "Quagliata",
+      "club": "Deportivo",
+      "posicion": 2,
+      "puntos": 56,
+      "precio_actual": 1860000,
+      "importe": 2133580,
+      "comprador": "Quitate el toz",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "21/11",
+      "ts": 1795241242
+    },
+    {
+      "jugador_id": 42570,
+      "jugador": "José Alberto López",
+      "club": "Racing",
+      "posicion": 5,
+      "puntos": 20,
+      "precio_actual": 410000,
+      "importe": 380000,
+      "comprador": "Dalai-Lama",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "18/11",
+      "ts": 1794981982
+    },
+    {
+      "jugador_id": 10745,
+      "jugador": "Guedes",
+      "club": "Real Sociedad",
+      "posicion": 4,
+      "puntos": 45,
+      "precio_actual": 3990000,
+      "importe": 3792000,
+      "comprador": "MarkLenders",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "17/11",
+      "ts": 1794895645
+    },
+    {
+      "jugador_id": 31018,
+      "jugador": "Santiago Mouriño",
+      "club": "Villarreal",
+      "posicion": 2,
+      "puntos": 20,
+      "precio_actual": 1310000,
+      "importe": 1370000,
+      "comprador": "JUAN VELASCO",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "17/11",
+      "ts": 1794895645
+    },
+    {
+      "jugador_id": 23840,
+      "jugador": "Juan Iglesias",
+      "club": "Sevilla",
+      "posicion": 2,
+      "puntos": 69,
+      "precio_actual": 4240000,
+      "importe": 4460210,
+      "comprador": "Quitate el toz",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "15/11",
+      "ts": 1794722851
+    },
+    {
+      "jugador_id": 2247,
+      "jugador": "Bellerín",
+      "club": "Betis",
+      "posicion": 2,
+      "puntos": 50,
+      "precio_actual": 2660000,
+      "importe": 3590000,
+      "comprador": "Auo FC",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "14/11",
+      "ts": 1794636386
+    },
+    {
+      "jugador_id": 26131,
+      "jugador": "Andrés García",
+      "club": "Getafe",
+      "posicion": 2,
+      "puntos": 50,
+      "precio_actual": 1610000,
+      "importe": 2180000,
+      "comprador": "Auo FC",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "14/11",
+      "ts": 1794636386
+    },
+    {
+      "jugador_id": 19577,
+      "jugador": "Mbappé",
+      "club": "Real Madrid",
+      "posicion": 4,
+      "puntos": 110,
+      "precio_actual": 26560000,
+      "importe": 28500100,
+      "comprador": "Dalai-Lama",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "13/11",
+      "ts": 1794550121
+    },
+    {
+      "jugador_id": 8376,
+      "jugador": "Zubeldia",
+      "club": "Real Sociedad",
+      "posicion": 2,
+      "puntos": 22,
+      "precio_actual": 860000,
+      "importe": 906190,
+      "comprador": "Quitate el toz",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "13/11",
+      "ts": 1794550121
+    },
+    {
+      "jugador_id": 18174,
+      "jugador": "De Jong",
+      "club": "Barcelona",
+      "posicion": 3,
+      "puntos": 34,
+      "precio_actual": 6610000,
+      "importe": 8600010,
+      "comprador": "caillou",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "12/11",
+      "ts": 1794463506
+    },
+    {
+      "jugador_id": 17687,
+      "jugador": "Kang-in Lee",
+      "club": "Atlético",
+      "posicion": 3,
+      "puntos": 64,
+      "precio_actual": 6830000,
+      "importe": 7830000,
+      "comprador": "Carlos Gaggotas",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "12/11",
+      "ts": 1794463506
+    },
+    {
+      "jugador_id": 43264,
+      "jugador": "Stassin",
+      "club": "Sevilla",
+      "posicion": 4,
+      "puntos": 33,
+      "precio_actual": 1260000,
+      "importe": 1590000,
+      "comprador": "Carlos Gaggotas",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "12/11",
+      "ts": 1794463506
+    },
+    {
+      "jugador_id": 38422,
+      "jugador": "Redondo",
+      "club": "Elche",
+      "posicion": 3,
+      "puntos": 27,
+      "precio_actual": 1520000,
+      "importe": 1520000,
+      "comprador": "Una girafa Camello",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "12/11",
+      "ts": 1794463506
+    },
+    {
+      "jugador_id": 15568,
+      "jugador": "Vinícius Jr",
+      "club": "Real Madrid",
+      "posicion": 4,
+      "puntos": 13,
+      "precio_actual": 13080000,
+      "importe": 10410000,
+      "comprador": "Una girafa Camello",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "11/11",
+      "ts": 1794377195
+    },
+    {
+      "jugador_id": 26678,
+      "jugador": "Christensen",
+      "club": "Barcelona",
+      "posicion": 2,
+      "puntos": 8,
+      "precio_actual": 990000,
+      "importe": 1020000,
+      "comprador": "Dalai-Lama",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "11/11",
+      "ts": 1794377195
+    },
+    {
+      "jugador_id": 26360,
+      "jugador": "Dubasin",
+      "club": "Osasuna",
+      "posicion": 4,
+      "puntos": 34,
+      "precio_actual": 730000,
+      "importe": 1012000,
+      "comprador": "Una girafa Camello",
+      "vendedor": "Mercado",
+      "tipo": "compra",
+      "fecha": "11/11",
+      "ts": 1794377195
     }
   ]
 }
@@ -8804,6 +11025,7 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
       const sheetBodyEl = document.getElementById('sheet-body');
       let activeSheetTeam = null;
       let activeSquadSort = 'puntos';
+      let activeSheetTab = 'squad';
 
       const POS_META = {
         1: { lbl: 'POR', cls: 'p1' },
@@ -8910,6 +11132,8 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
         if (window._refreshAperturaRounds) window._refreshAperturaRounds();
         if (window._syncChart2MyTeam) window._syncChart2MyTeam();
         if (window._refreshHistCards) window._refreshHistCards();
+        if (window._refreshCopaBracket) window._refreshCopaBracket();
+        if (window._refreshMarketBoard) window._refreshMarketBoard();
         if (activeSheetTeam && sheetEl && sheetEl.classList.contains('open')) {
           renderManagerSheet(activeSheetTeam);
         }
@@ -9010,6 +11234,61 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
             }).join('')}</div>`
           : `<div class="t-no-cups">Sin plantilla disponible</div>`;
 
+        const sp = (det && det.stats_perfil) || {};
+        const favObj = sp.favorite || null;
+        const worstObj = sp.worst || null;
+        const favName = (favObj && favObj.player && favObj.player.name) || '—';
+        const favInfo = favObj && favObj.player ? `${favObj.points != null ? favObj.points : 0} pts · ${favObj.used || 0} alineac.` : 'Sin datos';
+        const worstName = (worstObj && worstObj.player && worstObj.player.name) || '—';
+        const worstInfo = worstObj && worstObj.player ? `${worstObj.points != null ? worstObj.points : 0} pts · ${worstObj.used || 0} alineac.` : 'Sin datos';
+
+        const onceTipo = (det && det.once_tipo && det.once_tipo.jugadores && det.once_tipo.jugadores.length > 0)
+          ? det.once_tipo
+          : (() => {
+              const lp = sp.lineup || {};
+              const byId = {};
+              plantilla.forEach(p => { byId[p.id] = p; });
+              const jug = (lp.players || []).map(x => {
+                const found = byId[x.id];
+                const repPts = x.reports && x.reports[0] && x.reports[0].points;
+                return {
+                  id: x.id,
+                  nombre: found ? found.nombre : `#${x.id}`,
+                  posicion: found ? found.posicion : 3,
+                  puntos: repPts != null ? repPts : (found ? found.puntos_totales : 0)
+                };
+              });
+              return { formacion: lp.type || '4-4-2', jugadores: jug };
+            })();
+
+        const buildPitchHtml = () => {
+          const js = onceTipo.jugadores || [];
+          if (js.length === 0) return `<div class="t-no-cups">Sin alineación tipo disponible</div>`;
+          const byPos = { 4: [], 3: [], 2: [], 1: [] };
+          js.forEach(j => {
+            const pKey = byPos[j.posicion] ? j.posicion : 3;
+            byPos[pKey].push(j);
+          });
+          const renderLine = (arr, isGk = false) => arr.length > 0
+            ? `<div class="pitch-line">${arr.map(j => `
+                <div class="pitch-node" title="${escAttr(j.nombre)} (${j.puntos} pts)">
+                  <div class="pitch-dot ${isGk ? 'gk' : ''}">${j.puntos != null ? j.puntos : 0}</div>
+                  <div class="pitch-name">${j.nombre}</div>
+                </div>
+              `).join('')}</div>`
+            : '';
+          return `
+            <div class="pitch-box">
+              <div class="pitch-circle"></div>
+              <span class="pitch-form-badge">${onceTipo.formacion || '4-4-2'}</span>
+              ${renderLine(byPos[4])}
+              ${renderLine(byPos[3])}
+              ${renderLine(byPos[2])}
+              ${renderLine(byPos[1], true)}
+            </div>
+          `;
+        };
+
         sheetBodyEl.innerHTML = `
           <div class="sheet-kpis">
             <div class="sk-card">
@@ -9029,6 +11308,19 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
             </div>
           </div>
 
+          <div class="sheet-duel">
+            <div class="duel-box">
+              <span>&#11088; Jugador Fetiche</span>
+              <strong>${favName}</strong>
+              <small>${favInfo}</small>
+            </div>
+            <div class="duel-box pufo">
+              <span>&#128128; Mayor Pufo</span>
+              <strong>${worstName}</strong>
+              <small>${worstInfo}</small>
+            </div>
+          </div>
+
           <div>
             <div class="sheet-sec-title"><span>&#128293; Racha últimas ${last5.length} jornadas</span><span>Puntos y puesto</span></div>
             ${streakHtml}
@@ -9036,24 +11328,36 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
 
           <div>
             <div class="sheet-sec-title">
-              <span>&#9917; Plantilla (${plantilla.length} jugadores)</span>
-              <div class="squad-sorts" id="squad-sorts">
-                <button type="button" class="sq-sort-btn ${activeSquadSort === 'puntos' ? 'active' : ''}" data-sort="puntos">Puntos</button>
-                <button type="button" class="sq-sort-btn ${activeSquadSort === 'valor' ? 'active' : ''}" data-sort="valor">Valor</button>
-                <button type="button" class="sq-sort-btn ${activeSquadSort === 'subida' ? 'active' : ''}" data-sort="subida">24h</button>
-                <button type="button" class="sq-sort-btn ${activeSquadSort === 'plusvalia' ? 'active' : ''}" data-sort="plusvalia">Plusvalía</button>
-                ${hasClauses ? `<button type="button" class="sq-sort-btn ${activeSquadSort === 'clausula' ? 'active' : ''}" data-sort="clausula">Cláusula</button>` : ''}
+              <div class="sheet-subtabs" id="sheet-subtabs">
+                <button type="button" class="sheet-subtab ${activeSheetTab === 'squad' ? 'active' : ''}" data-stab="squad">&#9917; Plantilla (${plantilla.length})</button>
+                <button type="button" class="sheet-subtab ${activeSheetTab === 'pitch' ? 'active' : ''}" data-stab="pitch">&#127967; 11 Tipo (${onceTipo.formacion || '4-4-2'})</button>
               </div>
+              ${activeSheetTab === 'squad' ? `
+                <div class="squad-sorts" id="squad-sorts">
+                  <button type="button" class="sq-sort-btn ${activeSquadSort === 'puntos' ? 'active' : ''}" data-sort="puntos">Puntos</button>
+                  <button type="button" class="sq-sort-btn ${activeSquadSort === 'valor' ? 'active' : ''}" data-sort="valor">Valor</button>
+                  <button type="button" class="sq-sort-btn ${activeSquadSort === 'subida' ? 'active' : ''}" data-sort="subida">24h</button>
+                  <button type="button" class="sq-sort-btn ${activeSquadSort === 'plusvalia' ? 'active' : ''}" data-sort="plusvalia">Plusvalía</button>
+                  ${hasClauses ? `<button type="button" class="sq-sort-btn ${activeSquadSort === 'clausula' ? 'active' : ''}" data-sort="clausula">Cláusula</button>` : ''}
+                </div>
+              ` : ''}
             </div>
-            ${squadHtml}
+            ${activeSheetTab === 'pitch' ? buildPitchHtml() : squadHtml}
           </div>
         `;
 
         const closeBtn = document.getElementById('sheet-close-btn');
         const starBtn = document.getElementById('sheet-star-btn');
         const sortsEl = document.getElementById('squad-sorts');
+        const subtabsEl = document.getElementById('sheet-subtabs');
         if (closeBtn) closeBtn.addEventListener('click', closeManagerSheet);
         if (starBtn) starBtn.addEventListener('click', () => setMyTeam(myTeam === teamName ? '' : teamName));
+        if (subtabsEl) subtabsEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('.sheet-subtab[data-stab]');
+          if (!btn) return;
+          activeSheetTab = btn.getAttribute('data-stab');
+          renderManagerSheet(teamName);
+        });
         if (sortsEl) sortsEl.addEventListener('click', (e) => {
           const btn = e.target.closest('.sq-sort-btn[data-sort]');
           if (!btn) return;
@@ -9290,6 +11594,839 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
         btn.addEventListener('click', () => setTimeout(refreshTableScrollHints, 60));
       });
       setTimeout(refreshTableScrollHints, 150);
+
+      // 13. CUADRO EN VIVO DE LA COPA DEL REY (J15 A J21)
+      const copaTorneo = (data.torneos || []).find(t =>
+        t.id === 142292 || (t.nombre || '').toLowerCase().includes('copa del rey')
+      );
+      const copaStageBar = document.getElementById('copa-stage-bar');
+      const copaBody = document.getElementById('copa-bracket-body');
+      const copaHeaderBadge = document.getElementById('copa-header-badge');
+      const openCopaBtn = document.getElementById('open-copa-tab-btn');
+
+      if (openCopaBtn) {
+        openCopaBtn.addEventListener('click', () => {
+          const copaTabBtn = document.querySelector('.tab-btn[data-tab="copa"]');
+          if (copaTabBtn) copaTabBtn.click();
+          const sec = document.getElementById('clasificaciones');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      if (copaBody && copaStageBar) {
+        const copaRondas = (copaTorneo && (
+          copaTorneo.rondas ||
+          (copaTorneo.fases && copaTorneo.fases[0] && copaTorneo.fases[0].rondas)
+        )) || [];
+
+        const stageDefs = [
+          { key: 'roundOf16',    title: 'Octavos de Final', short: 'Octavos', meta: 'Ida J15 · Vuelta J16', code: 'OF', single: false },
+          { key: 'quarterFinal', title: 'Cuartos de Final', short: 'Cuartos', meta: 'Ida J17 · Vuelta J18', code: 'CF', single: false },
+          { key: 'semiFinal',    title: 'Semifinales',      short: 'Semis',   meta: 'Ida J19 · Vuelta J20', code: 'SF', single: false },
+          { key: 'final',        title: 'Gran Final',       short: 'Final',   meta: 'Partido Único · J21',  code: 'F',  single: true }
+        ];
+
+        const activeCopaStage = (copaTorneo && copaTorneo.ronda_activa_tipo) || 'roundOf16';
+        let selectedCopaStage = stageDefs.some(s => s.key === activeCopaStage) ? activeCopaStage : 'roundOf16';
+
+        // Mapa de id de eliminatoria -> descripción corta de los equipos (para futuras rondas)
+        const fxPairLabel = {};
+        copaRondas.forEach(r => {
+          if (r.vuelta === 'home' || r.vuelta === 'unique') {
+            (r.partidos || []).forEach(p => {
+              if (p.id && p.l && p.v && !p.bye && !String(p.l).startsWith('Gan.')) {
+                const sL = p.l.length > 12 ? p.l.slice(0, 11) + '…' : p.l;
+                const sV = p.v.length > 12 ? p.v.slice(0, 11) + '…' : p.v;
+                fxPairLabel[p.id] = `${sL} / ${sV}`;
+              }
+            });
+          }
+        });
+
+        function formatCopaName(rawName, sourceId) {
+          if (rawName === 'Exento') return 'Exento (pasa directo)';
+          if (sourceId && fxPairLabel[sourceId] && String(rawName || '').startsWith('Gan.')) {
+            return `Gan. ${fxPairLabel[sourceId]}`;
+          }
+          return rawName || 'Por definir';
+        }
+
+        function renderCopaTeamCell(rawName, sourceId) {
+          const isRealTeam = Boolean(rawName && (detMap[rawName] || validTeamNames.includes(rawName)));
+          const label = formatCopaName(rawName, sourceId);
+          if (isRealTeam) {
+            return `<div class="copa-team-cell" data-team="${escAttr(rawName)}">${avatarImgTag(rawName)}<span>${label}</span></div>`;
+          }
+          const badgeChar = rawName === 'Exento' ? '✓' : '?';
+          return `<div class="copa-team-cell"><span class="copa-tbd">${badgeChar}</span><span>${label}</span></div>`;
+        }
+
+        function renderCopaStageSection(def) {
+          const stageRounds = copaRondas.filter(r => r.tipo === def.key);
+          const homeRnd = stageRounds.find(r => r.vuelta === 'home' || r.vuelta === 'unique') || stageRounds[0];
+          const awayRnd = def.single ? null : stageRounds.find(r => r.vuelta === 'away');
+          const idaList = (homeRnd && homeRnd.partidos) || [];
+          const vueltaList = (awayRnd && awayRnd.partidos) || [];
+
+          const jIda = (homeRnd && homeRnd.jornada_liga) || '';
+          const jVuelta = (awayRnd && awayRnd.jornada_liga) || '';
+          const metaTxt = def.single
+            ? `Partido Único · ${jIda || 'J21'}`
+            : `Ida ${jIda || ''} · Vuelta ${jVuelta || ''}`.trim();
+
+          const tiesHtml = idaList.map((p1, idx) => {
+            const p2 = vueltaList[idx] || null;
+            const isBye = Boolean(p1.bye || p1.l === 'Exento' || p1.v === 'Exento');
+            const isFinal = def.key === 'final';
+            const tieLabel = isFinal ? '🏆 Gran Final' : `${def.short} · Cruce ${idx + 1}`;
+            const isMineTie = Boolean(myTeam && (p1.l === myTeam || p1.v === myTeam));
+
+            const hIda = typeof p1.gl === 'number' ? p1.gl : null;
+            const aIda = typeof p1.gv === 'number' ? p1.gv : null;
+            // En la vuelta los locales se invierten: p1.l juega fuera (gv en p2) y p1.v juega en casa (gl en p2)
+            const hVue = p2 && typeof p2.gv === 'number' ? p2.gv : null;
+            const aVue = p2 && typeof p2.gl === 'number' ? p2.gl : null;
+
+            const hTot = (hIda !== null || hVue !== null) ? (hIda || 0) + (hVue || 0) : null;
+            const aTot = (aIda !== null || aVue !== null) ? (aIda || 0) + (aVue || 0) : null;
+
+            const tieFinished = def.single
+              ? (hIda !== null && aIda !== null)
+              : (hIda !== null && aIda !== null && hVue !== null && aVue !== null);
+            const hWin = !isBye && tieFinished && hTot > aTot;
+            const aWin = !isBye && tieFinished && aTot > hTot;
+
+            if (def.single) {
+              return `
+                <div class="copa-tie ${isFinal ? 'is-final' : ''} ${isMineTie ? 'my-tie' : ''}">
+                  <div class="copa-tie-head"><span>${tieLabel}</span><span>${jIda || 'J21'}</span></div>
+                  <div class="copa-tie-cols single-leg"><span>Equipo</span><span>Pts</span></div>
+                  <div class="copa-team-row single-leg ${hWin ? 'winner' : ''}">
+                    ${renderCopaTeamCell(p1.l, p1.home_source)}
+                    <span class="copa-score agg ${hIda !== null ? 'has-val' : ''}">${hIda !== null ? hIda : '—'}</span>
+                  </div>
+                  <div class="copa-team-row single-leg ${aWin ? 'winner' : ''}">
+                    ${renderCopaTeamCell(p1.v, p1.away_source)}
+                    <span class="copa-score agg ${aIda !== null ? 'has-val' : ''}">${aIda !== null ? aIda : '—'}</span>
+                  </div>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="copa-tie ${isMineTie ? 'my-tie' : ''}">
+                <div class="copa-tie-head"><span>${tieLabel}</span><span>${metaTxt}</span></div>
+                <div class="copa-tie-cols"><span>Equipo</span><span>Ida</span><span>Vta</span><span>Glob</span></div>
+                <div class="copa-team-row ${hWin ? 'winner' : ''} ${p1.l === 'Exento' ? 'bye-row' : ''}">
+                  ${renderCopaTeamCell(p1.l, p1.home_source)}
+                  <span class="copa-score ${hIda !== null ? 'has-val' : ''}">${hIda !== null ? hIda : '—'}</span>
+                  <span class="copa-score ${hVue !== null ? 'has-val' : ''}">${hVue !== null ? hVue : '—'}</span>
+                  <span class="copa-score agg ${hTot !== null ? 'has-val' : ''}">${hTot !== null ? hTot : '—'}</span>
+                </div>
+                <div class="copa-team-row ${aWin ? 'winner' : ''} ${p1.v === 'Exento' ? 'bye-row' : ''}">
+                  ${renderCopaTeamCell(p1.v, p1.away_source)}
+                  <span class="copa-score ${aIda !== null ? 'has-val' : ''}">${aIda !== null ? aIda : '—'}</span>
+                  <span class="copa-score ${aVue !== null ? 'has-val' : ''}">${aVue !== null ? aVue : '—'}</span>
+                  <span class="copa-score agg ${aTot !== null ? 'has-val' : ''}">${aTot !== null ? aTot : '—'}</span>
+                </div>
+                ${isBye ? `<div class="copa-bye-note">&#10003; Pasa directo a Semifinales (cuadro de 10 equipos)</div>` : ''}
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <div>
+              <div class="copa-phase-title">${def.title} <span>${metaTxt}</span></div>
+              <div class="copa-grid">${tiesHtml || '<div class="t-no-cups">Cruces pendientes de sorteo</div>'}</div>
+            </div>
+          `;
+        }
+
+        function renderCopaBracket() {
+          if (copaRondas.length === 0) {
+            copaStageBar.style.display = 'none';
+            copaBody.innerHTML = `<div class="t-no-cups" style="padding:18px;text-align:center;">Ejecuta la actualización de Biwenger para cargar los cruces de Copa del Rey (J15–J21).</div>`;
+            return;
+          }
+          copaStageBar.style.display = '';
+          const activeDef = stageDefs.find(s => s.key === activeCopaStage);
+          if (copaHeaderBadge && activeDef) {
+            copaHeaderBadge.textContent = `● Fase actual: ${activeDef.short} (${activeDef.meta}) · 1º: 10 € | 2º: 5 €`;
+          }
+
+          copaStageBar.innerHTML =
+            stageDefs.map(s => `<button type="button" class="copa-stage-pill ${selectedCopaStage === s.key ? 'active' : ''}" data-stage="${s.key}">${s.short} (${s.meta.replace('Ida ', '').replace(' · Vuelta ', '-').replace('Partido Único · ', '')})</button>`).join('') +
+            `<button type="button" class="copa-stage-pill ${selectedCopaStage === 'all' ? 'active' : ''}" data-stage="all">Todo el cuadro</button>`;
+
+          const defsToRender = selectedCopaStage === 'all'
+            ? stageDefs
+            : stageDefs.filter(s => s.key === selectedCopaStage);
+          copaBody.innerHTML = defsToRender.map(renderCopaStageSection).join('');
+        }
+
+        copaStageBar.addEventListener('click', (e) => {
+          const btn = e.target.closest('.copa-stage-pill[data-stage]');
+          if (!btn) return;
+          selectedCopaStage = btn.getAttribute('data-stage');
+          renderCopaBracket();
+        });
+
+        copaBody.addEventListener('click', (e) => {
+          const tm = e.target.closest('.copa-team-cell[data-team]');
+          if (tm) openManagerSheet(tm.getAttribute('data-team'));
+        });
+
+        renderCopaBracket();
+        window._refreshCopaBracket = renderCopaBracket;
+      }
+
+      // 14. SALSEO SEMANAL (PREMIOS Y ANTIPREMIOS) + TABLÓN DE MERCADO Y BOMBAZOS
+      const salseoGrid = document.getElementById('salseo-grid');
+      if (salseoGrid && detalles.length > 0) {
+        const formStats = detalles.map(d => {
+          const played = (d.jornadas || []).filter(j => typeof j.puntos === 'number' && j.puntos > 0);
+          const last3 = played.slice(-3);
+          const avg3 = last3.length > 0 ? last3.reduce((a, j) => a + j.puntos, 0) / last3.length : 0;
+          const plusv = (d.plantilla || []).reduce((acc, p) => {
+            return acc + (p.precio_compra ? ((p.precio_actual || 0) - p.precio_compra) : 0);
+          }, 0);
+          let minJ = null;
+          played.forEach(j => {
+            if (!minJ || j.puntos < minJ.puntos) minJ = j;
+          });
+          const worst = d.stats_perfil && d.stats_perfil.worst;
+          return {
+            equipo: d.equipo,
+            icono: d.icono,
+            avg3,
+            last3Pts: last3.map(j => j.puntos),
+            plusv,
+            minJ,
+            worst
+          };
+        });
+
+        const hot = [...formStats].sort((a, b) => b.avg3 - a.avg3)[0];
+        const cold = [...formStats].sort((a, b) => a.avg3 - b.avg3)[0];
+        const bestSpec = [...formStats].sort((a, b) => b.plusv - a.plusv)[0];
+        const worstSpec = [...formStats].sort((a, b) => a.plusv - b.plusv)[0];
+        const spoon = [...formStats].filter(x => x.minJ).sort((a, b) => a.minJ.puntos - b.minJ.puntos)[0];
+        const worstFlop = [...formStats]
+          .filter(x => x.worst && x.worst.player && typeof x.worst.points === 'number')
+          .sort((a, b) => a.worst.points - b.worst.points)[0];
+
+        const fmtM = v => (v >= 0 ? '+' : '') + (v / 1000000).toFixed(2).replace('.', ',') + ' M€';
+        const salseoCards = [
+          hot && {
+            cls: 'good',
+            tag: '🔥 Más en forma',
+            val: hot.avg3.toFixed(1).replace('.', ',') + ' p/J',
+            team: hot.equipo,
+            icon: hot.icono,
+            sub: `Últimas 3 J.: ${hot.last3Pts.join(' · ')} pts`
+          },
+          cold && {
+            cls: 'cold',
+            tag: '🧊 En caída libre',
+            val: cold.avg3.toFixed(1).replace('.', ',') + ' p/J',
+            team: cold.equipo,
+            icon: cold.icono,
+            sub: `Últimas 3 J.: ${cold.last3Pts.join(' · ')} pts`
+          },
+          bestSpec && {
+            cls: 'good',
+            tag: '📈 Mejor especulador',
+            val: fmtM(bestSpec.plusv),
+            team: bestSpec.equipo,
+            icon: bestSpec.icono,
+            sub: 'Mayor plusvalía en plantilla actual'
+          },
+          worstSpec && {
+            cls: 'anti',
+            tag: '📉 Peor ojo financiero',
+            val: fmtM(worstSpec.plusv),
+            team: worstSpec.equipo,
+            icon: worstSpec.icono,
+            sub: 'Mayor pérdida acumulada en fichajes'
+          },
+          spoon && {
+            cls: 'anti',
+            tag: '🥄 Cuchara de madera',
+            val: `${spoon.minJ.puntos} pts`,
+            team: spoon.equipo,
+            icon: spoon.icono,
+            sub: `Peor puntuación en 1 jornada (${spoon.minJ.jornada})`
+          },
+          worstFlop && {
+            cls: 'anti',
+            tag: '💀 Fichaje más gafe',
+            val: `${worstFlop.worst.points} pts`,
+            team: worstFlop.equipo,
+            icon: worstFlop.icono,
+            sub: `${worstFlop.worst.player.name} (${worstFlop.worst.used || 0} alineac.)`
+          }
+        ].filter(Boolean);
+
+        salseoGrid.innerHTML = salseoCards.map(c => `
+          <div class="salseo-card ${c.cls}" data-team="${escAttr(c.team)}" title="Ver ficha de ${escAttr(c.team)}">
+            <div class="salseo-top">
+              <span class="salseo-tag">${c.tag}</span>
+              <span class="salseo-val">${c.val}</span>
+            </div>
+            <div class="salseo-mgr">
+              ${avatarImgTag(c.team, c.icon)}
+              <strong>${c.team}</strong>
+            </div>
+            <div class="salseo-sub">${c.sub}</div>
+          </div>
+        `).join('');
+
+        salseoGrid.addEventListener('click', (e) => {
+          const card = e.target.closest('.salseo-card[data-team]');
+          if (card) openManagerSheet(card.getAttribute('data-team'));
+        });
+      }
+
+      const marketListEl = document.getElementById('market-list');
+      const marketKpisEl = document.getElementById('market-kpis');
+      const marketFooterEl = document.getElementById('market-footer');
+      const marketMoreBtn = document.getElementById('market-more-btn');
+      const marketCountBadge = document.getElementById('market-count-badge');
+      const mercadoReciente = data.mercado_reciente || [];
+      let showAllMarket = false;
+
+      function renderMarketBoard() {
+        if (!marketListEl) return;
+        if (mercadoReciente.length === 0) {
+          if (marketKpisEl) marketKpisEl.style.display = 'none';
+          marketListEl.innerHTML = `<div class="t-no-cups" style="padding:16px;text-align:center;">Sin movimientos recientes registrados en el tablón.</div>`;
+          return;
+        }
+
+        if (marketCountBadge) {
+          marketCountBadge.textContent = `● ${mercadoReciente.length} movimientos recientes`;
+        }
+
+        const bombazo = [...mercadoReciente].sort((a, b) => (b.importe || 0) - (a.importe || 0))[0];
+        const gastoByTeam = {};
+        mercadoReciente.forEach(m => {
+          if (m.comprador && m.comprador !== 'Mercado') {
+            gastoByTeam[m.comprador] = (gastoByTeam[m.comprador] || 0) + (m.importe || 0);
+          }
+        });
+        const topSpender = Object.entries(gastoByTeam).sort((a, b) => b[1] - a[1])[0];
+        const totalVol = mercadoReciente.reduce((acc, m) => acc + (m.importe || 0), 0);
+
+        if (marketKpisEl) {
+          marketKpisEl.innerHTML = `
+            <div class="mk-kpi">
+              <span>&#128163; Bombazo reciente</span>
+              <strong>${bombazo ? bombazo.jugador : '—'}</strong>
+              <small>${bombazo ? `${(bombazo.importe / 1000000).toFixed(2).replace('.', ',')} M€ · ${bombazo.comprador}` : ''}</small>
+            </div>
+            <div class="mk-kpi">
+              <span>&#129297; Mayor comprador</span>
+              <strong>${topSpender ? topSpender[0] : '—'}</strong>
+              <small>${topSpender ? `${(topSpender[1] / 1000000).toFixed(2).replace('.', ',')} M€ invertidos` : ''}</small>
+            </div>
+            <div class="mk-kpi">
+              <span>&#128260; Volumen mercado</span>
+              <strong>${(totalVol / 1000000).toFixed(2).replace('.', ',')} M€</strong>
+              <small>${mercadoReciente.length} operaciones en tablón</small>
+            </div>
+          `;
+        }
+
+        const visible = showAllMarket ? mercadoReciente : mercadoReciente.slice(0, 8);
+        marketListEl.innerHTML = visible.map(m => {
+          const pm = POS_META[m.posicion] || { lbl: 'JUG', cls: 'p3' };
+          const amtM = ((m.importe || 0) / 1000000).toFixed(2).replace('.', ',') + ' M€';
+          const diff = m.precio_actual ? (m.importe - m.precio_actual) / 1000000 : null;
+          const diffHtml = diff !== null
+            ? `<span class="mk-diff ${diff > 0.05 ? 'inc-down' : 'inc-up'}">${diff >= 0 ? '+' : ''}${diff.toFixed(2).replace('.', ',')}M vs VM</span>`
+            : '';
+          const isMineMk = Boolean(myTeam && (m.comprador === myTeam || m.vendedor === myTeam));
+          const buyerIsReal = validTeamNames.includes(m.comprador);
+          const flowTxt = m.tipo === 'traspaso'
+            ? `<span class="mk-buyer" ${buyerIsReal ? `data-team="${escAttr(m.comprador)}"` : ''}>${m.comprador}</span> ← ${m.vendedor}`
+            : m.tipo === 'venta'
+              ? `Vendido por ${m.vendedor}`
+              : `Fichado por <span class="mk-buyer" ${buyerIsReal ? `data-team="${escAttr(m.comprador)}"` : ''}>${m.comprador}</span>`;
+
+          return `
+            <div class="mk-row ${isMineMk ? 'my-mk' : ''}">
+              <div class="mk-left">
+                <span class="pos-tag ${pm.cls}">${pm.lbl}</span>
+                <div class="mk-info">
+                  <div class="mk-player">${m.jugador} <small>${m.club ? `· ${m.club}` : ''}${m.puntos ? ` · ${m.puntos}p` : ''}</small></div>
+                  <div class="mk-meta">${flowTxt}${m.fecha ? ` · ${m.fecha}` : ''}</div>
+                </div>
+              </div>
+              <div class="mk-right">
+                <span class="mk-amt">${amtM}</span>
+                ${diffHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        if (marketFooterEl && marketMoreBtn) {
+          if (mercadoReciente.length > 8) {
+            marketFooterEl.style.display = '';
+            marketMoreBtn.textContent = showAllMarket
+              ? 'Mostrar menos'
+              : `Ver todos (${mercadoReciente.length} movimientos)`;
+          } else {
+            marketFooterEl.style.display = 'none';
+          }
+        }
+      }
+
+      if (marketListEl) {
+        renderMarketBoard();
+        window._refreshMarketBoard = renderMarketBoard;
+        marketListEl.addEventListener('click', (e) => {
+          const b = e.target.closest('.mk-buyer[data-team]');
+          if (b) openManagerSheet(b.getAttribute('data-team'));
+        });
+        if (marketMoreBtn) {
+          marketMoreBtn.addEventListener('click', () => {
+            showAllMarket = !showAllMarket;
+            renderMarketBoard();
+          });
+        }
+      }
+
+      // 15. CUENTA ATRÁS EN VIVO + GENERADOR DE CARTEL PNG (CANVAS 1080x1350) PARA WHATSAPP
+      // A) Cuenta atrás hasta la siguiente jornada
+      const countdownEl = document.getElementById('hero-countdown');
+      if (countdownEl) {
+        const MONTHS_ES = { ene: 0, feb: 1, mar: 2, abr: 3, may: 4, jun: 5, jul: 6, ago: 7, sep: 8, oct: 9, nov: 10, dic: 11 };
+
+        function parseCalendarRoundDate(jTarget) {
+          const row = calRows.find(tr => Number(tr.dataset.jnum) === Number(jTarget));
+          if (!row) return null;
+          const dc = row.querySelector('.jdate');
+          if (!dc) return null;
+          const m = dc.textContent.trim().match(/^(d{1,2})s+([a-záéíóú]{3})/i);
+          if (!m) return null;
+          const day = parseInt(m[1], 10);
+          const monKey = m[2].toLowerCase().slice(0, 3);
+          const mon = MONTHS_ES[monKey];
+          if (mon == null) return null;
+          const year = mon >= 7 ? 2026 : 2027;
+          // Hora habitual de cierre/inicio de jornada en LaLiga (21:00 hora local)
+          return new Date(year, mon, day, 21, 0, 0);
+        }
+
+        function updateCountdown() {
+          if (jornadaEnDirecto) {
+            countdownEl.classList.add('live-now');
+            countdownEl.textContent = `🔴 J${jornadaActualCal} EN DIRECTO`;
+            return;
+          }
+          countdownEl.classList.remove('live-now');
+          const nextJ = jornadaSiguiente || (jornadaAnterior ? jornadaAnterior + 1 : null);
+          if (!nextJ || nextJ > 38) {
+            countdownEl.textContent = '🏁 Temporada finalizada';
+            return;
+          }
+          const targetDate = parseCalendarRoundDate(nextJ);
+          if (!targetDate) {
+            countdownEl.textContent = `⏳ Próxima: J${nextJ}`;
+            return;
+          }
+          const diffMs = targetDate.getTime() - Date.now();
+          if (diffMs <= 0) {
+            countdownEl.textContent = `⏳ J${nextJ} ¡Inminente / En juego!`;
+            return;
+          }
+          const totalMins = Math.floor(diffMs / 60000);
+          const days = Math.floor(totalMins / 1440);
+          const hours = Math.floor((totalMins % 1440) / 60);
+          const mins = totalMins % 60;
+          const secs = Math.floor((diffMs % 60000) / 1000);
+          const timeStr = days > 0
+            ? `${days}d ${hours}h ${String(mins).padStart(2, '0')}m`
+            : `${hours}h ${String(mins).padStart(2, '0')}m ${String(secs).padStart(2, '0')}s`;
+          countdownEl.textContent = `⏳ Cierre J${nextJ}: ${timeStr}`;
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+      }
+
+      // B) Generador de Cartel PNG estilo DAZN
+      const cardGenBtn = document.getElementById('cardGenBtn');
+      const posterOverlay = document.getElementById('poster-overlay');
+      const posterModal = document.getElementById('poster-modal');
+      const posterCloseBtn = document.getElementById('poster-close-btn');
+      const posterTabs = document.getElementById('poster-tabs');
+      const posterCanvas = document.getElementById('poster-canvas');
+      const posterShareBtn = document.getElementById('poster-share-btn');
+      const posterDlBtn = document.getElementById('poster-dl-btn');
+      let activePosterTpl = 'parte';
+
+      function rrPath(ctx, x, y, w, h, r) {
+        const rad = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y);
+        ctx.arcTo(x + w, y, x + w, y + h, rad);
+        ctx.arcTo(x + w, y + h, x, y + h, rad);
+        ctx.arcTo(x, y + h, x, y, rad);
+        ctx.arcTo(x, y, x + w, y, rad);
+        ctx.closePath();
+      }
+
+      function truncText(ctx, text, maxW) {
+        let s = String(text || '');
+        if (ctx.measureText(s).width <= maxW) return s;
+        while (s.length > 2 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+        return s + '…';
+      }
+
+      function drawPosterBase(ctx, W, H, badgeTxt, titleLine1, titleLine2, subTxt) {
+        // Fondo DAZN oscuro + rojo + brillo dorado
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#0b0708');
+        bg.addColorStop(0.55, '#21080d');
+        bg.addColorStop(1, '#4a000d');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        const glow = ctx.createRadialGradient(W * 0.82, H * 0.14, 20, W * 0.82, H * 0.14, 520);
+        glow.addColorStop(0, 'rgba(234, 179, 8, 0.24)');
+        glow.addColorStop(1, 'rgba(234, 179, 8, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // Líneas tácticas sutiles de fondo
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(48, 48, W - 96, H - 96);
+        ctx.beginPath();
+        ctx.arc(W - 90, 220, 150, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Barras superior e inferior rojas/oro
+        ctx.fillStyle = '#d1001f';
+        ctx.fillRect(0, 0, W, 14);
+        ctx.fillStyle = '#eab308';
+        ctx.fillRect(0, 14, W, 4);
+
+        // Pastilla superior
+        rrPath(ctx, 64, 56, 480, 44, 22);
+        ctx.fillStyle = 'rgba(209, 0, 31, 0.55)';
+        ctx.fill();
+        ctx.strokeStyle = '#ff2a45';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 20px "JetBrains Mono", monospace';
+        ctx.fillText(badgeTxt, 88, 85);
+
+        // Título gigante
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '400 76px "Anton", Impact, sans-serif';
+        ctx.fillText(titleLine1, 64, 186);
+        ctx.fillStyle = '#fde047';
+        ctx.fillText(titleLine2, 64, 264);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+        ctx.font = '600 22px "JetBrains Mono", monospace';
+        ctx.fillText(subTxt, 64, 306);
+
+        // Pie oficial
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.fillRect(0, H - 88, W, 88);
+        ctx.fillStyle = '#d1001f';
+        ctx.fillRect(0, H - 90, W, 3);
+        ctx.fillStyle = '#fde047';
+        ctx.font = '700 21px "JetBrains Mono", monospace';
+        ctx.fillText('BIWENGER SEG.AUX 26/27 · 10 MANAGERS, 0 IDEAS', 64, H - 48);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = '500 18px "JetBrains Mono", monospace';
+        ctx.fillText('marc-post.github.io/biwenger-seg-aux  ·  Act. ' + (data.ultima_actualizacion || 'En vivo'), 64, H - 18);
+      }
+
+      function drawPosterCard(tpl) {
+        if (!posterCanvas) return;
+        const ctx = posterCanvas.getContext('2d');
+        const W = posterCanvas.width;
+        const H = posterCanvas.height;
+        ctx.clearRect(0, 0, W, H);
+
+        if (tpl === 'parte') {
+          drawPosterBase(
+            ctx, W, H,
+            '● BIWENGER SEG.AUX · EN VIVO',
+            'PARTE OFICIAL',
+            `JORNADA ${jornadaActualCal} · APERTURA J${ultimaRondaAp}`,
+            'Top 3 Ranking FIFA · Liga Apertura · Bote 200 €'
+          );
+
+          const drawTopBlock = (yStart, heading, rows, valFmt) => {
+            rrPath(ctx, 64, yStart, W - 128, 270, 22);
+            ctx.fillStyle = 'rgba(18, 12, 14, 0.84)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = '700 21px "JetBrains Mono", monospace';
+            ctx.fillText(heading, 92, yStart + 44);
+
+            const medals = ['#eab308', '#cbd5e1', '#c27849'];
+            rows.slice(0, 3).forEach((r, i) => {
+              const ry = yStart + 68 + i * 64;
+              rrPath(ctx, 90, ry, W - 180, 52, 12);
+              ctx.fillStyle = i === 0 ? 'rgba(234,179,8,0.14)' : 'rgba(255,255,255,0.04)';
+              ctx.fill();
+
+              rrPath(ctx, 102, ry + 8, 44, 36, 9);
+              ctx.fillStyle = medals[i];
+              ctx.fill();
+              ctx.fillStyle = i === 0 ? '#120d0d' : '#120d0d';
+              ctx.font = '700 20px "JetBrains Mono", monospace';
+              ctx.fillText(`${i + 1}º`, 112, ry + 33);
+
+              ctx.fillStyle = '#ffffff';
+              ctx.font = '700 27px "Space Grotesk", sans-serif';
+              ctx.fillText(truncText(ctx, r.label, 520), 164, ry + 35);
+
+              ctx.fillStyle = i === 0 ? '#fde047' : '#ff4d65';
+              ctx.font = '400 30px "Anton", Impact, sans-serif';
+              const vTxt = valFmt(r);
+              const vw = ctx.measureText(vTxt).width;
+              ctx.fillText(vTxt, W - 110 - vw, ry + 37);
+            });
+          };
+
+          drawTopBlock(
+            346,
+            '📊 TOP 3 RANKING FIFA (PICAS AS)',
+            clasif.slice(0, 3).map(r => ({ label: r.equipo, val: r.puntos + ' pts' })),
+            r => r.val
+          );
+          drawTopBlock(
+            644,
+            '⚔️ TOP 3 LIGA APERTURA',
+            apRows.slice(0, 3).map(r => ({ label: r.equipo, val: r.pts + ' pts' })),
+            r => r.val
+          );
+          drawTopBlock(
+            942,
+            '💶 TOP 3 BOTE VIRTUAL (200 €)',
+            boteRows.slice(0, 3).map(r => ({ label: r.equipo, val: r.total.toFixed(2).replace('.00', '') + ' €' })),
+            r => r.val
+          );
+        } else if (tpl === 'copa') {
+          const copaT = (data.torneos || []).find(t => t.id === 142292 || (t.nombre || '').toLowerCase().includes('copa del rey'));
+          const cRondas = (copaT && (copaT.rondas || (copaT.fases && copaT.fases[0] && copaT.fases[0].rondas))) || [];
+          const actType = (copaT && copaT.ronda_activa_tipo) || 'roundOf16';
+          const stageMap = {
+            roundOf16: ['OCTAVOS DE FINAL', 'IDA J15 · VUELTA J16'],
+            quarterFinal: ['CUARTOS DE FINAL', 'IDA J17 · VUELTA J18'],
+            semiFinal: ['SEMIFINALES', 'IDA J19 · VUELTA J20'],
+            final: ['GRAN FINAL', 'PARTIDO ÚNICO · J21']
+          };
+          const [stTitle, stMeta] = stageMap[actType] || ['ELIMINATORIAS', 'JORNADAS 15 A 21'];
+          drawPosterBase(
+            ctx, W, H,
+            '👑 TORNEO DEL KO · 15 € EN PREMIOS',
+            'COPA DEL REY',
+            stTitle,
+            `${stMeta} · Campeón 10 € · Subcampeón 5 €`
+          );
+
+          const homeR = cRondas.find(r => r.tipo === actType && (r.vuelta === 'home' || r.vuelta === 'unique')) || cRondas[0];
+          const awayR = cRondas.find(r => r.tipo === actType && r.vuelta === 'away');
+          const ties = (homeR && homeR.partidos) || [];
+
+          ties.slice(0, 6).forEach((p1, idx) => {
+            const p2 = awayR && awayR.partidos ? awayR.partidos[idx] : null;
+            const y = 354 + idx * 162;
+            rrPath(ctx, 64, y, W - 128, 140, 20);
+            ctx.fillStyle = 'rgba(18, 12, 14, 0.86)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.35)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = '700 18px "JetBrains Mono", monospace';
+            ctx.fillText(`CRUCE ${idx + 1} · ${stMeta}`, 92, y + 36);
+
+            const hasIda = typeof p1.gl === 'number' && typeof p1.gv === 'number';
+            const hasVue = p2 && typeof p2.gl === 'number' && typeof p2.gv === 'number';
+            const scoreMid = hasIda
+              ? (hasVue ? `${p1.gl + p2.gv} - ${p1.gv + p2.gl}` : `${p1.gl} - ${p1.gv}`)
+              : 'VS';
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 30px "Space Grotesk", sans-serif';
+            ctx.fillText(truncText(ctx, p1.l, 360), 92, y + 96);
+
+            rrPath(ctx, W / 2 - 66, y + 58, 132, 54, 14);
+            ctx.fillStyle = '#d1001f';
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '400 32px "Anton", Impact, sans-serif';
+            const sw = ctx.measureText(scoreMid).width;
+            ctx.fillText(scoreMid, W / 2 - sw / 2, y + 97);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 30px "Space Grotesk", sans-serif';
+            const rightTxt = truncText(ctx, p1.v, 360);
+            const rw = ctx.measureText(rightTxt).width;
+            ctx.fillText(rightTxt, W - 92 - rw, y + 96);
+          });
+        } else {
+          drawPosterBase(
+            ctx, W, H,
+            '🎭 PREMIOS Y ANTIPREMIOS EN VIVO',
+            'SALSEO SEMANAL',
+            `RESUMEN JORNADA ${jornadaActualCal}`,
+            'Rachas, fichajes bombazo, plusvalías y pufos'
+          );
+
+          const formS = detalles.map(d => {
+            const pl = (d.jornadas || []).filter(j => typeof j.puntos === 'number' && j.puntos > 0);
+            const l3 = pl.slice(-3);
+            const avg3 = l3.length ? l3.reduce((a, j) => a + j.puntos, 0) / l3.length : 0;
+            const plusv = (d.plantilla || []).reduce((acc, p) => acc + (p.precio_compra ? ((p.precio_actual || 0) - p.precio_compra) : 0), 0);
+            let minJ = null;
+            pl.forEach(j => { if (!minJ || j.puntos < minJ.puntos) minJ = j; });
+            return { equipo: d.equipo, avg3, plusv, minJ, worst: d.stats_perfil && d.stats_perfil.worst };
+          });
+          const hot = [...formS].sort((a, b) => b.avg3 - a.avg3)[0];
+          const cold = [...formS].sort((a, b) => a.avg3 - b.avg3)[0];
+          const spec = [...formS].sort((a, b) => b.plusv - a.plusv)[0];
+          const spoon = [...formS].filter(x => x.minJ).sort((a, b) => a.minJ.puntos - b.minJ.puntos)[0];
+          const flop = [...formS].filter(x => x.worst && x.worst.player && typeof x.worst.points === 'number').sort((a, b) => a.worst.points - b.worst.points)[0];
+          const bomb = [...(data.mercado_reciente || [])].sort((a, b) => (b.importe || 0) - (a.importe || 0))[0];
+
+          const cards = [
+            { tag: '🔥 MÁS EN FORMA', accent: '#16a34a', val: hot ? hot.avg3.toFixed(1).replace('.', ',') + ' p/J' : '—', team: hot ? hot.equipo : '—', sub: 'Mejor media últimas 3 J.' },
+            { tag: '🧊 EN CAÍDA LIBRE', accent: '#38bdf8', val: cold ? cold.avg3.toFixed(1).replace('.', ',') + ' p/J' : '—', team: cold ? cold.equipo : '—', sub: 'Peor media últimas 3 J.' },
+            { tag: '💣 BOMBAZO MERCADO', accent: '#eab308', val: bomb ? (bomb.importe / 1000000).toFixed(2).replace('.', ',') + ' M€' : '—', team: bomb ? bomb.jugador : '—', sub: bomb ? 'Fichado por ' + bomb.comprador : 'Sin movimientos' },
+            { tag: '📈 MEJOR ESPECULADOR', accent: '#16a34a', val: spec ? '+' + (spec.plusv / 1000000).toFixed(2).replace('.', ',') + ' M€' : '—', team: spec ? spec.equipo : '—', sub: 'Mayor plusvalía plantilla' },
+            { tag: '🥄 CUCHARA MADERA', accent: '#ef4444', val: spoon ? spoon.minJ.puntos + ' pts' : '—', team: spoon ? spoon.equipo : '—', sub: spoon ? spoon.minJ.jornada : 'Peor jornada' },
+            { tag: '💀 FICHAJE GAFE', accent: '#ef4444', val: flop ? flop.worst.points + ' pts' : '—', team: flop ? flop.equipo : '—', sub: flop ? flop.worst.player.name : '—' }
+          ];
+
+          const colW = (W - 128 - 28) / 2;
+          const cardH = 264;
+          cards.forEach((c, idx) => {
+            const col = idx % 2;
+            const row = Math.floor(idx / 2);
+            const x = 64 + col * (colW + 28);
+            const y = 354 + row * (cardH + 26);
+            rrPath(ctx, x, y, colW, cardH, 20);
+            ctx.fillStyle = 'rgba(18, 12, 14, 0.88)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            rrPath(ctx, x, y, colW, 10, 8);
+            ctx.fillStyle = c.accent;
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(255,255,255,0.72)';
+            ctx.font = '700 19px "JetBrains Mono", monospace';
+            ctx.fillText(c.tag, x + 26, y + 52);
+
+            ctx.fillStyle = c.accent;
+            ctx.font = '400 58px "Anton", Impact, sans-serif';
+            ctx.fillText(truncText(ctx, c.val, colW - 52), x + 26, y + 128);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 28px "Space Grotesk", sans-serif';
+            ctx.fillText(truncText(ctx, c.team, colW - 52), x + 26, y + 186);
+
+            ctx.fillStyle = 'rgba(255,255,255,0.62)';
+            ctx.font = '600 19px "JetBrains Mono", monospace';
+            ctx.fillText(truncText(ctx, c.sub, colW - 52), x + 26, y + 228);
+          });
+        }
+      }
+
+      function openPosterModal(tpl) {
+        activePosterTpl = tpl || activePosterTpl || 'parte';
+        if (posterTabs) {
+          posterTabs.querySelectorAll('.poster-tab').forEach(b => {
+            b.classList.toggle('active', b.getAttribute('data-tpl') === activePosterTpl);
+          });
+        }
+        if (posterOverlay) posterOverlay.classList.add('open');
+        if (posterModal) posterModal.classList.add('open');
+        document.body.classList.add('sheet-lock');
+        const renderNow = () => drawPosterCard(activePosterTpl);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(renderNow);
+        else renderNow();
+      }
+
+      function closePosterModal() {
+        if (posterOverlay) posterOverlay.classList.remove('open');
+        if (posterModal) posterModal.classList.remove('open');
+        document.body.classList.remove('sheet-lock');
+      }
+
+      function downloadPosterPng() {
+        if (!posterCanvas) return;
+        const link = document.createElement('a');
+        link.download = `biwenger-seg-aux-${activePosterTpl}.png`;
+        link.href = posterCanvas.toDataURL('image/png');
+        link.click();
+        if (waToast) {
+          waToast.textContent = '📸 Cartel PNG descargado. ¡Listo para WhatsApp!';
+          waToast.classList.add('show');
+          setTimeout(() => waToast.classList.remove('show'), 3000);
+        }
+      }
+
+      if (cardGenBtn) cardGenBtn.addEventListener('click', () => openPosterModal('parte'));
+      if (posterCloseBtn) posterCloseBtn.addEventListener('click', closePosterModal);
+      if (posterOverlay) posterOverlay.addEventListener('click', closePosterModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && posterModal && posterModal.classList.contains('open')) closePosterModal();
+      });
+      if (posterTabs) {
+        posterTabs.addEventListener('click', (e) => {
+          const btn = e.target.closest('.poster-tab[data-tpl]');
+          if (!btn) return;
+          activePosterTpl = btn.getAttribute('data-tpl');
+          posterTabs.querySelectorAll('.poster-tab').forEach(b => b.classList.toggle('active', b === btn));
+          drawPosterCard(activePosterTpl);
+        });
+      }
+      if (posterDlBtn) posterDlBtn.addEventListener('click', downloadPosterPng);
+      if (posterShareBtn) {
+        posterShareBtn.addEventListener('click', () => {
+          if (!posterCanvas) return;
+          posterCanvas.toBlob(async (blob) => {
+            if (!blob) { downloadPosterPng(); return; }
+            const file = new File([blob], `biwenger-seg-aux-${activePosterTpl}.png`, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              try {
+                await navigator.share({
+                  files: [file],
+                  title: 'Liga Biwenger Seg.Aux 26/27',
+                  text: '🏆 Parte oficial · https://marc-post.github.io/biwenger-seg-aux/'
+                });
+                return;
+              } catch (err) {
+                if (err && err.name === 'AbortError') return;
+              }
+            }
+            downloadPosterPng();
+          }, 'image/png');
+        });
+      }
 
     } catch (err) {
       console.error('Error renderizando datos:', err);

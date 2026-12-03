@@ -2,8 +2,18 @@ name: Actualizar Biwenger Automático
 
 on:
   schedule:
+    # Martes y viernes 16:30 UTC (mercado semanal y previa de jornada)
     - cron: '30 16 * * 2,5'
+    # Sábado 22:15 UTC y domingo 22:30 UTC (jornada en directo y resultados)
+    - cron: '15 22 * * 6'
+    - cron: '30 22 * * 0'
+    # Lunes 09:00 UTC (cierre tras partido de lunes y paso a entre jornadas)
+    - cron: '0 9 * * 1'
   workflow_dispatch:
+
+concurrency:
+  group: actualizar-liga
+  cancel-in-progress: false
 
 jobs:
   actualizar:

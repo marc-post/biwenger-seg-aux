@@ -293,6 +293,24 @@ def fetch_teams_details(token, league, user, standings, catalog):
         if user_icon:
             row["icono"] = user_icon
 
+        stats_perfil = udata.get("stats", {}) or {}
+        lineup_raw = stats_perfil.get("lineup") or {}
+        once_jugadores = []
+        for lp_item in lineup_raw.get("players", []) or []:
+            if not isinstance(lp_item, dict) or not lp_item.get("id"):
+                continue
+            lpid = int(lp_item["id"])
+            linfo = catalog.get(lpid, {})
+            reps = lp_item.get("reports") or []
+            lpts = reps[0].get("points", linfo.get("puntos", 0)) if reps and isinstance(reps[0], dict) else linfo.get("puntos", 0)
+            once_jugadores.append({
+                "id": lpid,
+                "nombre": linfo.get("nombre", f"#{lpid}"),
+                "club": linfo.get("club", ""),
+                "posicion": linfo.get("posicion", 3),
+                "puntos": lpts,
+            })
+
         detalles_equipos.append({
             "id": uid,
             "equipo": row["equipo"],
@@ -303,7 +321,11 @@ def fetch_teams_details(token, league, user, standings, catalog):
             "victorias_jornada": veces_primero_jornada,
             "max_rnd": max_rnd_equipo,
             "medallas_temporadas": udata.get("seasons", []),
-            "stats_perfil": udata.get("stats", {}),
+            "stats_perfil": stats_perfil,
+            "once_tipo": {
+                "formacion": lineup_raw.get("type", "4-4-2"),
+                "jugadores": once_jugadores,
+            },
             "jornadas": jornadas_pts,
             "plantilla": sorted(plantilla, key=lambda x: x["puntos_totales"], reverse=True),
         })
@@ -312,10 +334,70 @@ def fetch_teams_details(token, league, user, standings, catalog):
     return detalles_equipos, record_jornada, mejores_fichajes[:15], puntos_por_usuario_y_jornada
 
 
+def extract_recent_market(board, catalog, limit=30):
+    """Extrae los fichajes y movimientos recientes del tablón de Biwenger."""
+    movs = []
+    for ev in (board or []):
+        if not isinstance(ev, dict) or ev.get("type") != "market":
+            continue
+        ts = ev.get("date")
+        fecha_str = ""
+        if isinstance(ts, (int, float)) and ts > 0:
+            try:
+                fecha_str = datetime.fromtimestamp(ts).strftime("%d/%m")
+            except Exception:
+                fecha_str = ""
+        for item in ev.get("content") or []:
+            if not isinstance(item, dict):
+                continue
+            pid = item.get("player")
+            if not pid:
+                continue
+            info = catalog.get(int(pid), {})
+            to_obj = item.get("to") if isinstance(item.get("to"), dict) else {}
+            from_obj = item.get("from") if isinstance(item.get("from"), dict) else {}
+            comprador = to_obj.get("name") or ""
+            vendedor = from_obj.get("name") or ""
+            if comprador and vendedor:
+                tipo = "traspaso"
+            elif comprador:
+                tipo = "compra"
+            else:
+                tipo = "venta"
+            movs.append({
+                "jugador_id": int(pid),
+                "jugador": info.get("nombre", f"Jugador #{pid}"),
+                "club": info.get("club", ""),
+                "posicion": info.get("posicion", 3),
+                "puntos": info.get("puntos", 0),
+                "precio_actual": info.get("precio", 0),
+                "importe": item.get("amount", 0) or 0,
+                "comprador": comprador or "Mercado",
+                "vendedor": vendedor or "Mercado",
+                "tipo": tipo,
+                "fecha": fecha_str,
+                "ts": ts or 0,
+            })
+    movs.sort(key=lambda x: (x["ts"], x["importe"]), reverse=True)
+    return movs[:limit]
+
+
 def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id, puntos_map):
     torneos_completos = []
     ultima_jornada_liga_num = 11
     ultima_ronda_torneo_num = 10
+
+    stage_labels = {
+        "roundOf16": ("Octavos", "OF"),
+        "quarterFinal": ("Cuartos", "CF"),
+        "semiFinal": ("Semifinales", "SF"),
+        "final": ("Final", "F"),
+    }
+    leg_labels = {
+        "home": "Ida",
+        "away": "Vuelta",
+        "unique": "Partido Único",
+    }
 
     for t_summary in (league_data or {}).get("tournaments", []):
         if not isinstance(t_summary, dict):
@@ -332,6 +414,15 @@ def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id,
         if not t_detail or not isinstance(t_detail, dict):
             continue
 
+        t_name = t_detail.get("name", t_summary.get("name")) or ""
+        mode = (
+            (t_detail.get("config") or {}).get("mode")
+            or t_detail.get("type")
+            or ("playoff" if not t_detail.get("stages") else "league")
+        )
+        is_playoff = (mode == "playoff")
+        is_apertura = (tid == 137614) or ("apertura" in t_name.lower())
+
         active_round_info = t_detail.get("activeRound") or {}
         active_idx = active_round_info.get("index")
 
@@ -340,15 +431,30 @@ def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id,
             if isinstance(tm, dict) and tm.get("id"):
                 teams_map[tm["id"]] = tm.get("name", teams_map.get(tm["id"], ""))
 
+        fixture_labels = {}
+        stage_counters = {}
+        t_ultima_ronda = 0
+        t_ultima_liga = 0
+
         rondas_formateadas = []
         for rnd in t_detail.get("rounds", []):
             if not isinstance(rnd, dict):
                 continue
             idx = rnd.get("index", "?")
+            rnd_type = rnd.get("type") or ""
+            rnd_leg = rnd.get("leg") or ""
             r_obj = rnd.get("round") or {}
             r_id = r_obj.get("id")
             r_short = r_obj.get("short") or r_obj.get("name") or ""
-            titulo_jornada = f"J.{idx} Torneo ({r_short} Liga)" if r_short else f"J.{idx} Torneo"
+
+            if is_playoff and rnd_type in stage_labels:
+                st_name, st_code = stage_labels[rnd_type]
+                leg_name = leg_labels.get(rnd_leg, "")
+                fase_txt = f"{st_name} {leg_name}".strip()
+                titulo_jornada = f"{fase_txt} ({r_short} Liga)" if r_short else fase_txt
+            else:
+                st_code = "C"
+                titulo_jornada = f"J.{idx} Torneo ({r_short} Liga)" if r_short else f"J.{idx} Torneo"
 
             es_pasada_o_activa = isinstance(idx, int) and isinstance(active_idx, int) and idx <= active_idx
 
@@ -361,57 +467,103 @@ def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id,
                 away = fx.get("away") or {}
                 h_id = home.get("id")
                 a_id = away.get("id")
-                h_name = teams_map.get(h_id, f"ID {h_id}")
-                a_name = teams_map.get(a_id, f"ID {a_id}")
+
+                # En eliminatorias de 10 equipos sobre cuadro de 16, omitir ranuras vacías (0 vs 0)
+                if is_playoff and h_id == 0 and a_id == 0:
+                    continue
+
+                fx_id = fx.get("id")
+                if is_playoff and fx_id and rnd_leg in ("home", "unique"):
+                    stage_counters[st_code] = stage_counters.get(st_code, 0) + 1
+                    fixture_labels[fx_id] = f"{st_code}{stage_counters[st_code]}"
+
+                def resolve_side_name(side_obj, sid):
+                    if sid and sid in teams_map:
+                        return teams_map[sid]
+                    if sid == 0:
+                        return "Exento"
+                    src = side_obj.get("source") or {}
+                    if src.get("from") == "fixture" and src.get("id"):
+                        return f"Gan. {fixture_labels.get(src['id'], 'Cruce ' + str(src['id']))}"
+                    return f"ID {sid}" if sid else "Por definir"
+
+                h_name = resolve_side_name(home, h_id)
+                a_name = resolve_side_name(away, a_id)
+                is_bye = (h_id == 0 or a_id == 0)
 
                 h_score = home.get("score")
                 a_score = away.get("score")
 
-                # Si Biwenger aún no ha copiado el score al torneo pero es la ronda activa/pasada,
-                # lo rescatamos de los lineups del usuario (por ID de ronda o por R11)
-                if h_score is None and es_pasada_o_activa:
-                    u_pts = puntos_map.get(h_id, {})
-                    h_score = u_pts.get(r_id, u_pts.get(r_short))
-                if a_score is None and es_pasada_o_activa:
-                    u_pts = puntos_map.get(a_id, {})
-                    a_score = u_pts.get(r_id, u_pts.get(r_short))
+                # Rescatar score desde lineups solo si ambos son equipos reales y la ronda es activa/pasada
+                if not is_bye and es_pasada_o_activa:
+                    if h_score is None and h_id:
+                        u_pts = puntos_map.get(h_id, {})
+                        h_score = u_pts.get(r_id, u_pts.get(r_short))
+                    if a_score is None and a_id:
+                        u_pts = puntos_map.get(a_id, {})
+                        a_score = u_pts.get(r_id, u_pts.get(r_short))
 
-                # Si la jornada ya se jugó (alguien tiene puntos o es < active_idx) y sigue None, es 0
-                if (h_score is not None or a_score is not None) or (
-                    isinstance(idx, int) and isinstance(active_idx, int) and idx < active_idx
+                if not is_bye and (
+                    (h_score is not None or a_score is not None)
+                    or (isinstance(idx, int) and isinstance(active_idx, int) and idx < active_idx and h_id and a_id)
                 ):
                     h_score = h_score if h_score is not None else 0
                     a_score = a_score if a_score is not None else 0
                     algun_partido_jugado = True
 
-                partidos.append({
+                fx_entry = {
                     "l": h_name,
                     "gl": h_score if h_score is not None else "vs",
                     "v": a_name,
                     "gv": a_score if a_score is not None else "",
-                })
+                }
+                if is_playoff:
+                    fx_entry["id"] = fx_id
+                    fx_entry["home_id"] = h_id
+                    fx_entry["away_id"] = a_id
+                    if (home.get("source") or {}).get("id"):
+                        fx_entry["home_source"] = home["source"]["id"]
+                    if (away.get("source") or {}).get("id"):
+                        fx_entry["away_source"] = away["source"]["id"]
+                    if is_bye:
+                        fx_entry["bye"] = True
+                partidos.append(fx_entry)
 
             if algun_partido_jugado:
                 if isinstance(idx, int):
-                    ultima_ronda_torneo_num = idx
+                    t_ultima_ronda = idx
                 m_liga = re.search(r"(\d+)", r_short)
                 if m_liga:
-                    ultima_jornada_liga_num = int(m_liga.group(1))
+                    t_ultima_liga = int(m_liga.group(1))
 
-            rondas_formateadas.append({
+            rnd_entry = {
                 "index": idx,
                 "activa": (idx == active_idx),
                 "jornada": titulo_jornada,
                 "partidos": partidos,
-            })
+            }
+            if is_playoff:
+                rnd_entry["tipo"] = rnd_type
+                rnd_entry["vuelta"] = rnd_leg
+                rnd_entry["jornada_liga"] = r_short
+            rondas_formateadas.append(rnd_entry)
+
+        if is_apertura and t_ultima_ronda:
+            ultima_ronda_torneo_num = t_ultima_ronda
+            if t_ultima_liga:
+                ultima_jornada_liga_num = t_ultima_liga
 
         t_info = {
             "id": tid,
-            "nombre": t_detail.get("name", t_summary.get("name")),
-            "tipo": t_detail.get("type"),
+            "nombre": t_name,
+            "modo": mode,
+            "tipo": t_detail.get("type") or mode,
             "estado": t_detail.get("status"),
-            "ronda_activa": ultima_ronda_torneo_num,
-            "jornada_liga_actual": ultima_jornada_liga_num,
+            "ronda_activa": t_ultima_ronda or active_idx or 1,
+            "ronda_activa_tipo": active_round_info.get("type"),
+            "ronda_activa_vuelta": active_round_info.get("leg"),
+            "jornada_liga_actual": t_ultima_liga or ultima_jornada_liga_num,
+            "rondas": rondas_formateadas,
             "fases": [],
         }
 
@@ -471,6 +623,14 @@ def fetch_tournaments_detail(token, league, user, league_data, user_names_by_id,
                     })
                 s_info["grupos"].append({"nombre": grp.get("name", "A"), "clasificacion": tabla})
             t_info["fases"].append(s_info)
+
+        if not t_info["fases"] and rondas_formateadas:
+            t_info["fases"].append({
+                "nombre": "Eliminatorias",
+                "tipo": mode,
+                "grupos": [],
+                "rondas": rondas_formateadas,
+            })
 
         torneos_completos.append(t_info)
     return torneos_completos, ultima_jornada_liga_num, ultima_ronda_torneo_num
@@ -704,6 +864,7 @@ def main():
 
     round_state = detect_round_status(rounds_map, j_liga)
     j_liga = round_state["jornada_actual"] or j_liga
+    mercado_reciente = extract_recent_market(board, catalog, limit=30)
 
     summary = {
         "ultima_actualizacion": datetime.now().strftime("%d/%m/%Y %H:%M"),
@@ -719,6 +880,7 @@ def main():
             "record_puntuacion_jornada": record_jornada,
             "top_10_mejores_fichajes": top_fichajes,
         },
+        "mercado_reciente": mercado_reciente,
         "equipos_detalle": equipos_detalle,
     }
     save("datos_liga.json", summary)

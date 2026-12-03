@@ -87,31 +87,55 @@
   /* TOPBAR & NAVIGATION */
   .topbar {
     position: sticky; top: 0; z-index: 60;
-    background: rgba(17, 12, 13, 0.94); backdrop-filter: blur(10px); color: #fff;
-    border-bottom: 3px solid var(--red);
-    padding: 0 18px; height: 62px;
-    display: flex; align-items: center; justify-content: space-between;
-    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    background: rgba(14, 10, 11, 0.94); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: #fff;
+    border-bottom: 2px solid var(--red);
+    padding: 0 18px; height: 60px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    box-shadow: 0 6px 26px rgba(0,0,0,0.38);
   }
-  .topbar-left { display: flex; align-items: center; gap: 12px; }
-  .topbar-right { display: flex; align-items: center; gap: 8px; }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .topbar-right { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
   .hamburger {
-    width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
+    width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14);
     background: rgba(255,255,255,0.06); display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: .15s;
+    align-items: center; justify-content: center; gap: 4px; cursor: pointer; transition: .15s; flex-shrink: 0;
   }
   .hamburger:hover { background: var(--red); border-color: var(--red); }
-  .hamburger span { width: 18px; height: 2px; background: #fff; border-radius: 2px; }
-  .brand-title { font-family: 'Anton', sans-serif; font-size: 19px; letter-spacing: 0.04em; display: flex; align-items: center; gap: 9px; }
-  .brand-title .badge { background: linear-gradient(135deg, var(--red), var(--red-dark)); font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.06em; }
+  .hamburger span { width: 16px; height: 2px; background: #fff; border-radius: 2px; }
+  .brand-title {
+    font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 8px; white-space: nowrap; min-width: 0;
+  }
+  .brand-crest {
+    width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+    box-shadow: 0 2px 10px rgba(209, 0, 31, 0.35);
+  }
+  .brand-title .brand-pre { color: rgba(255,255,255,0.72); }
+  .brand-title .badge {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; padding: 2px 7px;
+    border-radius: 6px; letter-spacing: 0.05em; border: 1px solid rgba(255,255,255,0.16);
+  }
 
-  .QuickNav { display: flex; gap: 3px; }
+  .QuickNav { display: flex; gap: 2px; }
   .QuickNav a {
-    font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase;
-    padding: 7px 11px; border-radius: 8px; color: rgba(255,255,255,0.72); transition: .15s;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; text-transform: uppercase;
+    padding: 6px 9px; border-radius: 8px; color: rgba(255,255,255,0.74); transition: .15s; white-space: nowrap;
   }
   .QuickNav a:hover, .QuickNav a.active { background: var(--red); color: #fff; }
-  @media (max-width: 960px) { .QuickNav { display: none; } }
+  @media (max-width: 1060px) { .QuickNav { display: none; } }
+  @media (max-width: 1220px) { .wa-btn span.wa-txt, .card-gen-btn span.cg-txt { display: none; } }
+  @media (max-width: 560px) {
+    .topbar { padding: 0 10px; height: 54px; }
+    .topbar-left { gap: 7px; }
+    .topbar-right { gap: 5px; }
+    .brand-title { font-size: 16px; gap: 6px; }
+    .brand-title .brand-pre { display: none; }
+    .brand-title .badge { font-size: 8.5px; padding: 2px 5px; }
+    .brand-crest { width: 25px; height: 25px; }
+    .hamburger, .search-icon-btn, .theme-toggle { width: 34px; height: 34px; border-radius: 9px; font-size: 14px; }
+    .card-gen-btn, .wa-btn { height: 34px; padding: 0 9px; border-radius: 9px; font-size: 13px; }
+  }
 
   .wa-btn {
     height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(37, 211, 102, 0.4);
@@ -173,55 +197,152 @@
 
   .wrap { max-width: 1140px; margin: 0 auto; padding: 0 18px; }
 
-  /* HERO BROADCAST CON CAMPO TÁCTICO SVG */
+  /* HERO BROADCAST DE ESTADIO CON FOCOS, EMBLEMA Y MARCADOR 2x2 */
   .hero {
     position: relative; overflow: hidden;
     background:
-      radial-gradient(circle at 85% 20%, rgba(255, 42, 69, 0.28) 0%, transparent 45%),
-      linear-gradient(135deg, #0b0708 0%, #24070c 58%, #5e000e 100%);
-    color: #fff; padding: 32px 0 26px; border-bottom: 4px solid var(--red);
+      radial-gradient(ellipse 65% 75% at 88% -10%, rgba(234, 179, 8, 0.28) 0%, transparent 62%),
+      radial-gradient(ellipse 55% 70% at 10% 0%, rgba(255, 42, 69, 0.34) 0%, transparent 60%),
+      radial-gradient(circle at 50% 110%, rgba(209, 0, 31, 0.26) 0%, transparent 55%),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 10px),
+      linear-gradient(145deg, #080506 0%, #19060a 48%, #47000d 100%);
+    color: #fff; padding: 24px 0 20px; border-bottom: 3px solid var(--red);
   }
   .hero::before {
-    content: ''; position: absolute; inset: 0; opacity: 0.08; pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg width='400' height='240' viewBox='0 0 400 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Crect x='10' y='10' width='380' height='220' rx='8'/%3E%3Cline x1='200' y1='10' x2='200' y2='230'/%3E%3Ccircle cx='200' cy='120' r='36'/%3E%3Crect x='10' y='65' width='55' height='110'/%3E%3Crect x='335' y='65' width='55' height='110'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 380px; background-position: right -40px center; background-repeat: no-repeat;
+    content: ''; position: absolute; inset: 0; opacity: 0.1; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg width='440' height='260' viewBox='0 0 440 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1.8'%3E%3Crect x='10' y='10' width='420' height='240' rx='10'/%3E%3Cline x1='220' y1='10' x2='220' y2='250'/%3E%3Ccircle cx='220' cy='130' r='42'/%3E%3Ccircle cx='220' cy='130' r='4' fill='%23fde047'/%3E%3Crect x='10' y='65' width='62' height='130'/%3E%3Crect x='368' y='65' width='62' height='130'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 420px; background-position: right -45px center; background-repeat: no-repeat;
   }
-  .hero-top { position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .hero::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: linear-gradient(90deg, transparent 5%, rgba(253,224,71,0.75) 50%, transparent 95%);
+    pointer-events: none;
+  }
+  .hero-top {
+    position: relative; z-index: 2;
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(330px, 0.95fr);
+    align-items: center; gap: 20px;
+  }
+  .hero-brand-col { min-width: 0; }
+  .hero-title-row { display: flex; align-items: center; gap: 13px; }
+  .hero-emblem {
+    width: 56px; height: 56px; border-radius: 15px; flex-shrink: 0;
+    filter: drop-shadow(0 6px 18px rgba(209, 0, 31, 0.55));
+    border: 1.5px solid rgba(253, 224, 71, 0.5);
+  }
   .hero-badge {
-    display: inline-flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace;
-    font-size: 11px; color: #fff; background: rgba(209,0,31,0.45); border: 1px solid var(--red-bright);
-    padding: 5px 13px; border-radius: 100px; margin-bottom: 10px; text-transform: uppercase;
-    box-shadow: 0 0 20px rgba(255,42,69,0.25);
+    display: inline-flex; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px; font-weight: 700; color: #fff;
+    background: linear-gradient(90deg, rgba(209,0,31,0.7), rgba(153,0,23,0.6));
+    border: 1px solid rgba(255, 80, 105, 0.85);
+    padding: 4px 11px; border-radius: 100px; margin-bottom: 10px; text-transform: uppercase;
+    box-shadow: 0 0 20px rgba(255,42,69,0.34);
   }
-  .hero-badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; animation: pulseDot 1.6s infinite; }
+  .hero-badge::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 10px #4ade80; animation: pulseDot 1.6s infinite; flex-shrink: 0; }
   @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.3); opacity: 0.6; } }
-  .hero h1 { font-size: clamp(32px, 6vw, 52px); line-height: 0.96; text-shadow: 0 4px 18px rgba(0,0,0,0.4); }
-  .hero h1 em { font-style: normal; color: var(--red-bright); }
-  .hero-sub { font-size: 13px; color: rgba(255,255,255,0.7); margin-top: 6px; font-family: 'JetBrains Mono', monospace; }
-
-  .hero-kpis { display: grid; grid-template-columns: repeat(4, auto); gap: 10px; }
-  .kpi-box {
-    background: rgba(255,255,255,0.07); backdrop-filter: blur(8px);
-    border: 1px solid rgba(255,255,255,0.14); border-top: 2px solid var(--red-bright);
-    border-radius: 12px; padding: 10px 15px; min-width: 118px;
-    display: flex; align-items: center; gap: 10px;
+  .hero h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 0.95; letter-spacing: 0.025em; text-shadow: 0 5px 22px rgba(0,0,0,0.55); }
+  .hero h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, #ff4763 0%, #fde047 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .kpi-box img.kpi-av { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; background: #fff; }
-  .kpi-box .k { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; text-transform: uppercase; color: rgba(255,255,255,0.65); display: block; }
-  .kpi-box .v { font-family: 'Anton', sans-serif; font-size: 20px; color: #fff; margin-top: 1px; display: block; letter-spacing: 0.02em; }
-  .kpi-box .v.hi { color: #fde047; }
-  @media (max-width: 720px) { .hero-kpis { grid-template-columns: repeat(2, 1fr); width: 100%; } }
+  .hero-sub {
+    margin-top: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: rgba(255,255,255,0.75);
+  }
+  .hero-sub .hs-chip {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.13);
+    padding: 2px 8px; border-radius: 6px; white-space: nowrap;
+  }
+  .hero-sub .hs-chip.gold { color: #fde047; border-color: rgba(253,224,71,0.32); background: rgba(234,179,8,0.12); font-weight: 700; }
 
-  .lineup-strip { position: relative; z-index: 2; display: flex; gap: 9px; overflow-x: auto; margin-top: 22px; padding-bottom: 6px; }
+  .hero-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+  .kpi-box {
+    position: relative; overflow: hidden;
+    background: linear-gradient(160deg, rgba(255,255,255,0.11) 0%, rgba(16,10,12,0.58) 100%);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15); border-top: 2.5px solid var(--red-bright);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 8px 20px rgba(0,0,0,0.28);
+    border-radius: 14px; padding: 10px 12px; min-width: 0;
+    display: flex; align-items: center; gap: 10px;
+    cursor: pointer; transition: transform .16s, border-color .16s, box-shadow .16s, background .16s;
+    text-align: left; color: inherit;
+  }
+  .kpi-box:hover {
+    transform: translateY(-2px); border-color: rgba(253,224,71,0.7);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 10px 24px rgba(209,0,31,0.28);
+  }
+  .kpi-box.kpi-gold { border-top-color: var(--gold); background: linear-gradient(160deg, rgba(234,179,8,0.16) 0%, rgba(16,10,12,0.62) 100%); }
+  .kpi-box.kpi-fire { border-top-color: #f97316; }
+  .kpi-box.kpi-green { border-top-color: #22c55e; background: linear-gradient(160deg, rgba(22,163,74,0.16) 0%, rgba(16,10,12,0.62) 100%); }
+  .kpi-wm {
+    position: absolute; right: 7px; bottom: -4px; font-size: 30px; opacity: 0.13;
+    pointer-events: none; line-height: 1; user-select: none;
+  }
+  .kpi-box > div { min-width: 0; flex: 1; position: relative; z-index: 1; }
+  .kpi-av-wrap { position: relative; flex-shrink: 0; z-index: 1; }
+  .kpi-av-crown { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: 12px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.7)); }
+  .kpi-box img.kpi-av { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); flex-shrink: 0; background: #fff; display: block; }
+  .kpi-ico-badge {
+    width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center; font-size: 17px;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.16);
+  }
+  .kpi-box .k { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; text-transform: uppercase; color: rgba(255,255,255,0.68); display: block; letter-spacing: 0.05em; }
+  .kpi-box .v {
+    font-family: 'Anton', sans-serif; font-size: 18px; color: #fff; margin-top: 1px;
+    display: block; letter-spacing: 0.02em; line-height: 1.08;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .kpi-box .v.hi { color: #fde047; }
+  .kpi-box .kpi-sub {
+    display: block; font-family: 'JetBrains Mono', monospace; font-size: 9px;
+    color: rgba(255,255,255,0.66); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px;
+  }
+
+  .lineup-strip-wrap { position: relative; z-index: 2; margin-top: 14px; }
+  .lineup-strip-wrap::after {
+    content: ''; position: absolute; top: 0; right: 0; bottom: 0; width: 36px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(50, 3, 13, 0.94));
+  }
+  .lineup-strip {
+    display: flex; gap: 7px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    padding: 2px 28px 2px 0; scrollbar-width: none;
+  }
+  .lineup-strip::-webkit-scrollbar { display: none; }
   .hero-av {
-    flex: 0 0 auto; display: flex; align-items: center; gap: 8px;
-    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
-    padding: 5px 12px 5px 6px; border-radius: 100px;
+    flex: 0 0 auto; display: flex; align-items: center; gap: 7px;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+    padding: 4px 11px 4px 5px; border-radius: 100px;
     transition: transform .15s, background .15s, border-color .15s; cursor: pointer;
   }
-  .hero-av:hover { background: rgba(209,0,31,0.55); transform: translateY(-2px); border-color: var(--red-bright); }
-  .hero-av img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--red-bright); background: #fff; }
-  .hero-av span { font-size: 11.5px; font-weight: 600; white-space: nowrap; color: #fff; }
+  .hero-av:nth-child(1) { border-color: rgba(253,224,71,0.55); background: rgba(234,179,8,0.15); }
+  .hero-av:nth-child(2) { border-color: rgba(203,213,225,0.45); }
+  .hero-av:nth-child(3) { border-color: rgba(194,120,73,0.5); }
+  .hero-av:hover { background: rgba(209,0,31,0.58); transform: translateY(-2px); border-color: var(--red-bright); }
+  .hero-av img { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--red-bright); background: #fff; }
+  .hero-av:nth-child(1) img { border-color: #fde047; }
+  .hero-av span { font-size: 11px; font-weight: 600; white-space: nowrap; color: #fff; }
+
+  @media (max-width: 860px) {
+    .hero-top { grid-template-columns: 1fr; gap: 14px; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: 15px 0 14px; }
+    .hero-top { gap: 12px; }
+    .hero-title-row { gap: 10px; }
+    .hero-emblem { width: 42px; height: 42px; border-radius: 11px; }
+    .hero-meta-row { gap: 5px; margin-bottom: 8px; }
+    .hero-badge, .hero-countdown, .hero-updated { font-size: 9px; padding: 3px 8px; }
+    .hero-sub { font-size: 9.5px; margin-top: 6px; gap: 5px; }
+    .hero-kpis { gap: 7px; }
+    .kpi-box { padding: 8px 9px; gap: 7px; border-radius: 12px; }
+    .kpi-box img.kpi-av, .kpi-ico-badge { width: 28px; height: 28px; font-size: 14px; }
+    .kpi-box .v { font-size: 15px; }
+    .kpi-wm { font-size: 24px; }
+    .my-team-bar { margin-top: 10px; }
+    .lineup-strip-wrap { margin-top: 10px; }
+  }
 
   /* SECCIONES */
   section { padding: 36px 0; border-bottom: 1px solid var(--line); }
@@ -392,8 +513,93 @@
   .pot-pill {
     background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red);
     border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow); cursor: pointer; text-align: left; width: 100%;
+    transition: transform .15s, border-color .15s, box-shadow .15s, background .15s;
+    -webkit-tap-highlight-color: transparent;
   }
+  .pot-pill:hover { transform: translateY(-2px); border-color: var(--red); }
+  .pot-pill.cat-copas { border-left-color: #3b82f6; }
+  .pot-pill.cat-final { border-left-color: #eab308; }
+  .pot-pill.cat-indiv { border-left-color: #10b981; }
+  .pot-pill.active {
+    background: var(--card-hi); border-color: var(--red);
+    box-shadow: 0 0 0 2px rgba(209, 0, 31, 0.22), var(--shadow);
+  }
+  .pot-pill.cat-copas.active { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25), var(--shadow); }
+  .pot-pill.cat-final.active { border-color: #eab308; box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.28), var(--shadow); }
+  .pot-pill.cat-indiv.active { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25), var(--shadow); }
+  .pot-pill-hint {
+    display: inline-block; margin-top: 4px; font-family: 'JetBrains Mono', monospace;
+    font-size: 9px; font-weight: 700; color: var(--red); text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .pot-pill.cat-copas .pot-pill-hint { color: #2563eb; }
+  .pot-pill.cat-final .pot-pill-hint { color: #b45309; }
+  .pot-pill.cat-indiv .pot-pill-hint { color: #059669; }
+  html[data-theme="dark"] .pot-pill.cat-copas .pot-pill-hint { color: #60a5fa; }
+  html[data-theme="dark"] .pot-pill.cat-final .pot-pill-hint { color: #fde047; }
+  html[data-theme="dark"] .pot-pill.cat-indiv .pot-pill-hint { color: #34d399; }
+  .pot-donut-legend div[data-pot] { cursor: pointer; padding: 2px 4px; border-radius: 6px; transition: background .15s; }
+  .pot-donut-legend div[data-pot]:hover { background: var(--card-hi); }
+
+  .pot-detail-panel {
+    display: none; margin-bottom: 16px; background: var(--card);
+    border: 1px solid var(--line); border-top: 3px solid var(--red);
+    border-radius: 14px; overflow: hidden; box-shadow: var(--shadow);
+    animation: fadeIn .2s ease;
+  }
+  .pot-detail-panel.open { display: block; }
+  .pdp-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 11px 14px; background: linear-gradient(90deg, var(--black) 0%, #261014 100%); color: #fff;
+  }
+  .pdp-head-title { font-family: 'Anton', sans-serif; font-size: 16px; letter-spacing: 0.03em; display: flex; align-items: center; gap: 8px; }
+  .pdp-head-total { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #fde047; font-weight: 700; }
+  .pdp-close {
+    width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08); color: #fff; font-size: 18px; line-height: 1;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .pdp-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 10px; padding: 12px; background: var(--bg);
+  }
+  @media (max-width: 560px) { .pdp-grid { grid-template-columns: 1fr; padding: 10px; } }
+  .pdp-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 11px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 7px;
+  }
+  .pdp-c-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+  .pdp-c-name { font-family: 'Anton', sans-serif; font-size: 15px; color: var(--ink); line-height: 1.1; }
+  .pdp-c-meta { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: var(--muted); margin-top: 2px; }
+  .pdp-c-eur {
+    font-family: 'Anton', sans-serif; font-size: 17px; color: var(--red); white-space: nowrap;
+    background: var(--card-hi); padding: 2px 8px; border-radius: 7px; border: 1px solid var(--line);
+  }
+  .pdp-splits { display: flex; gap: 5px; flex-wrap: wrap; }
+  .pdp-split {
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+    background: var(--bg); color: var(--ink); border: 1px solid var(--line);
+    padding: 2px 7px; border-radius: 6px;
+  }
+  .pdp-live-list { display: flex; flex-direction: column; gap: 5px; border-top: 1px dashed var(--line); padding-top: 7px; }
+  .pdp-live-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    font-size: 12px; cursor: pointer; padding: 3px 5px; border-radius: 7px; transition: background .12s;
+  }
+  .pdp-live-row:hover { background: var(--card-hi); }
+  .pdp-live-l { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 600; }
+  .pdp-live-l img { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; background: #fff; flex-shrink: 0; }
+  .pdp-live-l span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pdp-live-r { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--red); white-space: nowrap; }
+  .pdp-zone-chips { display: flex; gap: 4px; flex-wrap: wrap; border-top: 1px dashed var(--line); padding-top: 7px; }
+  .pdp-zone-chip {
+    display: inline-flex; align-items: center; gap: 4px; background: var(--bg);
+    border: 1px solid var(--line); border-radius: 100px; padding: 2px 8px 2px 4px;
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--ink);
+    cursor: pointer;
+  }
+  .pdp-zone-chip:hover { border-color: var(--red); color: var(--red); }
+  .pdp-zone-chip img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; background: #fff; }
   .pot-pill .lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; text-transform: uppercase; color: var(--muted); display: block; }
   .pot-pill .sub-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
   .pot-pill .val { font-family: 'Anton', sans-serif; font-size: 24px; color: var(--red); }
@@ -1439,6 +1645,211 @@
   .poster-act-btn.share:hover { background: #16a34a; color: #fff; }
   .poster-act-btn.dl { background: var(--card-hi); color: var(--ink); border: 1px solid var(--line); }
   .poster-act-btn.dl:hover { border-color: var(--red); color: var(--red); }
+
+  /* COMPARADOR CARA A CARA (H2H · 1 VS 1) */
+  .h2h-top {
+    padding: 12px 14px; background: var(--card-hi); border-bottom: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .h2h-presets { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .h2h-presets::-webkit-scrollbar { display: none; }
+  .h2h-preset-btn {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    padding: 5px 10px; border-radius: 8px; cursor: pointer; transition: .15s; white-space: nowrap;
+  }
+  .h2h-preset-btn:hover { border-color: var(--red); color: var(--red); }
+  .h2h-preset-btn.poster-h2h { background: rgba(234,179,8,0.16); border-color: var(--gold); color: var(--ink); }
+  .h2h-selectors {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+  }
+  .h2h-side {
+    display: flex; align-items: center; gap: 8px; background: var(--card);
+    border: 1px solid var(--line); border-radius: 12px; padding: 7px 9px; min-width: 0;
+  }
+  .h2h-side.side-b { flex-direction: row-reverse; }
+  .h2h-side img {
+    width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--red); background: #fff; flex-shrink: 0; cursor: pointer;
+  }
+  .h2h-side.side-b img { border-color: var(--gold); }
+  .h2h-select {
+    width: 100%; min-width: 0; border: none; background: transparent; color: var(--ink);
+    font-family: 'Anton', sans-serif; font-size: 15px; letter-spacing: 0.02em;
+    outline: none; cursor: pointer;
+  }
+  html[data-theme="dark"] .h2h-select option { background: #151113; color: #f6f0f1; }
+  .h2h-vs-badge {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--red); color: #fff;
+    font-family: 'Anton', sans-serif; font-size: 14px;
+    display: inline-flex; align-items: center; justify-content: center;
+    box-shadow: 0 3px 10px rgba(209,0,31,0.35); flex-shrink: 0; cursor: pointer; border: none;
+  }
+  @media (max-width: 560px) {
+    .h2h-side { padding: 6px 6px; gap: 5px; }
+    .h2h-side img { width: 26px; height: 26px; }
+    .h2h-select { font-size: 12.5px; }
+    .h2h-vs-badge { width: 28px; height: 28px; font-size: 12px; }
+  }
+  .h2h-body { padding: 14px; background: var(--bg); display: flex; flex-direction: column; gap: 12px; }
+  .h2h-verdict {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: linear-gradient(135deg, #170d10 0%, #340811 100%); color: #fff;
+    border-radius: 12px; padding: 10px 14px; border: 1px solid rgba(255,255,255,0.12);
+  }
+  .h2h-score-big { font-family: 'Anton', sans-serif; font-size: 24px; color: #fde047; letter-spacing: 0.04em; }
+  .h2h-verdict-txt { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: rgba(255,255,255,0.85); }
+  .h2h-verdict-txt strong { color: #4ade80; }
+  .h2h-rows { display: flex; flex-direction: column; gap: 8px; }
+  .h2h-row {
+    background: var(--card); border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px;
+  }
+  .h2h-row-head {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .h2h-val { font-family: 'Anton', sans-serif; font-size: 16px; color: var(--muted); line-height: 1; }
+  .h2h-val.r { text-align: right; }
+  .h2h-val.win-a { color: var(--red); }
+  .h2h-val.win-b { color: #ca8a04; }
+  html[data-theme="dark"] .h2h-val.win-b { color: #fde047; }
+  .h2h-metric {
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+    text-transform: uppercase; color: var(--muted); text-align: center;
+  }
+  .h2h-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .h2h-bar-track { height: 6px; background: var(--bg); border-radius: 6px; overflow: hidden; display: flex; }
+  .h2h-bar-track.left { justify-content: flex-end; }
+  .h2h-bar-fill-a { height: 100%; background: linear-gradient(90deg, #ff4d65, var(--red)); border-radius: 6px; }
+  .h2h-bar-fill-b { height: 100%; background: linear-gradient(90deg, #eab308, #f59e0b); border-radius: 6px; }
+  .h2h-matches-box {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  }
+  .h2h-matches-title {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+  }
+  .h2h-match-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 6px 0; border-top: 1px dashed var(--line); font-size: 12px;
+  }
+  .h2h-match-item:first-of-type { border-top: none; }
+  .h2h-m-comp { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; color: var(--red); }
+
+  /* BUSCADOR INSTANTÁNEO DE JUGADORES ("¿QUIÉN TIENE A...?") */
+  .search-icon-btn {
+    width: 38px; height: 38px; border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08);
+    color: #fff; font-size: 15px; cursor: pointer; transition: .15s;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .search-icon-btn:hover { background: var(--red); border-color: var(--red); transform: translateY(-1px); }
+
+  .scout-search-banner {
+    display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--red);
+    border-radius: 12px; padding: 10px 14px; box-shadow: var(--shadow); cursor: pointer; transition: .15s;
+  }
+  .scout-search-banner:hover { border-color: var(--red); transform: translateY(-1px); }
+  .scout-search-banner .ssb-ico { font-size: 18px; flex-shrink: 0; }
+  .scout-search-banner .ssb-txt { flex: 1; min-width: 0; }
+  .scout-search-banner strong { display: block; font-size: 13px; color: var(--ink); }
+  .scout-search-banner span { display: block; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); }
+  .scout-search-banner .ssb-kbd {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    background: var(--card-hi); color: var(--red); border: 1px solid var(--line);
+    padding: 4px 8px; border-radius: 7px; flex-shrink: 0;
+  }
+
+  .search-modal {
+    position: fixed; z-index: 106; left: 50%; top: 50%;
+    width: min(560px, 95vw); max-height: 88vh;
+    background: var(--card); color: var(--ink);
+    border: 1px solid var(--line); border-top: 3px solid var(--red);
+    border-radius: 18px; box-shadow: 0 22px 64px rgba(0,0,0,0.65);
+    display: flex; flex-direction: column; overflow: hidden;
+    transform: translate(-50%, -46%) scale(0.96); opacity: 0; pointer-events: none;
+    transition: transform .22s cubic-bezier(.2,.85,.25,1), opacity .18s ease;
+  }
+  .search-modal.open { transform: translate(-50%, -50%) scale(1); opacity: 1; pointer-events: auto; }
+  @media (max-width: 680px) {
+    .search-modal {
+      left: 0; right: 0; top: auto; bottom: 0; width: 100%; max-width: 100%;
+      max-height: 90vh; border-radius: 20px 20px 0 0; border-left: none; border-right: none; border-bottom: none;
+      transform: translateY(104%); opacity: 1;
+    }
+    .search-modal.open { transform: translateY(0); }
+  }
+  .search-head {
+    background: linear-gradient(135deg, #140b0d 0%, #3a0811 100%); color: #fff;
+    padding: 12px 14px; display: flex; flex-direction: column; gap: 9px;
+    border-bottom: 1px solid rgba(255,255,255,0.1); flex-shrink: 0;
+  }
+  .search-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .search-head-row h3 { font-family: 'Anton', sans-serif; font-size: 17px; color: #fff; letter-spacing: 0.03em; }
+  .search-input-wrap {
+    display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.11);
+    border: 1px solid rgba(255,255,255,0.24); border-radius: 10px; padding: 7px 11px;
+  }
+  .search-input-wrap input {
+    flex: 1; border: none; background: transparent; color: #fff; outline: none;
+    font-family: 'Space Grotesk', sans-serif; font-size: 14px; font-weight: 600;
+  }
+  .search-input-wrap input::placeholder { color: rgba(255,255,255,0.55); font-weight: 400; }
+  .search-clear-btn {
+    border: none; background: rgba(255,255,255,0.16); color: #fff; width: 22px; height: 22px;
+    border-radius: 50%; cursor: pointer; font-size: 13px; display: none; align-items: center; justify-content: center;
+  }
+  .search-clear-btn.show { display: inline-flex; }
+  .search-filters {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 9px 14px; background: var(--card-hi); border-bottom: 1px solid var(--line); flex-shrink: 0;
+  }
+  .sf-pills { display: flex; gap: 4px; flex-wrap: wrap; }
+  .sf-pill {
+    border: 1px solid var(--line); background: var(--card); color: var(--muted);
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+    padding: 4px 8px; border-radius: 7px; cursor: pointer; transition: .15s;
+  }
+  .sf-pill.active { background: var(--red); color: #fff; border-color: var(--red); }
+  .sf-sort {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    padding: 4px 7px; border-radius: 7px; outline: none; cursor: pointer;
+  }
+  .search-results {
+    overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1;
+    padding: 10px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; gap: 7px; background: var(--bg);
+  }
+  .sr-count { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 2px; }
+  .sr-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 9px 10px; border-radius: 11px; background: var(--card); border: 1px solid var(--line);
+  }
+  .sr-row.my-sr { border-color: var(--gold); box-shadow: inset 3px 0 0 var(--gold); }
+  .sr-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .sr-info { min-width: 0; }
+  .sr-name { font-weight: 700; font-size: 13px; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sr-name small { font-weight: 500; color: var(--muted); font-size: 10.5px; }
+  .sr-owner {
+    display: inline-flex; align-items: center; gap: 5px; margin-top: 3px;
+    background: var(--card-hi); border: 1px solid var(--line); border-radius: 100px;
+    padding: 2px 8px 2px 3px; font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
+    font-weight: 700; color: var(--ink); cursor: pointer; transition: .15s;
+  }
+  .sr-owner:hover { border-color: var(--red); color: var(--red); }
+  .sr-owner img { width: 16px; height: 16px; border-radius: 50%; object-fit: cover; background: #fff; }
+  .sr-right { display: flex; align-items: center; gap: 9px; flex-shrink: 0; text-align: right; }
+  .sr-fin { font-family: 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.25; }
+  .sr-fin strong { display: block; color: var(--ink); }
+  .sr-pts { font-family: 'Anton', sans-serif; font-size: 18px; color: var(--red); min-width: 30px; }
+  .sr-free {
+    text-align: center; padding: 24px 14px; background: var(--card); border: 1px dashed var(--line);
+    border-radius: 12px;
+  }
+  .sr-free strong { display: block; font-size: 14px; color: #16a34a; margin-bottom: 4px; }
+  .sr-free span { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -1463,7 +1874,17 @@
 <div class="topbar">
   <div class="topbar-left">
     <button class="hamburger" id="hamburgerBtn" aria-label="Menú"><span></span><span></span><span></span></button>
-    <div class="brand-title">BIWENGER SEG.AUX <span class="badge">2026/27</span></div>
+    <div class="brand-title">
+      <svg class="brand-crest" viewBox="0 0 100 100" aria-hidden="true">
+        <rect width="100" height="100" rx="22" fill="#120d0d"/>
+        <path d="M0 68 L100 32 L100 100 L0 100 Z" fill="#d1001f"/>
+        <rect x="5" y="5" width="90" height="90" rx="18" fill="none" stroke="#c59b27" stroke-width="5"/>
+        <text x="50" y="67" font-family="Impact, sans-serif" font-size="50" font-weight="bold" fill="#ffffff" text-anchor="middle">SA</text>
+        <circle cx="80" cy="22" r="8" fill="#4ade80"/>
+      </svg>
+      <span><span class="brand-pre">BIWENGER </span>SEG.AUX</span>
+      <span class="badge">26/27</span>
+    </div>
   </div>
   <div class="topbar-right">
     <nav class="QuickNav">
@@ -1474,6 +1895,7 @@
       <a href="#participantes">05 Managers</a>
       <a href="#palmares">06 Palmarés</a>
     </nav>
+    <button class="search-icon-btn" id="playerSearchBtn" aria-label="Buscar jugador" title="¿Quién tiene a...? (Buscar jugador)">🔍</button>
     <button class="card-gen-btn" id="cardGenBtn" title="Generar imagen DAZN para WhatsApp">📸 <span class="cg-txt">Cartel</span></button>
     <button class="wa-btn" id="waShareBtn" title="Copiar resumen para WhatsApp">📲 <span class="wa-txt">WhatsApp</span></button>
     <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Modo Oscuro / Claro">🌙</button>
@@ -1491,34 +1913,64 @@
 <header class="hero">
   <div class="wrap">
     <div class="hero-top">
-      <div>
+      <div class="hero-brand-col">
         <div class="hero-meta-row">
           <div class="hero-badge" id="live-badge">En vivo · Jornada 14 (Apertura J13)</div>
           <span class="hero-countdown" id="hero-countdown">&#9203; Cargando próxima jornada...</span>
           <span class="hero-updated" id="hero-updated">&#128337; Act.: 02/12/2026 14:00</span>
         </div>
-        <h1>LIGA BIWENGER <em>SEG.AUX</em></h1>
-        <p class="hero-sub">10 Managers, 0 Ideas · Picas Diario AS · Temporada Oficial 2026/27</p>
+        <div class="hero-title-row">
+          <svg class="hero-emblem" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="heroShieldRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff2a45"/><stop offset="100%" stop-color="#990017"/></linearGradient>
+              <linearGradient id="heroShieldGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+            </defs>
+            <rect width="100" height="100" rx="24" fill="#120b0c"/>
+            <path d="M0 68 L100 28 L100 100 L0 100 Z" fill="url(#heroShieldRed)"/>
+            <rect x="4" y="4" width="92" height="92" rx="20" fill="none" stroke="url(#heroShieldGold)" stroke-width="4.5"/>
+            <text x="50" y="66" font-family="Impact, sans-serif" font-size="48" font-weight="bold" fill="#ffffff" text-anchor="middle">SA</text>
+            <circle cx="80" cy="21" r="7.5" fill="#4ade80"/>
+          </svg>
+          <div>
+            <h1>LIGA BIWENGER <em>SEG.AUX</em></h1>
+          </div>
+        </div>
+        <div class="hero-sub">
+          <span class="hs-chip">10 Managers, 0 Ideas</span>
+          <span class="hs-chip">Picas Diario AS</span>
+          <span class="hs-chip gold">Temporada 26/27 · 200 €</span>
+        </div>
       </div>
       <div class="hero-kpis">
-        <div class="kpi-box">
-          <img class="kpi-av" id="kpi-fifa-img" src="https://api.dicebear.com/7.x/initials/svg?seed=DI" alt="">
-          <div><span class="k">Líder FIFA</span><span class="v hi" id="kpi-fifa">Diomande</span></div>
-        </div>
-        <div class="kpi-box">
+        <button type="button" class="kpi-box kpi-gold" id="kpi-box-fifa" title="Ver ficha del líder FIFA">
+          <div class="kpi-av-wrap">
+            <span class="kpi-av-crown">&#128081;</span>
+            <img class="kpi-av" id="kpi-fifa-img" src="https://api.dicebear.com/7.x/initials/svg?seed=DI" alt="">
+          </div>
+          <div><span class="k">Líder FIFA</span><span class="v hi" id="kpi-fifa">Diomande</span><span class="kpi-sub" id="kpi-fifa-sub">Picas AS</span></div>
+          <span class="kpi-wm" aria-hidden="true">&#127942;</span>
+        </button>
+        <button type="button" class="kpi-box" id="kpi-box-ap" title="Ver ficha del líder Apertura">
           <img class="kpi-av" id="kpi-ap-img" src="https://api.dicebear.com/7.x/initials/svg?seed=GC" alt="">
-          <div><span class="k">Líder Apertura</span><span class="v" id="kpi-apertura">Girafa Camello</span></div>
-        </div>
-        <div class="kpi-box">
-          <div><span class="k">Récord 1 J.</span><span class="v" id="kpi-record">78 pts</span></div>
-        </div>
-        <div class="kpi-box">
-          <div><span class="k">Bote Oficial</span><span class="v hi">200 €</span></div>
-        </div>
+          <div><span class="k">Líder Apertura</span><span class="v" id="kpi-apertura">Girafa Camello</span><span class="kpi-sub" id="kpi-ap-sub">Torneo J1-J18</span></div>
+          <span class="kpi-wm" aria-hidden="true">&#9876;</span>
+        </button>
+        <button type="button" class="kpi-box kpi-fire" id="kpi-box-record" title="Ver ficha del poseedor del récord">
+          <span class="kpi-ico-badge">&#128293;</span>
+          <div><span class="k">Récord 1 J.</span><span class="v" id="kpi-record">84 pts</span><span class="kpi-sub" id="kpi-record-sub">Mejor jornada</span></div>
+          <span class="kpi-wm" aria-hidden="true">&#128293;</span>
+        </button>
+        <button type="button" class="kpi-box kpi-green" id="kpi-box-bote" title="Ir al reparto del bote de 200 €">
+          <span class="kpi-ico-badge">&#128182;</span>
+          <div><span class="k">Bote Oficial</span><span class="v hi">200 €</span><span class="kpi-sub">10 × 20 € · Ver &rarr;</span></div>
+          <span class="kpi-wm" aria-hidden="true">&#128176;</span>
+        </button>
       </div>
     </div>
     <div class="my-team-bar" id="my-team-bar"></div>
-    <div class="lineup-strip" id="hero-strip"></div>
+    <div class="lineup-strip-wrap">
+      <div class="lineup-strip" id="hero-strip"></div>
+    </div>
   </div>
 </header>
 
@@ -1530,6 +1982,7 @@
       <div class="tabs-bar">
         <button class="tab-btn active" data-tab="apertura">Liga Apertura</button>
         <button class="tab-btn" data-tab="copa">&#128081; Copa del Rey</button>
+        <button class="tab-btn" data-tab="h2h">&#9876;&#65039; Cara a Cara</button>
         <button class="tab-btn" data-tab="fifa">Ranking FIFA</button>
         <button class="tab-btn" data-tab="regular">General J1-J27</button>
         <button class="tab-btn" data-tab="clausura">Liga Clausura</button>
@@ -1636,6 +2089,36 @@
       </div>
     </div>
 
+    <!-- PANEL CARA A CARA (H2H · 1 VS 1) -->
+    <div class="tab-panel" id="panel-h2h">
+      <div class="card-box">
+        <div class="box-header">
+          <span>&#9876;&#65039; Comparador Cara a Cara · 1 vs 1</span>
+          <span class="badge-live">● Duelo directo estilo DAZN</span>
+        </div>
+        <div class="h2h-top">
+          <div class="h2h-presets" id="h2h-presets">
+            <button type="button" class="h2h-preset-btn" data-h2h="next">&#11088; Mi próximo cruce</button>
+            <button type="button" class="h2h-preset-btn" data-h2h="top2">&#128293; 1º vs 2º FIFA</button>
+            <button type="button" class="h2h-preset-btn" data-h2h="topAp">&#9876;&#65039; 1º vs 2º Apertura</button>
+            <button type="button" class="h2h-preset-btn poster-h2h" id="h2h-poster-btn">&#128248; Cartel duelo</button>
+          </div>
+          <div class="h2h-selectors">
+            <div class="h2h-side side-a">
+              <img id="h2h-av-a" src="" alt="">
+              <select class="h2h-select" id="h2h-sel-a" aria-label="Manager 1"></select>
+            </div>
+            <button type="button" class="h2h-vs-badge" id="h2h-swap-btn" title="Invertir equipos">VS</button>
+            <div class="h2h-side side-b">
+              <img id="h2h-av-b" src="" alt="">
+              <select class="h2h-select" id="h2h-sel-b" aria-label="Manager 2"></select>
+            </div>
+          </div>
+        </div>
+        <div class="h2h-body" id="h2h-body"></div>
+      </div>
+    </div>
+
     <!-- ACORDEÓN FASE FINAL Y COPAS -->
     <div class="accordion">
       <button class="acc-btn" onclick="toggleAcc('acc-fase-final')">
@@ -1707,23 +2190,39 @@
     </div>
 
     <div class="pot-overview">
-      <div class="pot-banner">
-        <div class="pot-pill">
-          <div><span class="lbl">Temporada Regular</span><div class="sub-lbl">FIFA, Apertura, Clausura y S.Ligas</div></div>
+      <div class="pot-banner" id="pot-banner">
+        <button type="button" class="pot-pill cat-regular" data-pot="regular" aria-expanded="false">
+          <div>
+            <span class="lbl">Temporada Regular</span>
+            <div class="sub-lbl">FIFA, Apertura, Clausura y S.Ligas</div>
+            <span class="pot-pill-hint">Ver desglose en vivo &#9662;</span>
+          </div>
           <span class="val">80,00 €</span>
-        </div>
-        <div class="pot-pill">
-          <div><span class="lbl">Copas Oficiales</span><div class="sub-lbl">Copa del Rey, Champions y S.Copas</div></div>
+        </button>
+        <button type="button" class="pot-pill cat-copas" data-pot="copas" aria-expanded="false">
+          <div>
+            <span class="lbl">Copas Oficiales</span>
+            <div class="sub-lbl">Copa del Rey, Champions y S.Copas</div>
+            <span class="pot-pill-hint">Ver desglose y cruces &#9662;</span>
+          </div>
           <span class="val">46,25 €</span>
-        </div>
-        <div class="pot-pill">
-          <div><span class="lbl">Fase Final</span><div class="sub-lbl">Superliga Oro/Plata, C.Superliga y Final</div></div>
+        </button>
+        <button type="button" class="pot-pill cat-final" data-pot="final" aria-expanded="false">
+          <div>
+            <span class="lbl">Fase Final</span>
+            <div class="sub-lbl">Superliga Oro/Plata, C.Superliga y Final</div>
+            <span class="pot-pill-hint">Ver clasificados hoy &#9662;</span>
+          </div>
           <span class="val">48,75 €</span>
-        </div>
-        <div class="pot-pill">
-          <div><span class="lbl">Premios Individuales</span><div class="sub-lbl">Pichichi, Asist., 11 Ideal, Fichaje y Récord</div></div>
+        </button>
+        <button type="button" class="pot-pill cat-indiv" data-pot="indiv" aria-expanded="false">
+          <div>
+            <span class="lbl">Premios Individuales</span>
+            <div class="sub-lbl">Pichichi, Asist., 11 Ideal, Fichaje y Récord</div>
+            <span class="pot-pill-hint">Ver líderes (5 € c/u) &#9662;</span>
+          </div>
           <span class="val">25,00 €</span>
-        </div>
+        </button>
       </div>
       <div class="pot-donut-box">
         <div class="pot-donut-title">Distribución del Bote</div>
@@ -1732,15 +2231,16 @@
             <canvas id="chartPotDonut"></canvas>
             <div class="donut-center"><strong>200€</strong><span>Total</span></div>
           </div>
-          <div class="pot-donut-legend">
-            <div><span class="dot-lg" style="background:#d1001f"></span>Regular <b>80,00 €</b></div>
-            <div><span class="dot-lg" style="background:#eab308"></span>Fase Final <b>48,75 €</b></div>
-            <div><span class="dot-lg" style="background:#3b82f6"></span>Copas <b>46,25 €</b></div>
-            <div><span class="dot-lg" style="background:#10b981"></span>Indiv. <b>25,00 €</b></div>
+          <div class="pot-donut-legend" id="pot-donut-legend">
+            <div data-pot="regular"><span class="dot-lg" style="background:#d1001f"></span>Regular <b>80,00 €</b></div>
+            <div data-pot="final"><span class="dot-lg" style="background:#eab308"></span>Fase Final <b>48,75 €</b></div>
+            <div data-pot="copas"><span class="dot-lg" style="background:#3b82f6"></span>Copas <b>46,25 €</b></div>
+            <div data-pot="indiv"><span class="dot-lg" style="background:#10b981"></span>Indiv. <b>25,00 €</b></div>
           </div>
         </div>
       </div>
     </div>
+    <div class="pot-detail-panel" id="pot-detail-panel"></div>
 
     <div class="card-box">
       <div class="box-header">
@@ -1938,6 +2438,14 @@
     <div class="sec-bar">
       <div class="sec-head"><span class="sec-num">05</span><h2>Participantes · Scouting</h2></div>
     </div>
+    <div class="scout-search-banner" id="scout-search-trigger" role="button" tabindex="0">
+      <span class="ssb-ico">&#128269;</span>
+      <div class="ssb-txt">
+        <strong>¿Quién tiene a…? Buscador instantáneo de jugadores</strong>
+        <span>Busca por jugador, club de LaLiga o filtra por posición y cláusula</span>
+      </div>
+      <span class="ssb-kbd">Buscar</span>
+    </div>
     <div class="p-grid" id="participants-grid"></div>
   </div>
 </section>
@@ -2076,10 +2584,11 @@
     <button type="button" class="sheet-close-btn" id="poster-close-btn" aria-label="Cerrar">&times;</button>
   </div>
   <div class="poster-body">
-    <div class="poster-tabs" id="poster-tabs">
+    <div class="poster-tabs" id="poster-tabs" style="grid-template-columns: repeat(4, 1fr);">
       <button type="button" class="poster-tab active" data-tpl="parte">&#127942; Parte</button>
-      <button type="button" class="poster-tab" data-tpl="copa">&#128081; Copa Rey</button>
+      <button type="button" class="poster-tab" data-tpl="copa">&#128081; Copa</button>
       <button type="button" class="poster-tab" data-tpl="salseo">&#127917; Salseo</button>
+      <button type="button" class="poster-tab" data-tpl="h2h">&#9876;&#65039; 1v1</button>
     </div>
     <div class="poster-preview-wrap">
       <canvas id="poster-canvas" width="1080" height="1350"></canvas>
@@ -2089,6 +2598,39 @@
       <button type="button" class="poster-act-btn dl" id="poster-dl-btn">&#11015;&#65039; Descargar PNG</button>
     </div>
   </div>
+</div>
+
+<!-- MODAL BUSCADOR INSTANTÁNEO DE JUGADORES -->
+<div class="sheet-overlay" id="search-overlay"></div>
+<div class="search-modal" id="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+  <div class="sheet-handle"></div>
+  <div class="search-head">
+    <div class="search-head-row">
+      <h3 id="search-modal-title">&#128269; ¿Quién tiene a…?</h3>
+      <button type="button" class="sheet-close-btn" id="search-close-btn" aria-label="Cerrar">&times;</button>
+    </div>
+    <div class="search-input-wrap">
+      <span>&#128269;</span>
+      <input type="search" id="player-search-input" placeholder="Jugador, club o manager (ej. Mbappé, Athletic...)" autocomplete="off">
+      <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Borrar">&times;</button>
+    </div>
+  </div>
+  <div class="search-filters">
+    <div class="sf-pills" id="sf-pos-pills">
+      <button type="button" class="sf-pill active" data-pos="all">Todos</button>
+      <button type="button" class="sf-pill" data-pos="1">POR</button>
+      <button type="button" class="sf-pill" data-pos="2">DEF</button>
+      <button type="button" class="sf-pill" data-pos="3">MED</button>
+      <button type="button" class="sf-pill" data-pos="4">DEL</button>
+    </div>
+    <select class="sf-sort" id="sf-sort-select" aria-label="Ordenar resultados">
+      <option value="puntos">Por Puntos</option>
+      <option value="valor">Por Valor</option>
+      <option value="subida">Subida 24h</option>
+      <option value="clausula">Cláusula</option>
+    </select>
+  </div>
+  <div class="search-results" id="search-results"></div>
 </div>
 
 <footer>
@@ -12284,6 +12826,70 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
             const rw = ctx.measureText(rightTxt).width;
             ctx.fillText(rightTxt, W - 92 - rw, y + 96);
           });
+        } else if (tpl === 'h2h') {
+          const teamA = (document.getElementById('h2h-sel-a') && document.getElementById('h2h-sel-a').value) || (clasif[0] && clasif[0].equipo) || '';
+          const teamB = (document.getElementById('h2h-sel-b') && document.getElementById('h2h-sel-b').value) || (clasif[1] && clasif[1].equipo) || '';
+          const mA = window._getH2HMetrics ? window._getH2HMetrics(teamA) : null;
+          const mB = window._getH2HMetrics ? window._getH2HMetrics(teamB) : null;
+
+          drawPosterBase(
+            ctx, W, H,
+            '⚔️ CARA A CARA · DUELO DIRECTO',
+            truncText(ctx, teamA.toUpperCase(), 920),
+            'VS ' + truncText(ctx, teamB.toUpperCase(), 820),
+            `Comparativa en vivo · Jornada ${jornadaActualCal}`
+          );
+
+          if (mA && mB) {
+            const items = [
+              { lbl: 'PUNTOS FIFA (PICAS AS)', a: mA.fifaPts, b: mB.fifaPts, fa: mA.fifaPts + ' pts', fb: mB.fifaPts + ' pts' },
+              { lbl: 'PUNTOS LIGA APERTURA', a: mA.apPts, b: mB.apPts, fa: mA.apPts + ' pts', fb: mB.apPts + ' pts' },
+              { lbl: 'MEDIA ÚLTIMAS 5 JORNADAS', a: mA.avg5, b: mB.avg5, fa: mA.avg5.toFixed(1).replace('.', ',') + ' p/J', fb: mB.avg5.toFixed(1).replace('.', ',') + ' p/J' },
+              { lbl: 'VALOR DE PLANTILLA', a: mA.val, b: mB.val, fa: (mA.val / 1e6).toFixed(1) + ' M€', fb: (mB.val / 1e6).toFixed(1) + ' M€' },
+              { lbl: 'RÉCORD EN 1 JORNADA', a: mA.maxR, b: mB.maxR, fa: mA.maxR + ' pts', fb: mB.maxR + ' pts' },
+              { lbl: 'BOTE VIRTUAL ACTUAL', a: mA.bote, b: mB.bote, fa: mA.bote.toFixed(2).replace('.00', '') + ' €', fb: mB.bote.toFixed(2).replace('.00', '') + ' €' }
+            ];
+            items.forEach((it, idx) => {
+              const y = 354 + idx * 144;
+              rrPath(ctx, 64, y, W - 128, 124, 18);
+              ctx.fillStyle = 'rgba(18, 12, 14, 0.88)';
+              ctx.fill();
+              ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+              ctx.lineWidth = 2;
+              ctx.stroke();
+
+              ctx.fillStyle = 'rgba(255,255,255,0.68)';
+              ctx.font = '700 18px "JetBrains Mono", monospace';
+              const lw = ctx.measureText(it.lbl).width;
+              ctx.fillText(it.lbl, W / 2 - lw / 2, y + 36);
+
+              ctx.fillStyle = it.a > it.b ? '#ff4d65' : '#ffffff';
+              ctx.font = '400 36px "Anton", Impact, sans-serif';
+              ctx.fillText(it.fa, 94, y + 84);
+
+              ctx.fillStyle = it.b > it.a ? '#fde047' : '#ffffff';
+              const bw = ctx.measureText(it.fb).width;
+              ctx.fillText(it.fb, W - 94 - bw, y + 84);
+
+              const maxV = Math.max(it.a, it.b, 1);
+              const barHalf = (W - 220) / 2;
+              const pA = Math.max(0.06, it.a / maxV);
+              const pB = Math.max(0.06, it.b / maxV);
+              rrPath(ctx, 94, y + 98, barHalf, 10, 5);
+              ctx.fillStyle = 'rgba(255,255,255,0.08)';
+              ctx.fill();
+              rrPath(ctx, 94 + barHalf * (1 - pA), y + 98, barHalf * pA, 10, 5);
+              ctx.fillStyle = '#d1001f';
+              ctx.fill();
+
+              rrPath(ctx, W / 2 + 16, y + 98, barHalf, 10, 5);
+              ctx.fillStyle = 'rgba(255,255,255,0.08)';
+              ctx.fill();
+              rrPath(ctx, W / 2 + 16, y + 98, barHalf * pB, 10, 5);
+              ctx.fillStyle = '#eab308';
+              ctx.fill();
+            });
+          }
         } else {
           drawPosterBase(
             ctx, W, H,
@@ -12427,6 +13033,583 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
           }, 'image/png');
         });
       }
+
+      // 16. COMPARADOR CARA A CARA (H2H · 1 VS 1) + BUSCADOR INSTANTÁNEO DE JUGADORES
+      // A) Comparador H2H
+      const h2hSelA = document.getElementById('h2h-sel-a');
+      const h2hSelB = document.getElementById('h2h-sel-b');
+      const h2hAvA = document.getElementById('h2h-av-a');
+      const h2hAvB = document.getElementById('h2h-av-b');
+      const h2hBody = document.getElementById('h2h-body');
+      const h2hSwapBtn = document.getElementById('h2h-swap-btn');
+      const h2hPresets = document.getElementById('h2h-presets');
+      const h2hPosterBtn = document.getElementById('h2h-poster-btn');
+
+      function getH2HMetrics(teamName) {
+        const f = clasif.find(r => r.equipo === teamName) || {};
+        const ap = apRows.find(r => r.equipo === teamName) || {};
+        const bt = boteRows.find(r => r.equipo === teamName) || {};
+        const st = statsArr.find(s => s.equipo === teamName) || {};
+        const det = detMap[teamName] || {};
+        const played = (det.jornadas || []).filter(j => typeof j.puntos === 'number' && j.puntos > 0);
+        const last5 = played.slice(-5);
+        const avg5 = last5.length > 0 ? last5.reduce((a, j) => a + j.puntos, 0) / last5.length : 0;
+        return {
+          equipo: teamName,
+          icono: f.icono || det.icono,
+          fifaPos: f.posicion || 0,
+          fifaPts: f.puntos || 0,
+          apPos: ap.posicion || 0,
+          apPts: ap.pts || 0,
+          val: f.valor_equipo || det.valor_equipo || 0,
+          vict: f.victorias_jornada || 0,
+          maxR: st.max_rnd || det.max_rnd || 0,
+          goals: st.goals || 0,
+          assists: st.assists || 0,
+          ideal: st.ideal || 0,
+          bote: bt.total || 0,
+          avg5,
+          last5
+        };
+      }
+      window._getH2HMetrics = getH2HMetrics;
+
+      function getDirectMatches(teamA, teamB) {
+        const found = [];
+        (rondasAp || []).forEach(r => {
+          (r.partidos || []).forEach(p => {
+            if ((p.l === teamA && p.v === teamB) || (p.l === teamB && p.v === teamA)) {
+              const played = typeof p.gl === 'number' && typeof p.gv === 'number';
+              found.push({
+                comp: 'Apertura',
+                jornada: r.jornada || `J.${r.index}`,
+                l: p.l, v: p.v,
+                score: played ? `${p.gl} - ${p.gv}` : 'Pendiente'
+              });
+            }
+          });
+        });
+        const copaR = (copaTorneo && (copaTorneo.rondas || (copaTorneo.fases && copaTorneo.fases[0] && copaTorneo.fases[0].rondas))) || [];
+        copaR.forEach(r => {
+          (r.partidos || []).forEach(p => {
+            if ((p.l === teamA && p.v === teamB) || (p.l === teamB && p.v === teamA)) {
+              const played = typeof p.gl === 'number' && typeof p.gv === 'number';
+              found.push({
+                comp: 'Copa Rey',
+                jornada: r.jornada || `J.${r.index}`,
+                l: p.l, v: p.v,
+                score: played ? `${p.gl} - ${p.gv}` : 'Pendiente'
+              });
+            }
+          });
+        });
+        return found;
+      }
+
+      function getSmartRivalFor(teamName) {
+        const copaR = (copaTorneo && (copaTorneo.rondas || (copaTorneo.fases && copaTorneo.fases[0] && copaTorneo.fases[0].rondas))) || [];
+        const activeType = (copaTorneo && copaTorneo.ronda_activa_tipo) || 'roundOf16';
+        const activeCopa = copaR.find(r => r.tipo === activeType && (r.vuelta === 'home' || r.vuelta === 'unique'));
+        if (activeCopa) {
+          const fx = (activeCopa.partidos || []).find(p => (p.l === teamName || p.v === teamName) && !p.bye);
+          if (fx) {
+            const opp = fx.l === teamName ? fx.v : fx.l;
+            if (validTeamNames.includes(opp)) return opp;
+          }
+        }
+        const nx = getNextFixtureFor(teamName);
+        if (nx && validTeamNames.includes(nx.opponent)) return nx.opponent;
+        const other = validTeamNames.find(n => n !== teamName);
+        return other || teamName;
+      }
+
+      function renderH2H() {
+        if (!h2hSelA || !h2hSelB || !h2hBody || clasif.length < 2) return;
+        const teamA = h2hSelA.value;
+        const teamB = h2hSelB.value;
+        const a = getH2HMetrics(teamA);
+        const b = getH2HMetrics(teamB);
+
+        if (h2hAvA) {
+          h2hAvA.src = avatarUrl(a.equipo, a.icono);
+          h2hAvA.onerror = () => { h2hAvA.onerror = null; h2hAvA.src = fallbackAvatar(a.equipo); };
+        }
+        if (h2hAvB) {
+          h2hAvB.src = avatarUrl(b.equipo, b.icono);
+          h2hAvB.onerror = () => { h2hAvB.onerror = null; h2hAvB.src = fallbackAvatar(b.equipo); };
+        }
+
+        const metrics = [
+          { lbl: 'Puntos FIFA (Picas AS)', va: a.fifaPts, vb: b.fifaPts, fa: `${a.fifaPts} pts (#${a.fifaPos})`, fb: `${b.fifaPts} pts (#${b.fifaPos})` },
+          { lbl: 'Liga Apertura', va: a.apPts, vb: b.apPts, fa: `${a.apPts} pts (#${a.apPos})`, fb: `${b.apPts} pts (#${b.apPos})` },
+          { lbl: 'Forma (Media últ. 5 J.)', va: a.avg5, vb: b.avg5, fa: a.avg5.toFixed(1).replace('.', ',') + ' p/J', fb: b.avg5.toFixed(1).replace('.', ',') + ' p/J' },
+          { lbl: 'Valor de Plantilla', va: a.val, vb: b.val, fa: (a.val / 1e6).toFixed(2) + ' M€', fb: (b.val / 1e6).toFixed(2) + ' M€' },
+          { lbl: 'Récord 1 Jornada', va: a.maxR, vb: b.maxR, fa: a.maxR + ' pts', fb: b.maxR + ' pts' },
+          { lbl: 'Victorias de Jornada', va: a.vict, vb: b.vict, fa: String(a.vict), fb: String(b.vict) },
+          { lbl: 'Goles + Asist. + 11 Ideal', va: a.goals + a.assists + a.ideal, vb: b.goals + b.assists + b.ideal, fa: `${a.goals}G · ${a.assists}A · ${a.ideal}XI`, fb: `${b.goals}G · ${b.assists}A · ${b.ideal}XI` },
+          { lbl: 'Bote Virtual Actual', va: a.bote, vb: b.bote, fa: a.bote.toFixed(2).replace('.00', '') + ' €', fb: b.bote.toFixed(2).replace('.00', '') + ' €' }
+        ];
+
+        let winsA = 0, winsB = 0;
+        const rowsHtml = metrics.map(m => {
+          if (m.va > m.vb) winsA++;
+          else if (m.vb > m.va) winsB++;
+          const maxV = Math.max(m.va, m.vb, 1);
+          const pA = Math.max(5, Math.round((m.va / maxV) * 100));
+          const pB = Math.max(5, Math.round((m.vb / maxV) * 100));
+          return `
+            <div class="h2h-row">
+              <div class="h2h-row-head">
+                <span class="h2h-val ${m.va > m.vb ? 'win-a' : ''}">${m.fa}</span>
+                <span class="h2h-metric">${m.lbl}</span>
+                <span class="h2h-val r ${m.vb > m.va ? 'win-b' : ''}">${m.fb}</span>
+              </div>
+              <div class="h2h-bars">
+                <div class="h2h-bar-track left"><div class="h2h-bar-fill-a" style="width:${pA}%"></div></div>
+                <div class="h2h-bar-track"><div class="h2h-bar-fill-b" style="width:${pB}%"></div></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const formWinner = a.avg5 === b.avg5 ? 'Empate total en racha' : (a.avg5 > b.avg5 ? a.equipo : b.equipo);
+        const directMatches = getDirectMatches(teamA, teamB);
+        const matchesHtml = directMatches.length > 0
+          ? directMatches.map(dm => `
+              <div class="h2h-match-item">
+                <span class="h2h-m-comp">${dm.comp} · ${dm.jornada}</span>
+                <span><strong>${dm.l}</strong> <span class="fix-score">${dm.score}</span> <strong>${dm.v}</strong></span>
+              </div>
+            `).join('')
+          : `<div class="t-no-cups">Sin cruces registrados entre ambos esta temporada.</div>`;
+
+        h2hBody.innerHTML = `
+          <div class="h2h-verdict">
+            <div class="h2h-score-big">${winsA} — ${winsB}</div>
+            <div class="h2h-verdict-txt">Categorías ganadas · 🔥 Mejor forma reciente: <strong>${formWinner}</strong></div>
+          </div>
+          <div class="h2h-rows">${rowsHtml}</div>
+          <div class="h2h-matches-box">
+            <div class="h2h-matches-title">&#9917; Cruces directos 2026/27 (Apertura y Copa del Rey)</div>
+            ${matchesHtml}
+          </div>
+        `;
+      }
+
+      if (h2hSelA && h2hSelB && clasif.length >= 2) {
+        const opts = clasif.map(r => `<option value="${escAttr(r.equipo)}">${r.equipo}</option>`).join('');
+        h2hSelA.innerHTML = opts;
+        h2hSelB.innerHTML = opts;
+        const initA = myTeam || clasif[0].equipo;
+        const initB = getSmartRivalFor(initA);
+        h2hSelA.value = initA;
+        h2hSelB.value = initB !== initA ? initB : clasif[1].equipo;
+        renderH2H();
+
+        h2hSelA.addEventListener('change', renderH2H);
+        h2hSelB.addEventListener('change', renderH2H);
+        if (h2hAvA) h2hAvA.addEventListener('click', () => openManagerSheet(h2hSelA.value));
+        if (h2hAvB) h2hAvB.addEventListener('click', () => openManagerSheet(h2hSelB.value));
+        if (h2hSwapBtn) h2hSwapBtn.addEventListener('click', () => {
+          const tmp = h2hSelA.value;
+          h2hSelA.value = h2hSelB.value;
+          h2hSelB.value = tmp;
+          renderH2H();
+        });
+        if (h2hPresets) {
+          h2hPresets.addEventListener('click', (e) => {
+            const btn = e.target.closest('.h2h-preset-btn[data-h2h]');
+            if (!btn) return;
+            const mode = btn.getAttribute('data-h2h');
+            if (mode === 'next') {
+              const base = myTeam || clasif[0].equipo;
+              h2hSelA.value = base;
+              h2hSelB.value = getSmartRivalFor(base);
+            } else if (mode === 'top2') {
+              h2hSelA.value = clasif[0].equipo;
+              h2hSelB.value = clasif[1].equipo;
+            } else if (mode === 'topAp' && apRows.length >= 2) {
+              h2hSelA.value = apRows[0].equipo;
+              h2hSelB.value = apRows[1].equipo;
+            }
+            renderH2H();
+          });
+        }
+        if (h2hPosterBtn) {
+          h2hPosterBtn.addEventListener('click', () => openPosterModal('h2h'));
+        }
+      }
+
+      // B) Buscador Instantáneo de Jugadores ("¿Quién tiene a...?")
+      const playerSearchBtn = document.getElementById('playerSearchBtn');
+      const scoutSearchTrigger = document.getElementById('scout-search-trigger');
+      const searchOverlay = document.getElementById('search-overlay');
+      const searchModal = document.getElementById('search-modal');
+      const searchCloseBtn = document.getElementById('search-close-btn');
+      const searchInput = document.getElementById('player-search-input');
+      const searchClearBtn = document.getElementById('search-clear-btn');
+      const sfPosPills = document.getElementById('sf-pos-pills');
+      const sfSortSelect = document.getElementById('sf-sort-select');
+      const searchResultsEl = document.getElementById('search-results');
+
+      const normTxt = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const allLeaguePlayers = [];
+      detalles.forEach(d => {
+        (d.plantilla || []).forEach(p => {
+          allLeaguePlayers.push({
+            ...p,
+            propietario: p.propietario || d.equipo,
+            ownerIcon: d.icono,
+            _search: normTxt(`${p.nombre || ''} ${p.club || ''} ${p.propietario || d.equipo}`)
+          });
+        });
+      });
+
+      let searchPosFilter = 'all';
+      let searchSortBy = 'puntos';
+
+      function renderPlayerSearch() {
+        if (!searchResultsEl) return;
+        const rawQ = (searchInput && searchInput.value || '').trim();
+        const q = normTxt(rawQ);
+        if (searchClearBtn) searchClearBtn.classList.toggle('show', rawQ.length > 0);
+
+        let list = allLeaguePlayers.filter(p => {
+          if (searchPosFilter !== 'all' && String(p.posicion) !== searchPosFilter) return false;
+          if (q && !p._search.includes(q)) return false;
+          return true;
+        });
+
+        const sorters = {
+          puntos: (a, b) => (b.puntos_totales || 0) - (a.puntos_totales || 0),
+          valor: (a, b) => (b.precio_actual || 0) - (a.precio_actual || 0),
+          subida: (a, b) => (b.incremento_diario || 0) - (a.incremento_diario || 0),
+          clausula: (a, b) => (b.clausula || 0) - (a.clausula || 0)
+        };
+        list.sort(sorters[searchSortBy] || sorters.puntos);
+
+        if (list.length === 0) {
+          searchResultsEl.innerHTML = `
+            <div class="sr-free">
+              <strong>&#9989; Ningún manager tiene a "${escAttr(rawQ)}"</strong>
+              <span>Si existe en LaLiga, está libre en el mercado de Biwenger.</span>
+            </div>
+          `;
+          return;
+        }
+
+        const shown = list.slice(0, 40);
+        searchResultsEl.innerHTML =
+          `<div class="sr-count">${list.length} jugador${list.length === 1 ? '' : 'es'} en plantillas de la liga${list.length > 40 ? ' (mostrando top 40)' : ''}</div>` +
+          shown.map(p => {
+            const pm = POS_META[p.posicion] || { lbl: 'JUG', cls: 'p3' };
+            const valM = ((p.precio_actual || 0) / 1000000).toFixed(2) + ' M€';
+            const inc = p.incremento_diario || 0;
+            const incStr = (inc >= 0 ? '+' : '') + Math.round(inc / 1000) + 'k';
+            const incCls = inc >= 0 ? 'inc-up' : 'inc-down';
+            const clauseTxt = p.clausula ? `<span style="color:var(--gold)">Cl. ${(p.clausula / 1e6).toFixed(1)}M</span>` : `<span class="${incCls}">${incStr}</span>`;
+            const isMineP = Boolean(myTeam && p.propietario === myTeam);
+            return `
+              <div class="sr-row ${isMineP ? 'my-sr' : ''}">
+                <div class="sr-left">
+                  <span class="pos-tag ${pm.cls}">${pm.lbl}</span>
+                  <div class="sr-info">
+                    <div class="sr-name">${p.nombre} <small>${p.club ? '· ' + p.club : ''}</small></div>
+                    <button type="button" class="sr-owner" data-team="${escAttr(p.propietario)}">
+                      ${avatarImgTag(p.propietario, p.ownerIcon)}
+                      <span>${p.propietario}</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="sr-right">
+                  <div class="sr-fin">
+                    <strong>${valM}</strong>
+                    ${clauseTxt}
+                  </div>
+                  <div class="sr-pts">${p.puntos_totales || 0}</div>
+                </div>
+              </div>
+            `;
+          }).join('');
+      }
+
+      function openSearchModal() {
+        if (searchOverlay) searchOverlay.classList.add('open');
+        if (searchModal) searchModal.classList.add('open');
+        document.body.classList.add('sheet-lock');
+        renderPlayerSearch();
+        if (searchInput) setTimeout(() => searchInput.focus(), 140);
+      }
+
+      function closeSearchModal() {
+        if (searchOverlay) searchOverlay.classList.remove('open');
+        if (searchModal) searchModal.classList.remove('open');
+        document.body.classList.remove('sheet-lock');
+      }
+
+      if (playerSearchBtn) playerSearchBtn.addEventListener('click', openSearchModal);
+      if (scoutSearchTrigger) {
+        scoutSearchTrigger.addEventListener('click', openSearchModal);
+        scoutSearchTrigger.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSearchModal(); } });
+      }
+      if (searchCloseBtn) searchCloseBtn.addEventListener('click', closeSearchModal);
+      if (searchOverlay) searchOverlay.addEventListener('click', closeSearchModal);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && searchModal && searchModal.classList.contains('open')) closeSearchModal();
+      });
+      if (searchInput) searchInput.addEventListener('input', renderPlayerSearch);
+      if (searchClearBtn) searchClearBtn.addEventListener('click', () => {
+        if (searchInput) { searchInput.value = ''; searchInput.focus(); }
+        renderPlayerSearch();
+      });
+      if (sfPosPills) sfPosPills.addEventListener('click', (e) => {
+        const btn = e.target.closest('.sf-pill[data-pos]');
+        if (!btn) return;
+        searchPosFilter = btn.getAttribute('data-pos');
+        sfPosPills.querySelectorAll('.sf-pill').forEach(b => b.classList.toggle('active', b === btn));
+        renderPlayerSearch();
+      });
+      if (sfSortSelect) sfSortSelect.addEventListener('change', (e) => {
+        searchSortBy = e.target.value;
+        renderPlayerSearch();
+      });
+      if (searchResultsEl) searchResultsEl.addEventListener('click', (e) => {
+        const ownerBtn = e.target.closest('.sr-owner[data-team]');
+        if (!ownerBtn) return;
+        const team = ownerBtn.getAttribute('data-team');
+        closeSearchModal();
+        openManagerSheet(team);
+      });
+
+      // 17. TARJETAS INTERACTIVAS DEL REPARTO DE PREMIOS (200 €)
+      const potBannerEl = document.getElementById('pot-banner');
+      const potLegendEl = document.getElementById('pot-donut-legend');
+      const potDetailEl = document.getElementById('pot-detail-panel');
+      let activePotCat = null;
+
+      function renderPotDetail(cat) {
+        if (!potDetailEl) return;
+        const buttons = potBannerEl ? Array.from(potBannerEl.querySelectorAll('.pot-pill[data-pot]')) : [];
+        if (!cat || activePotCat === cat) {
+          activePotCat = null;
+          potDetailEl.classList.remove('open');
+          potDetailEl.innerHTML = '';
+          buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-expanded', 'false'); });
+          return;
+        }
+        activePotCat = cat;
+        buttons.forEach(b => {
+          const on = b.getAttribute('data-pot') === cat;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-expanded', String(on));
+        });
+
+        const accentMap = { regular: '#d1001f', copas: '#3b82f6', final: '#eab308', indiv: '#10b981' };
+        potDetailEl.style.borderTopColor = accentMap[cat] || 'var(--red)';
+
+        const topRowHtml = (team, rankLbl, valLbl, eurLbl) => `
+          <div class="pdp-live-row" data-team="${escAttr(team)}">
+            <div class="pdp-live-l">${avatarImgTag(team)}<span>${rankLbl} ${team}</span></div>
+            <span class="pdp-live-r">${valLbl}${eurLbl ? ' · ' + eurLbl : ''}</span>
+          </div>
+        `;
+
+        let title = '', total = '', cardsHtml = '';
+
+        if (cat === 'regular') {
+          title = '🏟️ Temporada Regular · Desglose en Vivo';
+          total = '80,00 € (40%)';
+          const fifaPrizes = ['22,50 €', '10 €', '5 €'];
+          const apPrizes = ['11,25 €', '5 €', '2,50 €'];
+          cardsHtml = `
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">Ranking FIFA (Picas AS)</div><div class="pdp-c-meta">Jornadas 1 a 38 · En juego</div></div>
+                <span class="pdp-c-eur">37,50 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">1º 22,50 €</span><span class="pdp-split">2º 10,00 €</span><span class="pdp-split">3º 5,00 €</span></div>
+              <div class="pdp-live-list">
+                ${clasif.slice(0, 3).map((r, i) => topRowHtml(r.equipo, (i + 1) + 'º', r.puntos + ' pts', fifaPrizes[i])).join('')}
+              </div>
+            </div>
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">Liga Apertura</div><div class="pdp-c-meta">Jornadas 1 a 18 · En juego (J${ultimaRondaAp})</div></div>
+                <span class="pdp-c-eur">18,75 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">1º 11,25 €</span><span class="pdp-split">2º 5,00 €</span><span class="pdp-split">3º 2,50 €</span></div>
+              <div class="pdp-live-list">
+                ${apRows.slice(0, 3).map((r, i) => topRowHtml(r.equipo, (i + 1) + 'º', r.pts + ' pts', apPrizes[i])).join('')}
+              </div>
+            </div>
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">Liga Clausura</div><div class="pdp-c-meta">Jornadas 19 a 27 · Arranca 8 ene 2027</div></div>
+                <span class="pdp-c-eur">18,75 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">1º 11,25 €</span><span class="pdp-split">2º 5,00 €</span><span class="pdp-split">3º 2,50 €</span></div>
+              <div class="pdp-c-meta" style="padding-top:4px;">Todos arrancan de 0 puntos en J19. Suma junto a Apertura para el corte ORO/PLATA.</div>
+            </div>
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">Supercup Ligas</div><div class="pdp-c-meta">Jornada 28 · Partido único</div></div>
+                <span class="pdp-c-eur">5,00 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">Campeón: 5,00 €</span></div>
+              <div class="pdp-c-meta" style="padding-top:4px;">Enfrenta al campeón de Apertura contra el campeón de Clausura.</div>
+            </div>
+          `;
+        } else if (cat === 'copas') {
+          title = '👑 Copas Oficiales · Desglose y Fechas';
+          total = '46,25 € (23,1%)';
+          cardsHtml = `
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">👑 Copa del Rey</div><div class="pdp-c-meta">Jornadas 15 a 21 · Octavos, Cuartos, Semis + Final</div></div>
+                <span class="pdp-c-eur">15,00 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">Campeón: 10,00 €</span><span class="pdp-split">Subcampeón: 5,00 €</span></div>
+              <div style="padding-top:4px;">
+                <button type="button" class="b-card-link" id="pdp-go-copa">Ver cruces de Octavos (J15) &rarr;</button>
+              </div>
+            </div>
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">⭐ Champions League</div><div class="pdp-c-meta">Jornadas 26 a 36 · 2 grupos de 5 + Semis + Final</div></div>
+                <span class="pdp-c-eur">26,25 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">Campeón: 17,50 €</span><span class="pdp-split">Subcampeón: 8,75 €</span></div>
+              <div class="pdp-c-meta" style="padding-top:4px;">Fase de grupos J26–J33, Semifinales Ida/Vuelta J34–J35 y Final en J36.</div>
+            </div>
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">🏆 Supercup Copas</div><div class="pdp-c-meta">Jornada 37 · Partido único</div></div>
+                <span class="pdp-c-eur">5,00 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">Campeón: 5,00 €</span></div>
+              <div class="pdp-c-meta" style="padding-top:4px;">Campeón de Copa del Rey vs. Campeón de Champions League.</div>
+            </div>
+          `;
+        } else if (cat === 'final') {
+          title = '🔥 Fase Final · Clasificados Virtuales Hoy';
+          total = '48,75 € (24,4%)';
+          const oroTeams = apRows.slice(0, 5);
+          const plataTeams = apRows.slice(5, 10);
+          const zoneChip = (r, idx) => `<span class="pdp-zone-chip" data-team="${escAttr(r.equipo)}">${avatarImgTag(r.equipo)}${idx}º ${r.equipo}</span>`;
+          cardsHtml = `
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">🥇 Superliga ORO (Top 5)</div><div class="pdp-c-meta">Jornadas 28 a 35 · Acceso 1º al 5º Regular</div></div>
+                <span class="pdp-c-eur">30,00 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">1º 17,50 €</span><span class="pdp-split">2º 8,75 €</span><span class="pdp-split">3º 3,75 €</span></div>
+              <div class="pdp-zone-chips">${oroTeams.map((r, i) => zoneChip(r, i + 1)).join('')}</div>
+            </div>
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">🥈 Superliga PLATA (6º–10º)</div><div class="pdp-c-meta">Jornadas 28 a 35 · Acceso 6º al 10º Regular</div></div>
+                <span class="pdp-c-eur">7,50 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">1º 5,00 €</span><span class="pdp-split">2º 2,50 €</span></div>
+              <div class="pdp-zone-chips">${plataTeams.map((r, i) => zoneChip(r, i + 6)).join('')}</div>
+            </div>
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">🏆 Copa Superliga + Super Final</div><div class="pdp-c-meta">Jornadas 37 y 38 · Broche de temporada</div></div>
+                <span class="pdp-c-eur">11,25 €</span>
+              </div>
+              <div class="pdp-splits"><span class="pdp-split">Copa Superliga (J37): 5,00 €</span><span class="pdp-split">Super Final (J38): 6,25 €</span></div>
+              <div class="pdp-c-meta" style="padding-top:4px;">Copa Superliga: 1º ORO vs 1º PLATA. Super Final: Supercup Ligas vs Supercup Copas.</div>
+            </div>
+          `;
+        } else if (cat === 'indiv') {
+          title = '⭐ Premios Individuales · Líderes en Vivo';
+          total = '25,00 € (5 × 5,00 €)';
+          const topG = [...statsArr].sort((a, b) => b.goals - a.goals)[0];
+          const topA = [...statsArr].sort((a, b) => b.assists - a.assists)[0];
+          const topI = [...statsArr].sort((a, b) => b.ideal - a.ideal)[0];
+          const topR = [...statsArr].sort((a, b) => b.max_rnd - a.max_rnd)[0];
+          const topF = topFichajes[0];
+          const indItems = [
+            { ico: '⚽', name: 'Pichichi (Máx. Goleador)', team: topG && topG.equipo, stat: topG ? topG.goals + ' goles' : '—' },
+            { ico: '🎯', name: 'Máximo Asistente', team: topA && topA.equipo, stat: topA ? topA.assists + ' asist.' : '—' },
+            { ico: '⭐', name: 'Más Veces 11 Ideal', team: topI && topI.equipo, stat: topI ? topI.ideal + ' XI' : '—' },
+            { ico: '💎', name: 'Mejor Fichaje', team: topF && topF.propietario, stat: topF ? `${topF.nombre} (${topF.puntos_totales}p)` : '—' },
+            { ico: '🔥', name: 'Récord 1 Jornada', team: topR && topR.equipo, stat: topR ? topR.max_rnd + ' pts' : '—' }
+          ];
+          cardsHtml = indItems.map(it => `
+            <div class="pdp-card">
+              <div class="pdp-c-top">
+                <div><div class="pdp-c-name">${it.ico} ${it.name}</div><div class="pdp-c-meta">Líder actual en vivo</div></div>
+                <span class="pdp-c-eur">5,00 €</span>
+              </div>
+              <div class="pdp-live-list">
+                ${it.team ? topRowHtml(it.team, '1º', it.stat, '') : '<span class="t-no-cups">Sin datos</span>'}
+              </div>
+            </div>
+          `).join('');
+        }
+
+        potDetailEl.innerHTML = `
+          <div class="pdp-head">
+            <div class="pdp-head-title">${title} <span class="pdp-head-total">${total}</span></div>
+            <button type="button" class="pdp-close" id="pdp-close-btn" aria-label="Cerrar desglose">&times;</button>
+          </div>
+          <div class="pdp-grid">${cardsHtml}</div>
+        `;
+        potDetailEl.classList.add('open');
+
+        const closePdp = document.getElementById('pdp-close-btn');
+        if (closePdp) closePdp.addEventListener('click', () => renderPotDetail(null));
+        const goCopa = document.getElementById('pdp-go-copa');
+        if (goCopa) goCopa.addEventListener('click', () => {
+          const btn = document.querySelector('.tab-btn[data-tab="copa"]');
+          if (btn) btn.click();
+          const sec = document.getElementById('clasificaciones');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
+      if (potBannerEl) {
+        potBannerEl.addEventListener('click', (e) => {
+          const pill = e.target.closest('.pot-pill[data-pot]');
+          if (pill) renderPotDetail(pill.getAttribute('data-pot'));
+        });
+      }
+      if (potLegendEl) {
+        potLegendEl.addEventListener('click', (e) => {
+          const item = e.target.closest('[data-pot]');
+          if (item) renderPotDetail(item.getAttribute('data-pot'));
+        });
+      }
+      if (potDetailEl) {
+        potDetailEl.addEventListener('click', (e) => {
+          const tm = e.target.closest('[data-team]');
+          if (tm) openManagerSheet(tm.getAttribute('data-team'));
+        });
+      }
+
+      // 18. TARJETAS KPI INTERACTIVAS DEL HERO
+      const kpiFifaSub = document.getElementById('kpi-fifa-sub');
+      const kpiApSub = document.getElementById('kpi-ap-sub');
+      const kpiRecSub = document.getElementById('kpi-record-sub');
+      if (clasif[0] && kpiFifaSub) kpiFifaSub.textContent = `${clasif[0].puntos} pts · #${clasif[0].posicion}`;
+      if (apRows[0] && kpiApSub) kpiApSub.textContent = `${apRows[0].pts} pts · DG ${apRows[0].dg > 0 ? '+' + apRows[0].dg : apRows[0].dg}`;
+      if (recGlobal && recGlobal.equipo && kpiRecSub) {
+        kpiRecSub.textContent = `${recGlobal.equipo} (${(recGlobal.jornada || '').replace(/Jornada\s*/i, 'J')})`;
+      }
+
+      const kpiBoxFifa = document.getElementById('kpi-box-fifa');
+      const kpiBoxAp = document.getElementById('kpi-box-ap');
+      const kpiBoxRec = document.getElementById('kpi-box-record');
+      const kpiBoxBote = document.getElementById('kpi-box-bote');
+      if (kpiBoxFifa && clasif[0]) kpiBoxFifa.addEventListener('click', () => openManagerSheet(clasif[0].equipo));
+      if (kpiBoxAp && apRows[0]) kpiBoxAp.addEventListener('click', () => openManagerSheet(apRows[0].equipo));
+      if (kpiBoxRec && recGlobal && recGlobal.equipo) kpiBoxRec.addEventListener('click', () => openManagerSheet(recGlobal.equipo));
+      if (kpiBoxBote) kpiBoxBote.addEventListener('click', () => {
+        const sec = document.getElementById('premios');
+        if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
 
     } catch (err) {
       console.error('Error renderizando datos:', err);

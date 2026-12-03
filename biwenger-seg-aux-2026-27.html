@@ -1867,6 +1867,108 @@
   }
   .sr-free strong { display: block; font-size: 14px; color: #16a34a; margin-bottom: 4px; }
   .sr-free span { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); }
+
+  /* NEWSLETTER · LA CRÓNICA DE LA JORNADA */
+  .cronica-section { margin-top: 18px; scroll-margin-top: 76px; }
+  .cronica-card {
+    background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  }
+  .cronica-head {
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #12090b 0%, #3b0812 65%, #5c1306 100%);
+    color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    border-bottom: 2px solid var(--red);
+  }
+  .cronica-masthead { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .cronica-edition {
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    background: rgba(234,179,8,0.22); color: #fde047; border: 1px solid rgba(253,224,71,0.4);
+    padding: 3px 8px; border-radius: 6px;
+  }
+  .cronica-head-title { font-family: 'Anton', sans-serif; font-size: 18px; letter-spacing: 0.03em; color: #fff; }
+  .cronica-src-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+    color: #4ade80; background: rgba(22,163,74,0.18); border: 1px solid rgba(74,222,128,0.38);
+    padding: 3px 8px; border-radius: 100px;
+  }
+  .cronica-layout {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px;
+    padding: 16px; background: var(--card);
+  }
+  @media (max-width: 860px) { .cronica-layout { grid-template-columns: 1fr; padding: 13px; gap: 14px; } }
+  .cronica-story { display: flex; flex-direction: column; gap: 10px; }
+  .cronica-headline {
+    font-family: 'Anton', sans-serif; font-size: clamp(22px, 3.8vw, 30px);
+    line-height: 1.08; color: var(--ink); letter-spacing: 0.015em; text-transform: none;
+  }
+  .cronica-deck {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700;
+    color: var(--red); border-left: 3px solid var(--gold); padding-left: 10px; line-height: 1.35;
+  }
+  .cronica-paras { display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; line-height: 1.55; color: var(--ink); }
+  .cronica-paras p { margin: 0; }
+  .cronica-quote {
+    margin-top: 4px; padding: 9px 12px; border-radius: 10px;
+    background: var(--card-hi); border: 1px dashed var(--line);
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; font-style: italic;
+    color: var(--muted); font-weight: 600;
+  }
+  .cronica-side { display: flex; flex-direction: column; gap: 12px; }
+  .cronica-stars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .cs-card {
+    background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--gold);
+    border-radius: 11px; padding: 8px 10px; cursor: pointer; transition: transform .15s, border-color .15s;
+    display: flex; flex-direction: column; gap: 4px; min-width: 0;
+  }
+  .cs-card:hover { transform: translateY(-2px); border-color: var(--red); }
+  .cs-card.sorp { border-top-color: #16a34a; }
+  .cs-card.farol { border-top-color: var(--red); }
+  .cs-card.pufo { border-top-color: #a855f7; }
+  .cs-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+  .cs-lbl { font-family: 'JetBrains Mono', monospace; font-size: 8.5px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+  .cs-pts { font-family: 'Anton', sans-serif; font-size: 15px; color: var(--red); line-height: 1; }
+  .cs-card.dandy .cs-pts { color: #ca8a04; }
+  .cs-card.sorp .cs-pts { color: #16a34a; }
+  html[data-theme="dark"] .cs-card.dandy .cs-pts { color: #fde047; }
+  .cs-mgr { display: flex; align-items: center; gap: 6px; min-width: 0; }
+  .cs-mgr img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; background: #fff; flex-shrink: 0; }
+  .cs-mgr strong { font-family: 'Anton', sans-serif; font-size: 13.5px; font-weight: 400; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cs-note { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: var(--muted); line-height: 1.25; }
+  .cronica-chart-box {
+    background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px;
+  }
+  .cronica-chart-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700; text-transform: uppercase; color: var(--muted);
+  }
+  .cronica-chart-head b { color: var(--red); }
+  .cronica-chart-wrap { position: relative; height: 225px; width: 100%; }
+  .cronica-actions {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 11px 16px; background: var(--card-hi); border-top: 1px solid var(--line);
+  }
+  .cronica-act-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  .cronica-btn {
+    border: none; border-radius: 9px; padding: 8px 13px; cursor: pointer;
+    font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+    text-transform: uppercase; transition: .15s; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .cronica-btn.wa { background: #25d366; color: #0b090a; }
+  .cronica-btn.wa:hover { background: #16a34a; color: #fff; }
+  .cronica-btn.png { background: var(--red); color: #fff; }
+  .cronica-btn.png:hover { background: var(--red-dark); }
+  @media (max-width: 560px) {
+    .cronica-actions { padding: 10px 12px; }
+    .cronica-act-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .cronica-btn { justify-content: center; font-size: 9.5px; padding: 8px 8px; }
+  }
+  .hs-chip.cronica-link {
+    background: rgba(209,0,31,0.38); border-color: rgba(255,80,105,0.65); color: #fff;
+    font-weight: 700; cursor: pointer; transition: .15s;
+  }
+  .hs-chip.cronica-link:hover { background: var(--red); transform: translateY(-1px); }
 </style>
 </head>
 <body>
@@ -1956,6 +2058,7 @@
           <span class="hs-chip">10 Managers, 0 Ideas</span>
           <span class="hs-chip">Picas Diario AS</span>
           <span class="hs-chip gold">Temporada 26/27 · 200 €</span>
+          <a href="#cronica" class="hs-chip cronica-link" id="hero-cronica-link">&#128240; Crónica J14 &rarr;</a>
         </div>
       </div>
       <div class="hero-kpis">
@@ -2193,6 +2296,41 @@
         <div class="chart-filter-bar" id="chart2-filters"></div>
         <div class="chart-canvas-wrap">
           <canvas id="chartRendimiento"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- NEWSLETTER · LA CRÓNICA DE LA JORNADA -->
+    <div class="cronica-section" id="cronica">
+      <div class="cronica-card" id="cronica-card">
+        <div class="cronica-head">
+          <div class="cronica-masthead">
+            <span class="cronica-edition" id="cronica-edition">Newsletter · J14</span>
+            <span class="cronica-head-title">&#128240; La Crónica de la Jornada</span>
+          </div>
+          <span class="cronica-src-badge" id="cronica-src-badge">✍️ Redacción Oficial</span>
+        </div>
+        <div class="cronica-layout">
+          <div class="cronica-story" id="cronica-story"></div>
+          <div class="cronica-side">
+            <div class="cronica-stars" id="cronica-stars"></div>
+            <div class="cronica-chart-box">
+              <div class="cronica-chart-head">
+                <span id="cronica-chart-title">&#128202; Puntos de la Jornada</span>
+                <span id="cronica-chart-avg">Media: <b>—</b></span>
+              </div>
+              <div class="cronica-chart-wrap">
+                <canvas id="chartCronicaJornada"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="cronica-actions">
+          <span style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);">Lista para enviar al grupo de WhatsApp en 1 toque</span>
+          <div class="cronica-act-group">
+            <button type="button" class="cronica-btn wa" id="cronica-wa-btn">&#128242; Enviar texto WA</button>
+            <button type="button" class="cronica-btn png" id="cronica-png-btn">&#128248; Cartel Crónica PNG</button>
+          </div>
         </div>
       </div>
     </div>
@@ -2601,8 +2739,9 @@
     <button type="button" class="sheet-close-btn" id="poster-close-btn" aria-label="Cerrar">&times;</button>
   </div>
   <div class="poster-body">
-    <div class="poster-tabs" id="poster-tabs" style="grid-template-columns: repeat(4, 1fr);">
+    <div class="poster-tabs" id="poster-tabs" style="grid-template-columns: repeat(5, 1fr);">
       <button type="button" class="poster-tab active" data-tpl="parte">&#127942; Parte</button>
+      <button type="button" class="poster-tab" data-tpl="cronica">&#128240; Crónica</button>
       <button type="button" class="poster-tab" data-tpl="copa">&#128081; Copa</button>
       <button type="button" class="poster-tab" data-tpl="salseo">&#127917; Salseo</button>
       <button type="button" class="poster-tab" data-tpl="h2h">&#9876;&#65039; 1v1</button>
@@ -10287,7 +10426,105 @@
       "fecha": "11/11",
       "ts": 1794377195
     }
-  ]
+  ],
+  "cronica_jornada": {
+    "jornada": 14,
+    "fuente": "local",
+    "titular": "J14: Diomande se pasea en modo apisonadora (84 pts) mientras JUAN VELASCO pide la hora",
+    "subtitulo": "Media de la liga: 50,1 pts · campanada de Quitate el toz · cuchara para JUAN VELASCO (34 pts)",
+    "parrafos": [
+      "Si alguien tenía dudas de quién mandaba este fin de semana, Diomande las despejó a base de picas: 84 puntos —¡récord absoluto de la temporada!— para coronarse Dandy indiscutible de la Jornada 14, sacándole 22 puntos al segundo (Dalai-Lama, 62 pts) con una media liguera de 50,1.",
+      "La sorpresa del boleto llevó la firma de Quitate el toz (54 pts, tumbó 54-50 a Una girafa Camello (#3 FIFA)). En la cara B, batacazo sonado de Extintores FC (top 2 en FIFA), que se despeñó hasta el 9º puesto semanal con solo 37 pts. En Apertura, la mayor paliza fue el 84-43 de Diomande ante Auo FC, mientras que Quitate el toz y Una girafa Camello se dejaron las uñas en un 54-50.",
+      "La cuchara de madera de la J14 se fue para JUAN VELASCO con 34 puntos: toca terapia de mercado. En la sección de gafes, Dalai-Lama sigue mirando de reojo a Yuri (-8 pts acumulados). Y en los despachos, todavía resuena el bombazo de Dalai-Lama por Mbappé (28,50 M€). Ojo a la J15: arrancan los Octavos de Copa del Rey y nadie puede dormirse antes del cierre."
+    ],
+    "cierre": "Que nadie toque el botón del pánico… salvo que lleve tres jornadas mirando el descenso y le toque Copa el viernes.",
+    "media_jornada": 50.1,
+    "dandy": {
+      "equipo": "Diomande",
+      "puntos": 84,
+      "es_record": true,
+      "nota": "+22 pts al 2º · Récord de la liga"
+    },
+    "farolillo": {
+      "equipo": "JUAN VELASCO",
+      "puntos": 34,
+      "nota": "16,1 pts bajo la media"
+    },
+    "sorpresa": {
+      "equipo": "Quitate el toz",
+      "puntos": 54,
+      "nota": "tumbó 54-50 a Una girafa Camello (#3 FIFA)"
+    },
+    "pufo": {
+      "equipo": "Dalai-Lama",
+      "jugador": "Yuri",
+      "puntos": -8,
+      "nota": "Yuri (2 alineac.)"
+    },
+    "ranking_jornada": [
+      {
+        "equipo": "Diomande",
+        "puntos": 84,
+        "fifa_pos": 1,
+        "pos": 1
+      },
+      {
+        "equipo": "Dalai-Lama",
+        "puntos": 62,
+        "fifa_pos": 4,
+        "pos": 2
+      },
+      {
+        "equipo": "MarkLenders",
+        "puntos": 55,
+        "fifa_pos": 5,
+        "pos": 3
+      },
+      {
+        "equipo": "Quitate el toz",
+        "puntos": 54,
+        "fifa_pos": 7,
+        "pos": 4
+      },
+      {
+        "equipo": "Una girafa Camello",
+        "puntos": 50,
+        "fifa_pos": 3,
+        "pos": 5
+      },
+      {
+        "equipo": "Carlos Gaggotas",
+        "puntos": 43,
+        "fifa_pos": 8,
+        "pos": 6
+      },
+      {
+        "equipo": "Auo FC",
+        "puntos": 43,
+        "fifa_pos": 9,
+        "pos": 7
+      },
+      {
+        "equipo": "caillou",
+        "puntos": 39,
+        "fifa_pos": 6,
+        "pos": 8
+      },
+      {
+        "equipo": "Extintores FC",
+        "puntos": 37,
+        "fifa_pos": 2,
+        "pos": 9
+      },
+      {
+        "equipo": "JUAN VELASCO",
+        "puntos": 34,
+        "fifa_pos": 10,
+        "pos": 10
+      }
+    ],
+    "texto_whatsapp": "📰 *LA CRÓNICA DE LA JORNADA 14 · SEG.AUX*\n*J14: Diomande se pasea en modo apisonadora (84 pts) mientras JUAN VELASCO pide la hora*\n_Media de la liga: 50,1 pts · campanada de Quitate el toz · cuchara para JUAN VELASCO (34 pts)_\n\nSi alguien tenía dudas de quién mandaba este fin de semana, Diomande las despejó a base de picas: 84 puntos —¡récord absoluto de la temporada!— para coronarse Dandy indiscutible de la Jornada 14, sacándole 22 puntos al segundo (Dalai-Lama, 62 pts) con una media liguera de 50,1.\nLa sorpresa del boleto llevó la firma de Quitate el toz (54 pts, tumbó 54-50 a Una girafa Camello (#3 FIFA)). En la cara B, batacazo sonado de Extintores FC (top 2 en FIFA), que se despeñó hasta el 9º puesto semanal con solo 37 pts. En Apertura, la mayor paliza fue el 84-43 de Diomande ante Auo FC, mientras que Quitate el toz y Una girafa Camello se dejaron las uñas en un 54-50.\nLa cuchara de madera de la J14 se fue para JUAN VELASCO con 34 puntos: toca terapia de mercado. En la sección de gafes, Dalai-Lama sigue mirando de reojo a Yuri (-8 pts acumulados). Y en los despachos, todavía resuena el bombazo de Dalai-Lama por Mbappé (28,50 M€). Ojo a la J15: arrancan los Octavos de Copa del Rey y nadie puede dormirse antes del cierre.\n\n🎩 *El Dandy:* Diomande (84 pts)\n⚡ *La Sorpresa:* Quitate el toz (54 pts)\n🥄 *El Farolillo:* JUAN VELASCO (34 pts)\n\n💬 _Que nadie toque el botón del pánico… salvo que lleve tres jornadas mirando el descenso y le toque Copa el viernes._\n🔗 https://marc-post.github.io/biwenger-seg-aux/#cronica"
+  }
 }
 </script>
 
@@ -12865,6 +13102,122 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
             boteRows.slice(0, 3).map(r => ({ label: r.equipo, val: r.total.toFixed(2).replace('.00', '') + ' €' })),
             r => r.val
           );
+        } else if (tpl === 'cronica') {
+          const cr = data.cronica_jornada || window._fallbackCronica;
+          const jNum = (cr && cr.jornada) || jornadaActualCal;
+          drawPosterBase(
+            ctx, W, H,
+            `📰 NEWSLETTER OFICIAL · JORNADA ${jNum}`,
+            'LA CRÓNICA',
+            `JORNADA ${jNum} · RESUMEN`,
+            (cr && cr.subtitulo) ? truncText(ctx, cr.subtitulo, W - 128) : 'Dandy, sorpresas, cuchara y puntos de la jornada'
+          );
+
+          // Titular en caja editorial (wrap hasta 2 líneas)
+          rrPath(ctx, 64, 336, W - 128, 124, 18);
+          ctx.fillStyle = 'rgba(18, 12, 14, 0.88)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 28px "Space Grotesk", sans-serif';
+          const words = String((cr && cr.titular) || `Resumen de la Jornada ${jNum}`).split(' ');
+          let line1 = '', line2 = '';
+          for (const w of words) {
+            if (ctx.measureText((line1 + ' ' + w).trim()).width <= W - 184) line1 = (line1 + ' ' + w).trim();
+            else line2 = (line2 + ' ' + w).trim();
+          }
+          ctx.fillText(line1, 92, 388);
+          if (line2) ctx.fillText(truncText(ctx, line2, W - 184), 92, 430);
+
+          // Gráfico de barras horizontales de los 10 equipos en la jornada
+          const rk = (cr && cr.ranking_jornada) || [];
+          const avg = (cr && cr.media_jornada) || 0;
+          rrPath(ctx, 64, 480, W - 128, 520, 20);
+          ctx.fillStyle = 'rgba(14, 10, 11, 0.9)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.fillStyle = '#fde047';
+          ctx.font = '700 19px "JetBrains Mono", monospace';
+          ctx.fillText(`📊 PUNTOS DE LA JORNADA ${jNum}`, 92, 518);
+          ctx.fillStyle = 'rgba(255,255,255,0.72)';
+          const avgTxt = `Media: ${String(avg).replace('.', ',')} pts`;
+          ctx.fillText(avgTxt, W - 92 - ctx.measureText(avgTxt).width, 518);
+
+          const maxP = Math.max(...rk.map(r => r.puntos || 0), 1);
+          const barX = 335;
+          const barMaxW = W - 64 - 28 - barX - 74;
+          const avgX = barX + (avg / maxP) * barMaxW;
+
+          // Línea vertical punteada de la media
+          if (avg > 0 && rk.length > 0) {
+            ctx.save();
+            ctx.setLineDash([6, 6]);
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(avgX, 536);
+            ctx.lineTo(avgX, 980);
+            ctx.stroke();
+            ctx.restore();
+          }
+
+          rk.slice(0, 10).forEach((r, idx) => {
+            const ry = 544 + idx * 44;
+            ctx.fillStyle = idx === 0 ? '#fde047' : (idx === rk.length - 1 ? '#fca5a5' : '#ffffff');
+            ctx.font = '700 21px "Space Grotesk", sans-serif';
+            ctx.fillText(`${idx + 1}º ${truncText(ctx, r.equipo, 205)}`, 92, ry + 24);
+
+            const bw = Math.max(12, Math.round((r.puntos / maxP) * barMaxW));
+            rrPath(ctx, barX, ry + 6, barMaxW, 24, 7);
+            ctx.fillStyle = 'rgba(255,255,255,0.06)';
+            ctx.fill();
+            rrPath(ctx, barX, ry + 6, bw, 24, 7);
+            ctx.fillStyle = idx === 0 ? '#eab308' : (idx === rk.length - 1 ? '#991b1b' : (r.puntos >= avg ? '#16a34a' : '#d1001f'));
+            ctx.fill();
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '400 24px "Anton", Impact, sans-serif';
+            ctx.fillText(String(r.puntos), barX + bw + 12, ry + 26);
+          });
+
+          // 3 tarjetas inferiores: Dandy / Sorpresa / Farolillo
+          const miniCards = [
+            { tag: '🎩 EL DANDY', accent: '#eab308', team: cr && cr.dandy ? cr.dandy.equipo : '—', val: cr && cr.dandy ? cr.dandy.puntos + ' pts' : '—' },
+            { tag: '⚡ SORPRESA', accent: '#16a34a', team: cr && cr.sorpresa ? cr.sorpresa.equipo : '—', val: cr && cr.sorpresa ? cr.sorpresa.puntos + ' pts' : '—' },
+            { tag: '🥄 FAROLILLO', accent: '#ef4444', team: cr && cr.farolillo ? cr.farolillo.equipo : '—', val: cr && cr.farolillo ? cr.farolillo.puntos + ' pts' : '—' }
+          ];
+          const mcW = (W - 128 - 32) / 3;
+          miniCards.forEach((mc, i) => {
+            const x = 64 + i * (mcW + 16);
+            const y = 1022;
+            rrPath(ctx, x, y, mcW, 204, 18);
+            ctx.fillStyle = 'rgba(18, 12, 14, 0.9)';
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            rrPath(ctx, x, y, mcW, 9, 6);
+            ctx.fillStyle = mc.accent;
+            ctx.fill();
+
+            ctx.fillStyle = 'rgba(255,255,255,0.72)';
+            ctx.font = '700 17px "JetBrains Mono", monospace';
+            ctx.fillText(mc.tag, x + 20, y + 46);
+
+            ctx.fillStyle = mc.accent;
+            ctx.font = '400 48px "Anton", Impact, sans-serif';
+            ctx.fillText(mc.val, x + 20, y + 114);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '700 24px "Space Grotesk", sans-serif';
+            ctx.fillText(truncText(ctx, mc.team, mcW - 40), x + 20, y + 168);
+          });
         } else if (tpl === 'copa') {
           const copaT = (data.torneos || []).find(t => t.id === 142292 || (t.nombre || '').toLowerCase().includes('copa del rey'));
           const cRondas = (copaT && (copaT.rondas || (copaT.fases && copaT.fases[0] && copaT.fases[0].rondas))) || [];
@@ -13711,6 +14064,138 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
         const sec = document.getElementById('premios');
         if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
+
+      // 19. NEWSLETTER · LA CRÓNICA DE LA JORNADA + GRÁFICA HORIZONTAL + ENVÍO WHATSAPP 1 TOQUE
+      const cronicaData = data.cronica_jornada || null;
+      const cronicaStoryEl = document.getElementById('cronica-story');
+      const cronicaStarsEl = document.getElementById('cronica-stars');
+      const cronicaEdEl = document.getElementById('cronica-edition');
+      const cronicaSrcEl = document.getElementById('cronica-src-badge');
+      const cronicaAvgEl = document.getElementById('cronica-chart-avg');
+      const cronicaChartTitleEl = document.getElementById('cronica-chart-title');
+      const heroCronicaLink = document.getElementById('hero-cronica-link');
+      const cronicaWaBtn = document.getElementById('cronica-wa-btn');
+      const cronicaPngBtn = document.getElementById('cronica-png-btn');
+
+      if (cronicaData && cronicaStoryEl) {
+        const jCr = cronicaData.jornada || jornadaActualCal;
+        if (cronicaEdEl) cronicaEdEl.textContent = `Newsletter · Jornada ${jCr}`;
+        if (heroCronicaLink) heroCronicaLink.innerHTML = `&#128240; Crónica J${jCr} &rarr;`;
+        if (cronicaSrcEl) {
+          cronicaSrcEl.textContent = cronicaData.fuente === 'gemini' ? '✨ Redacción IA · Gemini' : '✍️ Redacción Oficial';
+        }
+        if (cronicaChartTitleEl) cronicaChartTitleEl.innerHTML = `&#128202; Puntos Jornada ${jCr}`;
+        if (cronicaAvgEl) {
+          cronicaAvgEl.innerHTML = `Media: <b>${String(cronicaData.media_jornada || 0).replace('.', ',')} pts</b>`;
+        }
+
+        cronicaStoryEl.innerHTML = `
+          <h3 class="cronica-headline">${cronicaData.titular || ''}</h3>
+          ${cronicaData.subtitulo ? `<div class="cronica-deck">${cronicaData.subtitulo}</div>` : ''}
+          <div class="cronica-paras">
+            ${(cronicaData.parrafos || []).map(p => `<p>${p}</p>`).join('')}
+          </div>
+          ${cronicaData.cierre ? `<div class="cronica-quote">💬 "${cronicaData.cierre}"</div>` : ''}
+        `;
+
+        if (cronicaStarsEl) {
+          const stars = [
+            cronicaData.dandy && {
+              cls: 'dandy', lbl: '🎩 El Dandy', pts: cronicaData.dandy.puntos + ' pts',
+              team: cronicaData.dandy.equipo, note: cronicaData.dandy.nota || ''
+            },
+            cronicaData.sorpresa && {
+              cls: 'sorp', lbl: '⚡ La Sorpresa', pts: cronicaData.sorpresa.puntos + ' pts',
+              team: cronicaData.sorpresa.equipo, note: cronicaData.sorpresa.nota || ''
+            },
+            cronicaData.farolillo && {
+              cls: 'farol', lbl: '🥄 Farolillo', pts: cronicaData.farolillo.puntos + ' pts',
+              team: cronicaData.farolillo.equipo, note: cronicaData.farolillo.nota || ''
+            },
+            cronicaData.pufo && {
+              cls: 'pufo', lbl: '💀 El Pufo', pts: cronicaData.pufo.puntos + ' pts',
+              team: cronicaData.pufo.equipo, note: cronicaData.pufo.nota || cronicaData.pufo.jugador || ''
+            }
+          ].filter(Boolean);
+
+          cronicaStarsEl.innerHTML = stars.map(s => `
+            <div class="cs-card ${s.cls}" data-team="${escAttr(s.team)}" title="Ver ficha de ${escAttr(s.team)}">
+              <div class="cs-top"><span class="cs-lbl">${s.lbl}</span><span class="cs-pts">${s.pts}</span></div>
+              <div class="cs-mgr">${avatarImgTag(s.team)}<strong>${s.team}</strong></div>
+              <div class="cs-note">${s.note}</div>
+            </div>
+          `).join('');
+
+          cronicaStarsEl.addEventListener('click', (e) => {
+            const c = e.target.closest('.cs-card[data-team]');
+            if (c) openManagerSheet(c.getAttribute('data-team'));
+          });
+        }
+
+        // Gráfica horizontal de puntos de la jornada (Chart.js)
+        const ctxCron = document.getElementById('chartCronicaJornada');
+        const rkCron = cronicaData.ranking_jornada || [];
+        if (window.Chart && ctxCron && rkCron.length > 0) {
+          const isDarkNow = document.documentElement.getAttribute('data-theme') === 'dark';
+          const tCol = isDarkNow ? '#a39093' : '#736264';
+          const gCol = isDarkNow ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+          const avgJ = cronicaData.media_jornada || 0;
+          const chCron = new Chart(ctxCron, {
+            type: 'bar',
+            data: {
+              labels: rkCron.map((r, i) => `${i + 1}º ${r.equipo.length > 13 ? r.equipo.slice(0, 12) + '…' : r.equipo}`),
+              datasets: [{
+                label: `Puntos J${jCr}`,
+                data: rkCron.map(r => r.puntos),
+                backgroundColor: rkCron.map((r, i) =>
+                  i === 0 ? '#eab308' : (i === rkCron.length - 1 ? '#991b1b' : (r.puntos >= avgJ ? '#16a34a' : '#d1001f'))
+                ),
+                borderRadius: 5,
+                barThickness: 14
+              }]
+            },
+            options: {
+              indexAxis: 'y',
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: {
+                x: { ticks: { color: tCol, font: { size: 9.5 } }, grid: { color: gCol } },
+                y: { ticks: { color: tCol, font: { family: 'JetBrains Mono', size: 9.5 } }, grid: { display: false } }
+              }
+            }
+          });
+          chartInstances.push(chCron);
+        }
+
+        if (cronicaPngBtn) {
+          cronicaPngBtn.addEventListener('click', () => openPosterModal('cronica'));
+        }
+
+        if (cronicaWaBtn) {
+          cronicaWaBtn.addEventListener('click', () => {
+            const msg = cronicaData.texto_whatsapp || `📰 *${cronicaData.titular}*\n\n${(cronicaData.parrafos || []).join('\n\n')}\n\n🔗 https://marc-post.github.io/biwenger-seg-aux/#cronica`;
+            const isMobile = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ||
+              (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+            if (isMobile && navigator.share) {
+              navigator.share({ title: `La Crónica J${jCr} · Seg.Aux`, text: msg }).catch((err) => {
+                if (err && err.name === 'AbortError') return;
+                window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+              });
+            } else if (isMobile) {
+              window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+            } else if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(msg).then(() => {
+                if (waToast) {
+                  waToast.textContent = '📰 Crónica copiada al portapapeles. ¡Pégala en WhatsApp!';
+                  waToast.classList.add('show');
+                  setTimeout(() => waToast.classList.remove('show'), 3200);
+                }
+              });
+            }
+          });
+        }
+      }
 
     } catch (err) {
       console.error('Error renderizando datos:', err);

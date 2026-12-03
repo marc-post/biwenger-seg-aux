@@ -829,6 +829,380 @@ def update_html_in_place(summary):
     print(f"[OK] Web actualizada automaticamente en: {HTML_FILE} (Liga J{j_liga} [{estado_txt}] | Torneo Ronda {r_torneo})")
 
 
+def load_previous_chronicle():
+    """Lee la cronica_jornada previa del HTML para no regenerar innecesariamente con Gemini."""
+    try:
+        if not HTML_FILE.exists():
+            return None
+        html = HTML_FILE.read_text(encoding="utf-8")
+        m = re.search(
+            r'<script id="biwenger-live-data" type="application/json">\s*(.*?)\s*</script>',
+            html,
+            flags=re.DOTALL,
+        )
+        if not m:
+            return None
+        old_data = json.loads(m.group(1))
+        return old_data.get("cronica_jornada")
+    except Exception:
+        return None
+
+
+def generate_gemini_chronicle(facts):
+    """Genera copywriting humorístico con Gemini API (gratis) si GEMINI_API_KEY está configurada."""
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        return None
+
+    model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash"
+    prompt = (
+        "Eres el redactor estrella de la newsletter semanal de 'Biwenger Seg.Aux (10 managers, 0 ideas)', "
+        "una liga fantasy de amigos en España (estilo El Día Después / DAZN con humor sano, retranca y copywriting ágil).\n"
+        "Escribe la crónica de la jornada usando EXCLUSIVAMENTE los datos reales del JSON adjunto (no inventes puntuaciones ni partidos).\n"
+        "Devuelve SOLO un JSON válido con exactamente estas claves:\n"
+        '{\n'
+        '  "titular": "Titular breve y con gancho (máx 85 caracteres)",\n'
+        '  "subtitulo": "Subtítulo periodístico ocurrente (máx 120 caracteres)",\n'
+        '  "parrafos": [\n'
+        '    "Párrafo 1 (2-3 frases): el Dandy de la jornada y la tónica general.",\n'
+        '    "Párrafo 2 (2-3 frases): la sorpresa, el batacazo o el cruce más jugoso en Apertura/Copa.",\n'
+        '    "Párrafo 3 (2-3 frases): el Farolillo rojo, el pufo/bombazo de mercado y guiño a la próxima jornada."\n'
+        '  ],\n'
+        '  "cierre": "Frase final lapidaria y graciosa (máx 95 caracteres)"\n'
+        '}\n\n'
+        f"DATOS REALES:\n{json.dumps(facts, ensure_ascii=False)}"
+    )
+
+    try:
+        r = requests.post(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            params={"key": api_key},
+            json={
+                "contents": [{"parts": [{"text": prompt}]}],
+                "generationConfig": {
+                    "temperature": 0.9,
+                    "responseMimeType": "application/json",
+                },
+            },
+            timeout=25,
+        )
+        if r.status_code != 200:
+            print(f"[INFO] Gemini API HTTP {r.status_code}; usando redactor local.")
+            return None
+        cand = ((r.json().get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+        raw_txt = "".join(p.get("text", "") for p in cand if isinstance(p, dict)).strip()
+        raw_txt = re.sub(r"^```json\s*|\s*```$", "", raw_txt, flags=re.DOTALL).strip()
+        parsed = json.loads(raw_txt)
+        if (
+            isinstance(parsed, dict)
+            and parsed.get("titular")
+            and isinstance(parsed.get("parrafos"), list)
+            and len(parsed["parrafos"]) >= 2
+        ):
+            print(f"[OK] Crónica generada con Gemini ({model})")
+            return parsed
+    except Exception as e:
+        print(f"[INFO] Gemini no disponible ({e}); usando redactor local.")
+    return None
+
+
+def generate_local_chronicle_copy(facts):
+    """Redactor local automático con humor y copywriting variado (sin API keys)."""
+    j = facts["jornada"]
+    dandy = facts["dandy"]
+    farol = facts["farolillo"]
+    sorp = facts.get("sorpresa")
+    bat = facts.get("batacazo")
+    pufo = facts.get("pufo")
+    bomb = facts.get("bombazo")
+    media = facts["media_jornada"]
+    dif = facts["margen_dandy"]
+    paliza = facts.get("paliza")
+    apretado = facts.get("duelo_apretado")
+    next_j = facts.get("siguiente_jornada")
+
+    titulares = [
+        f"{dandy['equipo']} arrasa la J{j} con {dandy['puntos']} pts y deja al resto buscando cobertura",
+        f"Festival de {dandy['equipo']} ({dandy['puntos']} pts) en una J{j} con curvas y sorpresas",
+        f"J{j}: {dandy['equipo']} se pasea en modo apisonadora mientras {farol['equipo']} pide la hora",
+    ]
+    titular = titulares[j % len(titulares)]
+
+    sub_parts = [f"Media de la liga: {str(media).replace('.', ',')} pts"]
+    if sorp:
+        sub_parts.append(f"campanada de {sorp['equipo']}")
+    sub_parts.append(f"cuchara para {farol['equipo']} ({farol['puntos']} pts)")
+    subtitulo = " · ".join(sub_parts)
+
+    rec_txt = " —¡récord absoluto de la temporada!—" if dandy.get("es_record") else ""
+    p1 = (
+        f"Si alguien tenía dudas de quién mandaba este fin de semana, {dandy['equipo']} las despejó a base de picas: "
+        f"{dandy['puntos']} puntos{rec_txt} para coronarse Dandy indiscutible de la Jornada {j}, "
+        f"sacándole {dif} puntos al segundo ({facts['segundo']['equipo']}, {facts['segundo']['puntos']} pts) "
+        f"con una media liguera de {str(media).replace('.', ',')}."
+    )
+
+    p2_bits = []
+    if sorp:
+        p2_bits.append(
+            f"La sorpresa del boleto llevó la firma de {sorp['equipo']} ({sorp['puntos']} pts, {sorp['nota']})."
+        )
+    if bat and (not sorp or bat["equipo"] != sorp["equipo"]):
+        p2_bits.append(
+            f"En la cara B, batacazo sonado de {bat['equipo']} (top {bat['fifa_pos']} en FIFA), "
+            f"que se despeñó hasta el {bat['pos_jornada']}º puesto semanal con solo {bat['puntos']} pts."
+        )
+    if paliza:
+        p2_bits.append(
+            f"En Apertura, la mayor paliza fue el {paliza['gl']}-{paliza['gv']} de {paliza['l']} ante {paliza['v']}"
+            + (f", mientras que {apretado['l']} y {apretado['v']} se dejaron las uñas en un {apretado['gl']}-{apretado['gv']}." if apretado and apretado != paliza else ".")
+        )
+    p2 = " ".join(p2_bits) or "Jornada muy igualada en la zona media, con cada pica cotizando a precio de oro en Apertura."
+
+    p3_bits = [
+        f"La cuchara de madera de la J{j} se fue para {farol['equipo']} con {farol['puntos']} puntos: toca terapia de mercado."
+    ]
+    if pufo and pufo.get("jugador"):
+        p3_bits.append(
+            f"En la sección de gafes, {pufo['equipo']} sigue mirando de reojo a {pufo['jugador']} ({pufo['puntos']} pts acumulados)."
+        )
+    if bomb and bomb.get("jugador"):
+        imp_m = f"{bomb['importe'] / 1000000:.2f}".replace(".", ",")
+        p3_bits.append(
+            f"Y en los despachos, todavía resuena el bombazo de {bomb['comprador']} por {bomb['jugador']} ({imp_m} M€)."
+        )
+    if next_j:
+        p3_bits.append(f"Ojo a la J{next_j}: nadie puede dormirse antes del cierre.")
+    p3 = " ".join(p3_bits)
+
+    cierres = [
+        f"A ajustar alineaciones que la J{next_j or j + 1} no perdona ni una pica negativa.",
+        "Esto es 10 managers, 0 ideas: hoy eres Dandy y el lunes buscas chollos en saldo negativo.",
+        "Que nadie toque el botón del pánico… salvo que lleve tres jornadas mirando el descenso.",
+    ]
+    return {
+        "titular": titular,
+        "subtitulo": subtitulo,
+        "parrafos": [p1, p2, p3],
+        "cierre": cierres[j % len(cierres)],
+    }
+
+
+def build_round_chronicle(summary):
+    """Construye la newsletter/crónica de la última jornada (híbrido Gemini + local)."""
+    detalles = summary.get("equipos_detalle") or []
+    clasif = summary.get("clasificacion") or []
+    if not detalles:
+        return None
+
+    j_target = summary.get("jornada_anterior") if not summary.get("jornada_en_directo", True) else summary.get("jornada_liga_actual")
+    if not j_target:
+        j_target = summary.get("jornada_liga_actual") or 1
+
+    fifa_pos_map = {r["equipo"]: r.get("posicion", 10) for r in clasif}
+    ranking = []
+    for d in detalles:
+        j_entry = None
+        for j in d.get("jornadas") or []:
+            m = re.search(r"(\d+)", str(j.get("jornada", "")))
+            if m and int(m.group(1)) == int(j_target):
+                j_entry = j
+                break
+        if not j_entry and d.get("jornadas"):
+            played = [x for x in d["jornadas"] if (x.get("puntos") or 0) > 0]
+            j_entry = played[-1] if played else d["jornadas"][-1]
+        pts = (j_entry or {}).get("puntos") or 0
+        ranking.append({
+            "equipo": d["equipo"],
+            "puntos": pts,
+            "fifa_pos": fifa_pos_map.get(d["equipo"], 10),
+        })
+
+    ranking.sort(key=lambda x: (-x["puntos"], x["fifa_pos"]))
+    for idx, row in enumerate(ranking, start=1):
+        row["pos"] = idx
+
+    if not ranking or ranking[0]["puntos"] <= 0:
+        return None
+
+    media = round(sum(r["puntos"] for r in ranking) / len(ranking), 1)
+    dandy_r = ranking[0]
+    second_r = ranking[1] if len(ranking) > 1 else ranking[0]
+    farol_r = ranking[-1]
+    margen = dandy_r["puntos"] - second_r["puntos"]
+
+    rec_global = (summary.get("premios_individuales") or {}).get("record_puntuacion_jornada") or {}
+    es_record = rec_global.get("equipo") == dandy_r["equipo"] and rec_global.get("puntos") == dandy_r["puntos"]
+
+    # Buscar partidos de Apertura de esa jornada
+    ap_matches = []
+    for t in summary.get("torneos") or []:
+        if t.get("id") == 137614 or "apertura" in (t.get("nombre") or "").lower():
+            rondas = t.get("rondas") or ((t.get("fases") or [{}])[0].get("rondas") or [])
+            for rnd in rondas:
+                if re.search(rf"\b[JR]{j_target}\b", str(rnd.get("jornada", "")), re.I):
+                    ap_matches = [
+                        p for p in (rnd.get("partidos") or [])
+                        if isinstance(p.get("gl"), (int, float)) and isinstance(p.get("gv"), (int, float))
+                    ]
+                    break
+            if not ap_matches:
+                played_rnds = [
+                    r for r in rondas
+                    if any(isinstance(p.get("gl"), (int, float)) for p in (r.get("partidos") or []))
+                ]
+                if played_rnds:
+                    ap_matches = [
+                        p for p in (played_rnds[-1].get("partidos") or [])
+                        if isinstance(p.get("gl"), (int, float)) and isinstance(p.get("gv"), (int, float))
+                    ]
+            break
+
+    paliza = max(ap_matches, key=lambda p: abs(p["gl"] - p["gv"]), default=None)
+    apretado = min(ap_matches, key=lambda p: abs(p["gl"] - p["gv"]), default=None)
+
+    # Sorpresa: mejor salto respecto a posición FIFA (priorizando quien ganó su partido contra un rival superior)
+    sorpresa_r = None
+    best_upset_score = -999
+    for p in ap_matches:
+        if p["gl"] == p["gv"]:
+            continue
+        winner, loser = (p["l"], p["v"]) if p["gl"] > p["gv"] else (p["v"], p["l"])
+        w_pts, l_pts = (p["gl"], p["gv"]) if p["gl"] > p["gv"] else (p["gv"], p["gl"])
+        diff_rank = fifa_pos_map.get(winner, 5) - fifa_pos_map.get(loser, 5)
+        if diff_rank > best_upset_score and winner != dandy_r["equipo"]:
+            best_upset_score = diff_rank
+            sorpresa_r = {
+                "equipo": winner,
+                "puntos": w_pts,
+                "nota": f"tumbó {w_pts}-{l_pts} a {loser} (#{fifa_pos_map.get(loser, '?')} FIFA)",
+            }
+    if not sorpresa_r or best_upset_score <= 0:
+        jump = max(
+            (r for r in ranking if r["equipo"] != dandy_r["equipo"]),
+            key=lambda r: r["fifa_pos"] - r["pos"],
+            default=second_r,
+        )
+        sorpresa_r = {
+            "equipo": jump["equipo"],
+            "puntos": jump["puntos"],
+            "nota": f"{jump['pos']}º de la jornada siendo #{jump['fifa_pos']} en FIFA",
+        }
+
+    # Batacazo: mayor caída de un Top 4 FIFA en la jornada
+    batacazo_cands = [r for r in ranking if r["fifa_pos"] <= 4 and r["pos"] >= 6]
+    batacazo_r = max(batacazo_cands, key=lambda r: r["pos"] - r["fifa_pos"], default=None)
+    batacazo = {
+        "equipo": batacazo_r["equipo"],
+        "puntos": batacazo_r["puntos"],
+        "fifa_pos": batacazo_r["fifa_pos"],
+        "pos_jornada": batacazo_r["pos"],
+    } if batacazo_r else None
+
+    # Mayor pufo de la liga
+    pufo = None
+    for d in detalles:
+        w = (d.get("stats_perfil") or {}).get("worst")
+        if isinstance(w, dict) and isinstance(w.get("player"), dict) and isinstance(w.get("points"), (int, float)):
+            if pufo is None or w["points"] < pufo["puntos"]:
+                pufo = {
+                    "equipo": d["equipo"],
+                    "jugador": w["player"].get("name", ""),
+                    "puntos": w["points"],
+                    "nota": f"{w['player'].get('name', '')} ({w.get('used', 0)} alineac.)",
+                }
+
+    mercado = summary.get("mercado_reciente") or []
+    bombazo = max(mercado, key=lambda x: x.get("importe", 0), default=None)
+
+    facts = {
+        "jornada": int(j_target),
+        "siguiente_jornada": summary.get("jornada_siguiente"),
+        "media_jornada": media,
+        "margen_dandy": margen,
+        "dandy": {
+            "equipo": dandy_r["equipo"],
+            "puntos": dandy_r["puntos"],
+            "es_record": es_record,
+            "nota": f"+{margen} pts al 2º" + (" · Récord de la liga" if es_record else ""),
+        },
+        "segundo": {"equipo": second_r["equipo"], "puntos": second_r["puntos"]},
+        "farolillo": {
+            "equipo": farol_r["equipo"],
+            "puntos": farol_r["puntos"],
+            "nota": f"{round(media - farol_r['puntos'], 1):.1f}".replace(".", ",") + " pts bajo la media",
+        },
+        "sorpresa": sorpresa_r,
+        "batacazo": batacazo,
+        "pufo": pufo,
+        "bombazo": {
+            "jugador": bombazo.get("jugador"),
+            "comprador": bombazo.get("comprador"),
+            "importe": bombazo.get("importe", 0),
+        } if bombazo else None,
+        "paliza": paliza,
+        "duelo_apretado": apretado,
+        "ranking_jornada": ranking,
+    }
+
+    # Reutilizar crónica Gemini en caché si ya se generó para esta misma jornada con los mismos puntos
+    prev = load_previous_chronicle()
+    copy_data = None
+    fuente = "local"
+    if (
+        isinstance(prev, dict)
+        and prev.get("jornada") == int(j_target)
+        and prev.get("fuente") == "gemini"
+        and prev.get("ranking_jornada") == ranking
+    ):
+        copy_data = {
+            "titular": prev.get("titular", ""),
+            "subtitulo": prev.get("subtitulo", ""),
+            "parrafos": prev.get("parrafos", []),
+            "cierre": prev.get("cierre", ""),
+        }
+        fuente = "gemini"
+    else:
+        gem = generate_gemini_chronicle(facts)
+        if gem:
+            copy_data = gem
+            fuente = "gemini"
+        else:
+            copy_data = generate_local_chronicle_copy(facts)
+            fuente = "local"
+
+    wa_lines = [
+        f"📰 *LA CRÓNICA DE LA JORNADA {j_target} · SEG.AUX*",
+        f"*{copy_data['titular']}*",
+        f"_{copy_data.get('subtitulo', '')}_",
+        "",
+        *copy_data.get("parrafos", []),
+        "",
+        f"🎩 *El Dandy:* {dandy_r['equipo']} ({dandy_r['puntos']} pts)",
+        f"⚡ *La Sorpresa:* {sorpresa_r['equipo']} ({sorpresa_r['puntos']} pts)",
+        f"🥄 *El Farolillo:* {farol_r['equipo']} ({farol_r['puntos']} pts)",
+        "",
+        f"💬 _{copy_data.get('cierre', '')}_",
+        "🔗 https://marc-post.github.io/biwenger-seg-aux/#cronica",
+    ]
+
+    return {
+        "jornada": int(j_target),
+        "fuente": fuente,
+        "titular": copy_data["titular"],
+        "subtitulo": copy_data.get("subtitulo", ""),
+        "parrafos": copy_data.get("parrafos", []),
+        "cierre": copy_data.get("cierre", ""),
+        "media_jornada": media,
+        "dandy": facts["dandy"],
+        "farolillo": facts["farolillo"],
+        "sorpresa": sorpresa_r,
+        "pufo": pufo,
+        "ranking_jornada": ranking,
+        "texto_whatsapp": "\n".join(wa_lines),
+    }
+
+
 def main():
     token = login()
     league = LEAGUE_ID
@@ -883,6 +1257,9 @@ def main():
         "mercado_reciente": mercado_reciente,
         "equipos_detalle": equipos_detalle,
     }
+    cronica = build_round_chronicle(summary)
+    if cronica:
+        summary["cronica_jornada"] = cronica
     save("datos_liga.json", summary)
 
     print(f"\n=== RANKING FIFA (PICAS AS) - LIGA J{j_liga} / TORNEO J{r_torneo} ===")

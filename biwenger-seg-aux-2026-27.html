@@ -1553,19 +1553,36 @@
     display: flex; flex-direction: column; align-items: center; text-align: center;
     min-width: 0; max-width: 72px;
   }
-  .pitch-dot {
-    width: 34px; height: 34px; border-radius: 50%;
-    background: linear-gradient(135deg, #1b0c0e, var(--red));
-    border: 2px solid #fff; color: #fff;
-    font-family: 'Anton', sans-serif; font-size: 13px;
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+  .club-jersey {
+    display: inline-block; vertical-align: middle; flex-shrink: 0;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.32));
   }
-  .pitch-dot.gk { background: linear-gradient(135deg, #ca8a04, #eab308); color: #120d0d; }
+  .club-jersey.sm { width: 24px; height: 22px; }
+  .club-jersey.md { width: 28px; height: 25px; }
+  .club-jersey.pitch { width: 42px; height: 38px; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.5)); }
+  .player-jersey-cell { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+
+  .pitch-jersey-wrap {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .pitch-jersey-wrap.gk::before {
+    content: ''; position: absolute; inset: -3px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(253,224,71,0.38) 0%, transparent 72%);
+    pointer-events: none;
+  }
+  .pitch-pts-pill {
+    position: absolute; top: -5px; right: -7px; z-index: 3;
+    min-width: 22px; height: 18px; padding: 0 4px; border-radius: 999px;
+    background: #140b0d; color: #fff; border: 1.5px solid #ff2a45;
+    font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; line-height: 1;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.55);
+  }
+  .pitch-pts-pill.hi { background: #eab308; color: #120d0d; border-color: #fef08a; }
   .pitch-name {
-    margin-top: 3px; font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700;
-    color: #fff; background: rgba(11, 7, 8, 0.72); padding: 1px 5px; border-radius: 5px;
-    max-width: 70px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    margin-top: 2px; font-family: 'Space Grotesk', sans-serif; font-size: 10px; font-weight: 700;
+    color: #fff; background: rgba(11, 7, 8, 0.78); padding: 1px 5px; border-radius: 5px;
+    max-width: 72px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
 
   /* CUENTA ATRÁS EN HERO + GENERADOR DE CARTEL PNG PARA WHATSAPP */
@@ -10388,6 +10405,80 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
     return String(str == null ? '' : str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
 
+  // Camisetas SVG vectoriales para los 20 equipos de LaLiga 26/27 (0 peticiones externas)
+  const CLUB_KITS = {
+    'alaves':         { type: 'stripes', primary: '#00529f', secondary: '#ffffff', sleeves: '#003f7d', collar: '#003f7d' },
+    'athletic':       { type: 'stripes', primary: '#e21f26', secondary: '#ffffff', sleeves: '#e21f26', collar: '#111827' },
+    'atletico':       { type: 'stripes', primary: '#cb3524', secondary: '#ffffff', sleeves: '#cb3524', collar: '#1d356b' },
+    'barcelona':      { type: 'stripes', primary: '#004d98', secondary: '#a50044', sleeves: '#004d98', collar: '#eab308' },
+    'betis':          { type: 'stripes', primary: '#0bb363', secondary: '#ffffff', sleeves: '#0bb363', collar: '#0a7d45' },
+    'celta':          { type: 'solid',   primary: '#8ac3ee', secondary: '#ffffff', sleeves: '#8ac3ee', collar: '#d1001f' },
+    'deportivo':      { type: 'stripes', primary: '#005ca9', secondary: '#ffffff', sleeves: '#005ca9', collar: '#003a70' },
+    'elche':          { type: 'hoop',    primary: '#ffffff', secondary: '#16a34a', sleeves: '#ffffff', collar: '#16a34a' },
+    'espanyol':       { type: 'stripes', primary: '#007fc8', secondary: '#ffffff', sleeves: '#ffffff', collar: '#007fc8' },
+    'getafe':         { type: 'solid',   primary: '#005999', secondary: '#dc2626', sleeves: '#005999', collar: '#dc2626' },
+    'levante':        { type: 'stripes', primary: '#004a99', secondary: '#c8102e', sleeves: '#003366', collar: '#c8102e' },
+    'malaga':         { type: 'stripes', primary: '#38a3dc', secondary: '#ffffff', sleeves: '#38a3dc', collar: '#0f3a60' },
+    'osasuna':        { type: 'solid',   primary: '#d91a21', secondary: '#0a2240', sleeves: '#0a2240', collar: '#0a2240' },
+    'racing':         { type: 'solid',   primary: '#ffffff', secondary: '#008c45', sleeves: '#008c45', collar: '#008c45' },
+    'rayo vallecano': { type: 'sash',    primary: '#ffffff', secondary: '#e11d48', sleeves: '#ffffff', collar: '#e11d48' },
+    'real madrid':    { type: 'solid',   primary: '#ffffff', secondary: '#d4af37', sleeves: '#ffffff', collar: '#d4af37' },
+    'real sociedad':  { type: 'stripes', primary: '#0067b1', secondary: '#ffffff', sleeves: '#ffffff', collar: '#0067b1' },
+    'sevilla':        { type: 'solid',   primary: '#ffffff', secondary: '#d4001a', sleeves: '#ffffff', collar: '#d4001a' },
+    'valencia':       { type: 'solid',   primary: '#ffffff', secondary: '#111827', sleeves: '#f8fafc', collar: '#f97316', cuff: '#111827' },
+    'villarreal':     { type: 'solid',   primary: '#ffe600', secondary: '#005187', sleeves: '#ffe600', collar: '#005187' },
+    'girona':         { type: 'stripes', primary: '#d91a21', secondary: '#ffffff', sleeves: '#d91a21', collar: '#111827' },
+    'mallorca':       { type: 'solid',   primary: '#e20613', secondary: '#111827', sleeves: '#e20613', collar: '#111827' },
+    'las palmas':     { type: 'solid',   primary: '#ffd100', secondary: '#005bbb', sleeves: '#ffd100', collar: '#005bbb' },
+    'valladolid':     { type: 'stripes', primary: '#6b21a8', secondary: '#ffffff', sleeves: '#6b21a8', collar: '#4c1d95' },
+    'leganes':        { type: 'stripes', primary: '#0055a4', secondary: '#ffffff', sleeves: '#ffffff', collar: '#0055a4' }
+  };
+
+  function getClubKit(clubName) {
+    const key = String(clubName || '')
+      .normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .toLowerCase().trim();
+    if (CLUB_KITS[key]) return CLUB_KITS[key];
+    for (const k of Object.keys(CLUB_KITS)) {
+      if (key && (key.includes(k) || k.includes(key))) return CLUB_KITS[k];
+    }
+    return { type: 'solid', primary: '#475569', secondary: '#cbd5e1', sleeves: '#334155', collar: '#cbd5e1' };
+  }
+
+  function clubJerseySvg(clubName, sizeCls = 'sm') {
+    const kit = getClubKit(clubName);
+    const cuff = kit.cuff || kit.collar || kit.secondary;
+    let pattern = '';
+    if (kit.type === 'stripes') {
+      pattern =
+        '<rect x="11" y="5" width="4.4" height="31" fill="' + kit.primary + '"/>' +
+        '<rect x="15.4" y="5" width="4.4" height="31" fill="' + kit.secondary + '"/>' +
+        '<rect x="19.8" y="5" width="4.4" height="31" fill="' + kit.primary + '"/>' +
+        '<rect x="24.2" y="5" width="4.4" height="31" fill="' + kit.secondary + '"/>' +
+        '<rect x="28.6" y="5" width="4.4" height="31" fill="' + kit.primary + '"/>';
+    } else if (kit.type === 'sash') {
+      pattern =
+        '<rect x="11" y="5" width="22" height="31" fill="' + kit.primary + '"/>' +
+        '<polygon points="11,6 16.5,5 33,27 33,36 27.5,36 11,14" fill="' + kit.secondary + '"/>';
+    } else if (kit.type === 'hoop') {
+      pattern =
+        '<rect x="11" y="5" width="22" height="31" fill="' + kit.primary + '"/>' +
+        '<rect x="11" y="15" width="22" height="9" fill="' + kit.secondary + '"/>';
+    } else {
+      pattern = '<rect x="11" y="5" width="22" height="31" fill="' + kit.primary + '"/>';
+    }
+    const titleAttr = clubName ? ' title="' + escAttr(clubName) + '"' : '';
+    return '<svg class="club-jersey ' + sizeCls + '" viewBox="0 0 44 40" aria-hidden="true"' + titleAttr + '>' +
+      '<polygon points="11,6 2,13 6,20.5 11,17.5" fill="' + kit.sleeves + '"/>' +
+      '<polygon points="33,6 42,13 38,20.5 33,17.5" fill="' + kit.sleeves + '"/>' +
+      '<line x1="2.4" y1="13.2" x2="6.1" y2="20.1" stroke="' + cuff + '" stroke-width="2.2"/>' +
+      '<line x1="41.6" y1="13.2" x2="37.9" y2="20.1" stroke="' + cuff + '" stroke-width="2.2"/>' +
+      pattern +
+      '<path d="M16,5 Q22,11.5 28,5" fill="none" stroke="' + kit.collar + '" stroke-width="2.6" stroke-linecap="round"/>' +
+      '<path d="M11,6 L2,13 L6,20.5 L11,17.5 L11,36 L33,36 L33,17.5 L38,20.5 L42,13 L33,6 L28,5 Q22,10.5 16,5 Z" fill="none" stroke="rgba(15,23,42,0.48)" stroke-width="1.35" stroke-linejoin="round"/>' +
+    '</svg>';
+  }
+
   window.addEventListener('DOMContentLoaded', () => {
     try {
       const data = JSON.parse(document.getElementById('biwenger-live-data').textContent);
@@ -10653,7 +10744,7 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
       document.getElementById('tbody-fichajes').innerHTML = topFichajes.slice(0, 10).map((f, i) => `
         <tr class="${i === 0 ? 'prize-row' : ''}">
           <td>${posBadge(i + 1)}</td>
-          <td class="l"><strong>${f.nombre}</strong></td>
+          <td class="l"><span class="player-jersey-cell">${clubJerseySvg(f.club, 'sm')}<strong>${f.nombre}</strong></span></td>
           <td>${f.club}</td>
           <td class="l"><div class="eq-cell">${avatarImgTag(f.propietario)}<span>${f.propietario}</span></div></td>
           <td class="mono">${((f.precio_actual || 0) / 1000000).toFixed(2)} M€</td>
@@ -11759,6 +11850,7 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
               }
               return `<div class="sq-row">
                 <div class="sq-left">
+                  ${clubJerseySvg(p.club, 'sm')}
                   <span class="pos-tag ${pm.cls}">${pm.lbl}</span>
                   <div style="min-width:0">
                     <div class="sq-name">${p.nombre}</div>
@@ -11796,6 +11888,7 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
                 return {
                   id: x.id,
                   nombre: found ? found.nombre : `#${x.id}`,
+                  club: found ? found.club : '',
                   posicion: found ? found.posicion : 3,
                   puntos: repPts != null ? repPts : (found ? found.puntos_totales : 0)
                 };
@@ -11812,12 +11905,18 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
             byPos[pKey].push(j);
           });
           const renderLine = (arr, isGk = false) => arr.length > 0
-            ? `<div class="pitch-line">${arr.map(j => `
-                <div class="pitch-node" title="${escAttr(j.nombre)} (${j.puntos} pts)">
-                  <div class="pitch-dot ${isGk ? 'gk' : ''}">${j.puntos != null ? j.puntos : 0}</div>
+            ? `<div class="pitch-line">${arr.map(j => {
+                const ptsVal = j.puntos != null ? j.puntos : 0;
+                const hiCls = (isGk || ptsVal >= 60) ? 'hi' : '';
+                return `
+                <div class="pitch-node" title="${escAttr(j.nombre)} · ${escAttr(j.club || 'LaLiga')} (${ptsVal} pts)">
+                  <div class="pitch-jersey-wrap ${isGk ? 'gk' : ''}">
+                    ${clubJerseySvg(j.club, 'pitch')}
+                    <span class="pitch-pts-pill ${hiCls}">${ptsVal}</span>
+                  </div>
                   <div class="pitch-name">${j.nombre}</div>
-                </div>
-              `).join('')}</div>`
+                </div>`;
+              }).join('')}</div>`
             : '';
           return `
             <div class="pitch-box">
@@ -12498,6 +12597,7 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
           return `
             <div class="mk-row ${isMineMk ? 'my-mk' : ''}">
               <div class="mk-left">
+                ${clubJerseySvg(m.club, 'sm')}
                 <span class="pos-tag ${pm.cls}">${pm.lbl}</span>
                 <div class="mk-info">
                   <div class="mk-player">${m.jugador} <small>${m.club ? `· ${m.club}` : ''}${m.puntos ? ` · ${m.puntos}p` : ''}</small></div>
@@ -13312,6 +13412,7 @@ if (localStorage.getItem('biwenger_cache_ver') !== VERSION_WEB) {
             return `
               <div class="sr-row ${isMineP ? 'my-sr' : ''}">
                 <div class="sr-left">
+                  ${clubJerseySvg(p.club, 'sm')}
                   <span class="pos-tag ${pm.cls}">${pm.lbl}</span>
                   <div class="sr-info">
                     <div class="sr-name">${p.nombre} <small>${p.club ? '· ' + p.club : ''}</small></div>
